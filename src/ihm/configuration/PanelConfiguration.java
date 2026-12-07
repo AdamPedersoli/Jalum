@@ -13,47 +13,47 @@ import java.awt.Dimension;
 
 public class PanelConfiguration extends JPanel
 {
-    private Frame frame;
+	private Frame				frame;
 
-    private PanelTitre panelTitre;
-    private PanelPresentation panelPresentation;
-    private PanelInfo panelInfo;
-    private PanelAttribut panelAttribut;
-    private PanelMethode  panelMethode;
+	private PanelTitre			panelTitre;
+	private PanelPresentation	panelPresentation;
+	private PanelInfo			panelInfo;
+	private PanelAttribut		panelAttribut;
+	private PanelMethode		panelMethode;
 
-    public PanelConfiguration( Frame frame )
-    {
-        this.frame = frame;
+	public PanelConfiguration(Frame frame)
+	{
+		this.frame = frame;
 
-        StyleOutils.setBackground( this, null );
-        this.setLayout( new BoxLayout(this, BoxLayout.Y_AXIS) );
-        this.setAlignmentX( Component.LEFT_ALIGNMENT );
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 
 
-        /*-------------------------*/
-        // Creation des composants //
-        /*-------------------------*/
-        this.panelTitre        = new PanelTitre();
-        this.panelPresentation = new PanelPresentation();
-        this.panelInfo         = new PanelInfo();
-        this.panelAttribut     = new PanelAttribut( this );
-        this.panelMethode      = new PanelMethode( this );
-        
-        StyleOutils.addStyleBorder( this.panelTitre       , 1, 1, 1, 1 );
-        StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
-        StyleOutils.addStyleBorder( this.panelInfo        , 0, 1, 1, 1 );
-        StyleOutils.addStyleBorder( this.panelAttribut    , 0, 1, 1, 1 );
-        StyleOutils.addStyleBorder( this.panelMethode     , 0, 1, 1, 1 );
-        
-        /*-------------------------------*/
-        // Positionnement des composants //
-        /*-------------------------------*/
-        this.add( this.panelTitre );
-        this.add( this.panelPresentation );
-        this.add( this.panelInfo );
-        this.add( this.panelAttribut );
-        this.add( this.panelMethode );
+		/*-------------------------*/
+		// Creation des composants //
+		/*-------------------------*/
+		this.panelTitre = new PanelTitre();
+		this.panelPresentation = new PanelPresentation();
+		this.panelInfo = new PanelInfo();
+		this.panelAttribut = new PanelAttribut( this );
+		this.panelMethode = new PanelMethode( this );
 
-        this.setPreferredSize( new Dimension( 400, Integer.MAX_VALUE ) );
-    }
+		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
+		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
+		StyleOutils.addStyleBorder( this.panelInfo, 0, 1, 1, 1 );
+		StyleOutils.addStyleBorder( this.panelAttribut, 0, 1, 1, 1 );
+		StyleOutils.addStyleBorder( this.panelMethode, 0, 1, 1, 1 );
+
+		/*-------------------------------*/
+		// Positionnement des composants //
+		/*-------------------------------*/
+		this.add( this.panelTitre );
+		this.add( this.panelPresentation );
+		this.add( this.panelInfo );
+		this.add( this.panelAttribut );
+		this.add( this.panelMethode );
+
+		this.setPreferredSize( new Dimension( 400, Integer.MAX_VALUE ) );
+	}
 }

@@ -2,34 +2,34 @@
 <projet>
     <nomProjet>Projet</nomProjet>
     <classe abstraite="true">
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Personne</nomClasse>
         <attributs>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>nom</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>prenom</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>protected</visibilite>
+                <visibilite>#</visibilite>
                 <type>int</type>
                 <nomAttribut>age</nomAttribut>
             </attribut>
             <attribut statique="true" constante="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <type>int</type>
                 <nomAttribut>AGE_MINIMUM</nomAttribut>
                 <valeurConstanteEnum>18</valeurConstanteEnum>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>public</visibilite>
+            <visibilite>+</visibilite>
             <parametres>
                 <parametre>
                     <type>String</type>
@@ -47,39 +47,39 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getNom</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getPrenom</nomMethode>
             </methode>
             <methode abstraite="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>sePresenter</nomMethode>
             </methode>
             <methode statique="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getAgeMinimum</nomMethode>
             </methode>
             <methode final="true">
-                <visibilite>protected</visibilite>
+                <visibilite>#</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>afficherAge</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>interface</declaration>
         <nomClasse>Identifiable</nomClasse>
         <attributs>
             <attribut statique="true" constante="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <type>int</type>
                 <nomAttribut>VERSION</nomAttribut>
                 <valeurConstanteEnum>1</valeurConstanteEnum>
@@ -87,19 +87,19 @@
         </attributs>
         <methodes>
             <methode abstraite="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getIdentifiant</nomMethode>
             </methode>
             <methode abstraite="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>boolean</typeRetour>
                 <nomMethode>estIdentifie</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Etudiant</nomClasse>
         <heritages>
@@ -110,18 +110,18 @@
         </implementations>
         <attributs>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>formation</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>int</type>
                 <nomAttribut>annee</nomAttribut>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>public</visibilite>
+            <visibilite>+</visibilite>
             <parametres>
                 <parametre>
                     <type>String</type>
@@ -147,36 +147,36 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>sePresenter</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getIdentifiant</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>boolean</typeRetour>
                 <nomMethode>estIdentifie</nomMethode>
             </methode>
             <methode final="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getAnnee</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Administrateur</nomClasse>
         <heritages>
             <heritage>Personne</heritage>
         </heritages>
         <constructeur>
-            <visibilite>public</visibilite>
+            <visibilite>+</visibilite>
             <parametres>
                 <parametre>
                     <type>String</type>
@@ -194,12 +194,12 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>sePresenter</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>gererUniversite</nomMethode>
                 <parametres>
@@ -212,7 +212,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>enum</declaration>
         <nomClasse>Couleur</nomClasse>
         <constantesEnum>
@@ -264,34 +264,34 @@
         </constantesEnum>
         <attributs>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>int</type>
                 <nomAttribut>rouge</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>int</type>
                 <nomAttribut>vert</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>int</type>
                 <nomAttribut>bleu</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>nom</nomAttribut>
             </attribut>
             <attribut statique="true" constante="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <type>int</type>
                 <nomAttribut>NOMBRE_COULEURS</nomAttribut>
                 <valeurConstanteEnum>5</valeurConstanteEnum>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>private</visibilite>
+            <visibilite>-</visibilite>
             <parametres>
                 <parametre>
                     <type>int</type>
@@ -313,55 +313,55 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getRouge</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getVert</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getBleu</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getNom</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>afficher</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Adresse</nomClasse>
         <attributs>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>rue</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>ville</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>codePostal</nomAttribut>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>public</visibilite>
+            <visibilite>+</visibilite>
             <parametres>
                 <parametre>
                     <type>String</type>
@@ -379,40 +379,40 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>String</typeRetour>
                 <nomMethode>getVille</nomMethode>
             </methode>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>afficher</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Universite</nomClasse>
         <attributs>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>String</type>
                 <nomAttribut>nom</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>Etudiant[]</type>
                 <nomAttribut>etudiants</nomAttribut>
             </attribut>
             <attribut>
-                <visibilite>private</visibilite>
+                <visibilite>-</visibilite>
                 <type>Adresse</type>
                 <nomAttribut>adresse</nomAttribut>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>public</visibilite>
+            <visibilite>+</visibilite>
             <parametres>
                 <parametre>
                     <type>String</type>
@@ -426,7 +426,7 @@
         </constructeur>
         <methodes>
             <methode>
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>ajouterEtudiant</nomMethode>
                 <parametres>
@@ -437,30 +437,30 @@
                 </parametres>
             </methode>
             <methode statique="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>afficherNom</nomMethode>
             </methode>
         </methodes>
     </classe>
     <classe final="true">
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Calcul</nomClasse>
         <attributs>
             <attribut statique="true" constante="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <type>double</type>
                 <nomAttribut>PI</nomAttribut>
                 <valeurConstanteEnum>3.14159</valeurConstanteEnum>
             </attribut>
         </attributs>
         <constructeur>
-            <visibilite>private</visibilite>
+            <visibilite>-</visibilite>
         </constructeur>
         <methodes>
             <methode statique="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>additionner</nomMethode>
                 <parametres>
@@ -475,7 +475,7 @@
                 </parametres>
             </methode>
             <methode statique="true">
-                <visibilite>public</visibilite>
+                <visibilite>+</visibilite>
                 <typeRetour>double</typeRetour>
                 <nomMethode>multiplier</nomMethode>
                 <parametres>

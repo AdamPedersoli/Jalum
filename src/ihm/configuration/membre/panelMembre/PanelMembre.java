@@ -20,83 +20,87 @@ import src.ihm.configuration.membre.btnMembre.BtnMembre;
 
 public class PanelMembre extends JPanel implements ActionListener
 {
-    protected PanelConfiguration panelConfiguration;
-    
-    protected BtnAcceuil btnAcceuil;
-    protected boolean estActif;
+	protected PanelConfiguration	panelConfiguration;
 
-    private PanelMembres panelMembres;
-    private JScrollPane spMembres;
+	protected BtnAcceuil			btnAcceuil;
+	protected boolean				estActif;
 
-    protected JButton btnAddMembre;
+	private PanelMembres			panelMembres;
+	private JScrollPane				spMembres;
 
-    protected PanelMembre(PanelConfiguration panelConfiguration)
-    {
-        this.panelConfiguration = panelConfiguration;
-        this.estActif = false;
+	protected JButton				btnAddMembre;
 
-        StyleOutils.setBackground( this, null );
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.setMinimumSize(new Dimension( Integer.MAX_VALUE, 150 ));
-        this.setMaximumSize(new Dimension( Integer.MAX_VALUE, 500 ) );
-        this.setAlignmentX(Component.LEFT_ALIGNMENT);
+	protected PanelMembre(PanelConfiguration panelConfiguration)
+	{
+		this.panelConfiguration = panelConfiguration;
+		this.estActif = false;
 
-        this.panelMembres = new PanelMembres( this );
-        this.btnAddMembre = new JButton();
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 150 ) );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 500 ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+
+		this.panelMembres = new PanelMembres( this );
+		this.btnAddMembre = new JButton();
 
 
-        this.spMembres = new JScrollPane(this.panelMembres);
-        StyleOutils.addStyleScrollPane(this.spMembres);
+		this.spMembres = new JScrollPane( this.panelMembres );
+		StyleOutils.addStyleScrollPane( this.spMembres );
 
-        StyleOutils.addStyleBtnAdd(this.btnAddMembre);
+		StyleOutils.addStyleBtnAdd( this.btnAddMembre );
 
-        this.add(this.spMembres);
-        this.add(this.btnAddMembre);
+		this.add( this.spMembres );
+		this.add( this.btnAddMembre );
 
-        this.btnAddMembre.addActionListener(this);
-    }
+		this.btnAddMembre.addActionListener( this );
+	}
 
-    public void addMembre(BtnMembre btnMembre)
-    {
-        this.panelMembres.addMembre(btnMembre);
-        this.btnAcceuil.setTxtNb(this.panelMembres.getTaille());
-    }
 
-    public void actionPerformed(ActionEvent e)
-    {
-        if (e.getSource() == this.btnAcceuil)
-            this.setAttributsVisible(!this.estActif);
-    }
+	public void addMembre( BtnMembre btnMembre )
+	{
+		this.panelMembres.addMembre( btnMembre );
+		this.btnAcceuil.setTxtNb( this.panelMembres.getTaille() );
+	}
 
-    protected void setAttributsVisible(boolean isVisible)
-    {
-        this.estActif = isVisible;
 
-        if (this.estActif)
-        {
-            if (this.spMembres != null)
-                this.add(this.spMembres, 1);
+	public void actionPerformed( ActionEvent e )
+	{
+		if ( e.getSource() == this.btnAcceuil )
+			this.setAttributsVisible( !this.estActif );
+	}
 
-            this.setMinimumSize(new Dimension( Integer.MAX_VALUE, 150 ));
-            this.setMaximumSize(new Dimension( Integer.MAX_VALUE, 500 ) );
-            this.btnAcceuil.setIconFlecheBas();
-        }
-        else
-        {
-            if (this.spMembres != null)
-                this.remove(this.spMembres);
 
-            this.setMinimumSize(new Dimension( Integer.MAX_VALUE, 100 ));
-            this.setMaximumSize(new Dimension( Integer.MAX_VALUE, 100 ) );
-            this.btnAcceuil.setIconFlecheGauche();
-        }
+	protected void setAttributsVisible( boolean isVisible )
+	{
+		this.estActif = isVisible;
 
-        this.revalidate();
-        this.repaint();
-    }
+		if ( this.estActif )
+		{
+			if ( this.spMembres != null )
+				this.add( this.spMembres, 1 );
 
-    public void setPanelConfigurationAttributVisible( PanelConfigurationAttribut panelConfigurationAttribut, boolean estVisible, int indice )
-    {
+			this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 150 ) );
+			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 500 ) );
+			this.btnAcceuil.setIconFlecheBas();
+		}
+		else
+		{
+			if ( this.spMembres != null )
+				this.remove( this.spMembres );
 
-    }
+			this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 100 ) );
+			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 100 ) );
+			this.btnAcceuil.setIconFlecheGauche();
+		}
+
+		this.revalidate();
+		this.repaint();
+	}
+
+
+	public void setPanelConfigurationAttributVisible( PanelConfigurationAttribut panelConfigurationAttribut, boolean estVisible, int indice )
+	{
+
+	}
 }
