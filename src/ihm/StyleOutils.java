@@ -1,20 +1,29 @@
 package src.ihm;
 
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.SwingConstants;
-import javax.swing.JScrollPane;
-import javax.swing.JTextField;
-
+import java.awt.BasicStroke;
 import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.BasicStroke;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Rectangle;
+import java.awt.RenderingHints;
+
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.ListCellRenderer;
+import javax.swing.SwingConstants;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+
+import src.ihm.configuration.choix.PanelChoix;
+import src.ihm.configuration.choix.PanelChoixDeclaration;
 
 public class StyleOutils 
 {
@@ -101,19 +110,90 @@ public class StyleOutils
     {
         return new JTextField()
         {
+            @Override 
             protected void paintComponent(Graphics g)
             {
-                
-                
                 Graphics2D g2 = (Graphics2D) g.create();
 
                 g2.setColor( getBackground() );
                 g2.fillRoundRect( 0, 0, getWidth(), getHeight(), 15, 15 );
-                g2.setColor(new Color(245, 245, 245)); // Couleur de la bordure
-                g2.setStroke(new BasicStroke(2));       // Épaisseur
+                g2.setColor(new Color(245, 245, 245));
+                g2.setStroke(new BasicStroke(2));
                 g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 15, 15);
 
                 super.paintComponent(g);
+                g2.dispose();
+            }
+        };
+    }
+
+    public static ListCellRenderer<PanelChoix> getLstCellRend()
+    {
+        return new ListCellRenderer<PanelChoix>()
+        {
+            @Override
+            public JComponent getListCellRendererComponent( JList<? extends PanelChoix> list, PanelChoix choix, int index, boolean isSelected, boolean cellHasFocus)
+            {
+                if (index == -1)
+                    return new JLabel(choix.toString());
+                return choix;
+            }
+        };
+    }
+
+    public static JComboBox<PanelChoix> getCombo()
+    {
+        return new JComboBox<PanelChoix>()
+        {
+            {
+                setOpaque(false);
+                setBackground(Color.WHITE);
+                setBorder(null);
+                setFocusable(false);
+                setPreferredSize(new Dimension(200, 40));
+
+                setUI(new BasicComboBoxUI()
+                {
+                    @Override
+                    protected JButton createArrowButton()
+                    {
+                        JButton btn = new JButton();
+                        btn.setBorder(null);
+                        btn.setContentAreaFilled(false);
+                        btn.setFocusPainted(false);
+                        btn.setOpaque(false);
+                        return btn;
+                    }
+
+                    @Override
+                    public void paintCurrentValueBackground(
+                        Graphics g, Rectangle bounds, boolean hasFocus)
+                    {
+                        
+                    }
+                });
+            }
+
+            @Override
+            protected void paintComponent(Graphics g)
+            {
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                StyleOutils.dessinerArrondi(g, this);
+
+                super.paintComponent(g);
+
+                g2 = (Graphics2D) g.create();
+
+                g2.setColor(new Color(245, 245, 245));
+                g2.setStroke(new BasicStroke(2));
+                g2.drawRoundRect(
+                    1, 1,
+                    getWidth() - 3,
+                    getHeight() - 3,
+                    15, 15
+                );
+
                 g2.dispose();
             }
         };

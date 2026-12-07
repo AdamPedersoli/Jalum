@@ -5,7 +5,7 @@ import java.util.List;
 public abstract class MembreClasse
 {
     protected String         nom;
-    private List<Variable> lstParametres;
+    private   List<Variable> lstParametres;
     protected Visibilite     visibilite;
 
     protected MembreClasse( String nom, List<Variable> lstParametres, Visibilite visibilite )

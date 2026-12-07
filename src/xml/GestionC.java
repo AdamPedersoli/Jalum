@@ -21,11 +21,13 @@ import src.metier.Methode;
 import src.metier.Classe;
 import src.metier.Projet;
 
-public class GestionC {
+public class GestionC
+{
     private SAXBuilder sxb;
     private List<Projet> lstProjets;
 
-    public GestionC() {
+    public GestionC()
+    {
         this.lstProjets = new ArrayList<Projet>();
         this.sxb = new SAXBuilder();
     }

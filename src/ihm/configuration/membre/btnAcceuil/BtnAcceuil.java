@@ -1,12 +1,10 @@
 package src.ihm.configuration.membre.btnAcceuil;
 
+import java.awt.FlowLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-
-import java.awt.FlowLayout;
-
-import src.ihm.StyleOutils;
 import src.ihm.LblIconFleche;
+import src.ihm.StyleOutils;
 
 public abstract class BtnAcceuil extends JButton
 {

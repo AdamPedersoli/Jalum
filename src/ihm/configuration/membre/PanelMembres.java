@@ -70,9 +70,7 @@ public class PanelMembres extends JPanel
             if ( btnMembre == this.lstBtnMembre.get(cpt) )
             {
                 if ( estVisible )
-                {
                     this.add( panelConfigurationAttribut, cpt + 1 );
-                }
                 else
                     this.remove(panelConfigurationAttribut);
 
