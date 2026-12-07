@@ -1,15 +1,14 @@
 package src.ihm.configuration;
 
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
-
-import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.panelMembre.PanelAttribut;
-import src.ihm.configuration.membre.panelMembre.PanelMethode;
-import src.ihm.Frame;
-
 import java.awt.Component;
 import java.awt.Dimension;
+import javax.swing.BoxLayout;
+import javax.swing.JPanel;
+import src.ihm.Frame;
+import src.ihm.StyleOutils;
+import src.ihm.configuration.info.PanelInfo;
+import src.ihm.configuration.membre.panelMembre.PanelAttribut;
+import src.ihm.configuration.membre.panelMembre.PanelMethode;
 
 public class PanelConfiguration extends JPanel
 {
@@ -54,6 +53,6 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelAttribut );
 		this.add( this.panelMethode );
 
-		this.setPreferredSize( new Dimension( 400, Integer.MAX_VALUE ) );
+		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
 	}
 }

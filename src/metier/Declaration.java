@@ -3,7 +3,7 @@ package src.metier;
 public enum Declaration
 {
     CLASSE( "classe" ),
-    ENUMERATION( "enumération" ),
+    ENUMERATION( "enumeration" ),
     INTERFACE( "interface" );
 
     private final String declaration;

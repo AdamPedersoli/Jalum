@@ -1,9 +1,7 @@
 package src;
 
-import src.ihm.Frame;
-
 import java.io.File;
-
+import src.ihm.Frame;
 import src.xml.GestionC;
 
 public class Controleur

@@ -1,19 +1,16 @@
 package src.ihm.configuration.membre.btnMembre;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-
+import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.GridLayout;
 import java.awt.Graphics2D;
-import java.awt.BasicStroke;
-
+import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 import src.ihm.LblIconFleche;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelConfigurationAttribut;
