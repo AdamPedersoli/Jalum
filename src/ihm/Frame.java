@@ -16,18 +16,18 @@ import javax.swing.JFrame;
 
 public class Frame extends JFrame
 {
-	private Controleur								ctrl;
+	private Controleur ctrl;
 
-	private HashMap<BtnClasse, PanelConfiguration>	mapConfiguration;
+	private HashMap<BtnClasse, PanelConfiguration> mapConfiguration;
 
 	public Frame(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
 		this.mapConfiguration = new HashMap<BtnClasse, PanelConfiguration>();
 
-		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
-		this.setLayout( new BorderLayout() );
-		this.setBackground( Color.WHITE );
+		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setLayout(new BorderLayout());
+		this.setBackground(Color.WHITE);
 
 		PanelMenuBar panelMenuBar;
 		PanelConfiguration panelConfiguration;
@@ -36,23 +36,22 @@ public class Frame extends JFrame
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		panelMenuBar = new PanelMenuBar( this );
-		panelConfiguration = new PanelConfiguration( this );
-		panelInformation = new PanelInformation( this );
+		panelMenuBar = new PanelMenuBar(this);
+		panelConfiguration = new PanelConfiguration(this);
+		panelInformation = new PanelInformation(this);
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		this.add( panelMenuBar, BorderLayout.NORTH );
-		this.add( panelConfiguration, BorderLayout.EAST );
-		this.add( panelInformation, BorderLayout.WEST );
+		this.add(panelMenuBar, BorderLayout.NORTH);
+		this.add(panelConfiguration, BorderLayout.EAST);
+		this.add(panelInformation, BorderLayout.WEST);
 
-		this.setVisible( true );
+		this.setVisible(true);
 	}
 
-
-	public void scannerFichier( File path )
+	public void scannerFichier(File path)
 	{
-		this.ctrl.scannerFichier( path );
+		this.ctrl.scannerFichier(path);
 	}
 }

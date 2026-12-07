@@ -13,7 +13,7 @@ import javax.swing.JButton;
 
 import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelConfiguration;
-import src.ihm.configuration.PanelConfigurationAttribut;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribut;
 import src.ihm.configuration.membre.PanelMembres;
 import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;

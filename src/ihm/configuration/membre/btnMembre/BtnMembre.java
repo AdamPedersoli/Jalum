@@ -13,7 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import src.ihm.LblIconFleche;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfigurationAttribut;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
 import src.ihm.configuration.membre.PanelMembres;
 
 public class BtnMembre extends JPanel implements ActionListener
@@ -30,7 +30,7 @@ public class BtnMembre extends JPanel implements ActionListener
 
 	private boolean estActif;
 
-	private PanelConfigurationAttribut panelConfigurationAttribut;
+	protected PanelConfigurationMembre panelConfigurationMembre;
 
 	public BtnMembre()
 	{
@@ -38,7 +38,7 @@ public class BtnMembre extends JPanel implements ActionListener
 		this.couleurBordure = new Color(245, 245, 245);
 
 		this.setLayout(new GridLayout(0, 1));
-		this.setBackground(new Color(0, 255, 0));
+		StyleOutils.setBackground(this, null);
 
 		this.btn = new JButton()
 		{
@@ -71,8 +71,6 @@ public class BtnMembre extends JPanel implements ActionListener
 		this.btn.setOpaque(false);
 
 		this.btn.setBackground(new Color(245, 245, 245));
-
-		this.panelConfigurationAttribut = new PanelConfigurationAttribut();
 
 		panelText = new JPanel();
 		panelText.setOpaque(false);
@@ -119,13 +117,13 @@ public class BtnMembre extends JPanel implements ActionListener
 				this.btn.setBackground(new Color(238, 242, 255));
 				this.setCouleurBordure(new Color(199, 209, 255));
 				this.lblIconFleche.setIconFlecheBas();
-				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationAttribut, estActif);
+				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationMembre, estActif);
 			} else
 			{
 				this.btn.setBackground(new Color(245, 245, 245));
 				this.setCouleurBordure(new Color(245, 245, 245));
 				this.lblIconFleche.setIconFlecheGauche();
-				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationAttribut, estActif);
+				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationMembre, estActif);
 				this.estActif = estActif;
 			}
 

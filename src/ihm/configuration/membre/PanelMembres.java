@@ -8,8 +8,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfigurationAttribut;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribut;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.panelMembre.PanelMembre;
 
@@ -64,7 +65,7 @@ public class PanelMembres extends JPanel
 	}
 
 	public void setPanelConfigurationAttributVisible(BtnMembre btnMembre,
-			PanelConfigurationAttribut panelConfigurationAttribut, boolean estVisible)
+			PanelConfigurationMembre panelConfigurationAttribut, boolean estVisible)
 	{
 		for (int cpt = 0; cpt < this.lstBtnMembre.size(); cpt++)
 			if (btnMembre == this.lstBtnMembre.get(cpt))
