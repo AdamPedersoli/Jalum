@@ -1,4 +1,4 @@
-package ihm.configuration.membre.btnTitre;
+package src.ihm.configuration.membre.btnTitre;
 
 public class BtnTitreMethode extends BtnTitreMembre
 {

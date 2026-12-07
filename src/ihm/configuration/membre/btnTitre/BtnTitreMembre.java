@@ -1,5 +1,5 @@
 
-package ihm.configuration.membre.btnTitre;
+package src.ihm.configuration.membre.btnTitre;
 
 import java.awt.FlowLayout;
 import java.awt.Color;

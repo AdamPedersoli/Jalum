@@ -16,13 +16,13 @@ public class PanelMethode extends PanelMembre
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		super.btnAcceuil = new BtnTitreMethode();
-		StyleOutils.removeStyleBtn(this.btnAcceuil);
+		super.btnTitreMembre = new BtnTitreMethode();
+		StyleOutils.removeStyleBtn(this.btnTitreMembre);
 		super.btnAddMembre.setText("+ Ajouter une methode");
 
-		this.add(btnAcceuil, 0);
+		this.add(btnTitreMembre, 0);
 
-		this.btnAcceuil.addActionListener(this);
+		this.btnTitreMembre.addActionListener(this);
 
 		super.setAttributsVisible(!this.estActif);
 	}

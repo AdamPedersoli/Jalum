@@ -15,7 +15,7 @@ import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.PanelConfigurationAttribut;
 import src.ihm.configuration.membre.PanelMembres;
-import src.ihm.configuration.membre.btnTitre.*;
+import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 
 public class PanelMembre extends JPanel implements ActionListener
