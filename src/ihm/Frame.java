@@ -4,19 +4,21 @@ import src.Controleur;
 import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.menu_bar.PanelMenuBar;
+import src.ihm.PanelVision;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 
 import java.io.File;
 import java.util.HashMap;
+import java.util.List;
 
 import javax.swing.JFrame;
 
 public class Frame extends JFrame
 {
     private Controleur ctrl;
-
+    private PanelVision panelVision;
     private HashMap<BtnClasse, PanelConfiguration> mapConfiguration;
 
     public Frame( Controleur ctrl )
@@ -34,14 +36,16 @@ public class Frame extends JFrame
         /*-------------------------*/
         // Creation des composants //
         /*-------------------------*/
-        panelMenuBar = new PanelMenuBar( this );
-        panelConfiguration = new PanelConfiguration( this );
+        panelMenuBar = new PanelMenuBar(this);
+        panelConfiguration = new PanelConfiguration(this);
+        this.panelVision = new PanelVision(this.ctrl);
         
         /*-------------------------------*/
         // Positionnement des composants //
         /*-------------------------------*/
         this.add( panelMenuBar, BorderLayout.NORTH );
         this.add( panelConfiguration, BorderLayout.EAST );
+        this.add( this.panelVision, BorderLayout.CENTER );
 
         this.setVisible( true );
     }
@@ -49,5 +53,27 @@ public class Frame extends JFrame
     public void scannerFichier( File path )
     {
         this.ctrl.scannerFichier( path );
+    }
+
+    public void viderVision()
+    {
+        this.panelVision.vider();
+    }
+
+        public void addClasse( String       nom,
+                           String       stereotype,
+                           boolean      estAbstraite,
+                           List<String> lstConstantes,
+                           List<String> lstAttributs,
+                           List<String> lstConstructeurs,
+                           List<String> lstMethodes )        
+    {
+        this.panelVision.addClasse( nom,
+                                    stereotype,
+                                    estAbstraite,
+                                    lstConstantes,
+                                    lstAttributs,
+                                    lstConstructeurs,
+                                    lstMethodes );
     }
 }

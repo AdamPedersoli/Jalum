@@ -31,14 +31,24 @@ public class Controleur
         this.frame = new Frame( this );
     }
 
-    public void scannerFichier( File path )
+    public void scannerFichier(File path)
     {
-        Projet nouveau = this.gestC.scannerFichier( path );
+        Projet nouveau = this.gestC.scannerFichier(path);
 
         if ( nouveau != null )
         {
             this.projet = nouveau;
-            this.frame.afficherProjet();
+            this.frame.viderVision();
+            for(int i=0; i < this.getNbClasses(); i++)
+            {
+                this.frame.addClasse(this.getNomClasse(i),
+                                     this.getStereotype(i),
+                                     this.estAbstraite(i),
+                                     this.getConstantesEnum(i),
+                                     this.getConstructeurs(i),
+                                     this.getAttributs(i),
+                                     this.getMethodes(i));
+            }
         }
     }
 
