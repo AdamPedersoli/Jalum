@@ -39,5 +39,15 @@ public class ConstanteEnum
             return;
         this.lstNomVariable.set( idxType, type );
     }
+
+    public String toString()
+    {
+        String lstNomVariable = "";
+
+        for ( String v : this.lstNomVariable )
+            lstNomVariable += v + ", ";
+
+        return this.nom + " ( " + lstNomVariable.substring(0, lstNomVariable.length() - 2) + " )";
+    }
 }
  

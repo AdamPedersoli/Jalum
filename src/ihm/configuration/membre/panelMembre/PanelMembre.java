@@ -1,6 +1,5 @@
 package src.ihm.configuration.membre.panelMembre;
 
-import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,7 +8,6 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.membre.PanelMembres;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
@@ -17,26 +15,20 @@ import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribu
 
 public class PanelMembre extends JPanel implements ActionListener
 {
-	protected PanelConfiguration panelConfiguration;
-
 	protected BtnTitreMembre btnTitreMembre;
 	protected boolean estActif;
 
-	private PanelMembres panelMembres;
-	private JScrollPane spMembres;
+	protected  PanelMembres panelMembres;
+	protected  JScrollPane spMembres;
 
 	protected JButton btnAddMembre;
 
-	protected PanelMembre(PanelConfiguration panelConfiguration)
+	protected PanelMembre()
 	{
-		this.panelConfiguration = panelConfiguration;
 		this.estActif = false;
 
 		StyleOutils.setBackground(this, null);
 		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-		this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 150));
-		this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 500));
-		this.setAlignmentX(Component.LEFT_ALIGNMENT);
 
 		this.panelMembres = new PanelMembres(this);
 		this.btnAddMembre = new JButton();
@@ -69,22 +61,23 @@ public class PanelMembre extends JPanel implements ActionListener
 		this.estActif = isVisible;
 
 		if (this.estActif)
-			{
-				if (this.spMembres != null)
-					this.add(this.spMembres, 1);
+		{
+			if (this.spMembres != null)
+				this.add(this.spMembres, 1);
 
-				this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 150));
-				this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 500));
-				this.btnTitreMembre.setIconFlecheBas();
-			} else
-			{
-				if (this.spMembres != null)
-					this.remove(this.spMembres);
+			this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 150));
+			this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 500));
+			this.btnTitreMembre.setIconFlecheBas();
+		} 
+		else
+		{
+			if (this.spMembres != null)
+				this.remove(this.spMembres);
 
-				this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 100));
-				this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
-				this.btnTitreMembre.setIconFlecheGauche();
-			}
+			this.setMinimumSize(new Dimension(Integer.MAX_VALUE, 100));
+			this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 100));
+			this.btnTitreMembre.setIconFlecheGauche();
+		}
 
 		this.revalidate();
 		this.repaint();

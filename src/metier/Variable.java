@@ -44,5 +44,4 @@ public class Variable
     {
         return this.nom + " : " + this.type;
     }
-
 }

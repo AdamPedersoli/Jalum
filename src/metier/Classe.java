@@ -5,35 +5,43 @@ import java.util.List;
 
 public class Classe
 {
-    private boolean             estAbstraite;
-    private boolean             estStatique;
-    private boolean             estConstante;
+    private int posX;
+    private int posY;
 
-    private Visibilite          visibilite;
-    private Declaration         declaration;
-    private String              nom;
+    private boolean estAbstraite;
+    private boolean estStatique;
+    private boolean estConstante;
 
-    private List<Classe>        lstHeritages;
-    private List<Classe>        lstImplementations;
-    private List<Classe>        lstImbrications;
+    private Visibilite visibilite;
+    private Declaration declaration;
+    private String nom;
 
-    private List<Constructeur>  lstConstructeur;
-    private List<Attribut>      lstAttributs;
-    private List<Methode>       lstMethodes;
+    private List<Classe> lstHeritages;
+    private List<Classe> lstImplementations;
+    private List<Classe> lstImbrications;
+
+    private List<Constructeur> lstConstructeur;
+    private List<Attribut> lstAttributs;
+    private List<Methode> lstMethodes;
     private List<ConstanteEnum> lstConstantesEnum;
 
     public Classe()
     {
-        this( false, false, false, Visibilite.PUBLIC, Declaration.CLASSE, null );
+        this( 0, 0, false, false, false, Visibilite.PUBLIC, Declaration.CLASSE, null);
     }
 
-    public Classe( boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite, Declaration declaration, String nom )
+    public Classe( int posX, int posY, boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite,
+            Declaration declaration, String nom)
     {
-        setClasse( estAbstraite, estStatique, estConstante, visibilite, declaration, nom );
+        setClasse( posX, posY, estAbstraite, estStatique, estConstante, visibilite, declaration, nom);
     }
 
-    public Classe setClasse( boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite, Declaration declaration, String nom )
+    public Classe setClasse( int posX, int posY, boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite,
+            Declaration declaration, String nom)
     {
+        this.posX = posX;
+        this.posY = posY;
+        
         this.estAbstraite = estAbstraite;
         this.estStatique = estStatique;
         this.estConstante = estConstante;
@@ -48,7 +56,7 @@ public class Classe
 
         this.lstConstructeur = new ArrayList<Constructeur>();
         this.lstAttributs = new ArrayList<Attribut>();
-        this.lstMethodes  = new ArrayList<Methode>();
+        this.lstMethodes = new ArrayList<Methode>();
         this.lstConstantesEnum = new ArrayList<ConstanteEnum>();
 
         return this;
@@ -58,53 +66,54 @@ public class Classe
     // Cration avec la class GestionC //
     // ------------------------------ //
 
-    public void addHeritage( Classe classe )
+    public void addHeritage(Classe classe)
     {
-        if ( classe == null || this.lstHeritages.contains( classe ) )
+        if (classe == null || this.lstHeritages.contains(classe))
             return;
-        this.lstHeritages.add( classe );
+        this.lstHeritages.add(classe);
     }
 
-    public void addImplementation( Classe classe )
+    public void addImplementation(Classe classe)
     {
-        if ( classe == null || this.lstImplementations.contains( classe ) )
+        if (classe == null || this.lstImplementations.contains(classe))
             return;
-        this.lstImplementations.add( classe );
+        this.lstImplementations.add(classe);
     }
 
-    public void addImbrication( Classe classe )
+    public void addImbrication(Classe classe)
     {
-        if ( classe == null || this.lstImbrications.contains( classe ) )
+        if (classe == null || this.lstImbrications.contains(classe))
             return;
-        this.lstImbrications.add( classe );
+        this.lstImbrications.add(classe);
     }
 
-    public void addAttribut( Attribut attribut )
+    public void addAttribut(Attribut attribut)
     {
-        if ( attribut == null || this.lstAttributs.contains( attribut ) )
+        if (attribut == null || this.lstAttributs.contains(attribut))
             return;
-        this.lstAttributs.add( attribut );
+        this.lstAttributs.add(attribut);
     }
 
-    public void addConstructeur( Constructeur constructeur )
+    public void addConstructeur(Constructeur constructeur)
     {
-        if ( constructeur == null )
+        if (constructeur == null)
             return;
-        this.lstConstructeur.add( constructeur );
+        this.lstConstructeur.add(constructeur);
     }
 
-    public void addMethode( Methode methode )
+    public void addMethode(Methode methode)
     {
-        if ( methode == null || this.lstMethodes.contains( methode ) )
+        if (methode == null || this.lstMethodes.contains(methode))
             return;
-        this.lstMethodes.add( methode );
+        this.lstMethodes.add(methode);
     }
 
-    public void addConstanteEnum( ConstanteEnum constanteEnum )
+    public void addConstanteEnum(ConstanteEnum constanteEnum)
     {
-        if ( constanteEnum == null || this.declaration == null || ! this.declaration.equals( Declaration.ENUMERATION ) || this.lstConstantesEnum.contains( constanteEnum ) )
+        if (constanteEnum == null || this.declaration == null || !this.declaration.equals(Declaration.ENUMERATION)
+                || this.lstConstantesEnum.contains(constanteEnum))
             return;
-        this.lstConstantesEnum.add( constanteEnum );
+        this.lstConstantesEnum.add(constanteEnum);
     }
 
     public String getNom()
@@ -116,32 +125,42 @@ public class Classe
     // Modification de la classe Classe //
     // -------------------------------- //
 
-    public void setNom( String nom )
+    public void setPosX( int posX )
+    {
+        this.posX = posX;
+    }
+
+    public void setPosY( int posY )
+    {
+        this.posY = posY;
+    }
+
+    public void setNom(String nom)
     {
         this.nom = nom;
     }
 
-    public void setDeclaration( String declaration )
+    public void setDeclaration(String declaration)
     {
         this.declaration = Declaration.getConstante(declaration);
     }
 
-    public void setVisibilite( char visibilite )
+    public void setVisibilite(char visibilite)
     {
         this.visibilite = Visibilite.getConstante(visibilite);
     }
 
-    public void setEstAbstraite( boolean estAbstraite )
+    public void setEstAbstraite(boolean estAbstraite)
     {
         this.estAbstraite = estAbstraite;
     }
 
-    public void setEstStatique( boolean estStatique )
+    public void setEstStatique(boolean estStatique)
     {
         this.estStatique = estStatique;
     }
 
-    public void setEstConstante( boolean estConstante )
+    public void setEstConstante(boolean estConstante)
     {
         this.estConstante = estConstante;
     }
@@ -152,35 +171,35 @@ public class Classe
 
     public void addConstructeur()
     {
-        this.lstConstructeur.add( new Constructeur() );
+        this.lstConstructeur.add(new Constructeur( nom ));
     }
 
-    public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
+    public void setNomConstructeur(int idxConstructeur, String nomConstructeur)
     {
-        this.lstConstructeur.get( idxConstructeur ).setNom( nomConstructeur );
+        this.lstConstructeur.get(idxConstructeur).setNom(nomConstructeur);
     }
 
-    public void setVisibiliteConstructeur( int idxConstructeur, char visibilite )
+    public void setVisibiliteConstructeur(int idxConstructeur, char visibilite)
     {
-        this.lstConstructeur.get( idxConstructeur ).setVisibilite(visibilite);
+        this.lstConstructeur.get(idxConstructeur).setVisibilite(visibilite);
     }
-    
+
     // ---------------------------------- //
     // Modification de la classe Varaible //
 
-    public void addVariableConstructeur( int idxConstructeur )
+    public void addVariableConstructeur(int idxConstructeur)
     {
-        this.lstConstructeur.get( idxConstructeur ).addVariable();
+        this.lstConstructeur.get(idxConstructeur).addVariable();
     }
 
-    public void setNomVariableConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
+    public void setNomVariableConstructeur(int idxConstructeur, int idxVariable, String nomVariable)
     {
-        this.lstConstructeur.get( idxConstructeur ).setNomVariable(idxVariable, nomVariable);
+        this.lstConstructeur.get(idxConstructeur).setNomVariable(idxVariable, nomVariable);
     }
 
-    public void setTypeVariableConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
+    public void setTypeVariableConstructeur(int idxConstructeur, int idxVariable, String typeVariable)
     {
-        this.lstConstructeur.get( idxConstructeur ).setTypeVariable( idxVariable, typeVariable );
+        this.lstConstructeur.get(idxConstructeur).setTypeVariable(idxVariable, typeVariable);
     }
 
     // --------------------------------- //
@@ -189,60 +208,60 @@ public class Classe
 
     public void addMethode()
     {
-        this.lstMethodes.add( new Methode() );
+        this.lstMethodes.add(new Methode());
     }
 
-    public void setNomMethode( int idxMethode, String nomMethode )
+    public void setNomMethode(int idxMethode, String nomMethode)
     {
-        this.lstMethodes.get( idxMethode ).setNom( nomMethode );
+        this.lstMethodes.get(idxMethode).setNom(nomMethode);
     }
 
-    public void setVisibiliteMethode( int idxMethode, char visibilite )
+    public void setVisibiliteMethode(int idxMethode, char visibilite)
     {
-        this.lstMethodes.get( idxMethode ).setVisibilite(visibilite);
+        this.lstMethodes.get(idxMethode).setVisibilite(visibilite);
     }
 
-    public void setEstAbstraiteMethode( int idxMethode, boolean estAbstraite )
+    public void setEstAbstraiteMethode(int idxMethode, boolean estAbstraite)
     {
-        this.lstMethodes.get( idxMethode ).setEstAbstraite(estAbstraite);
+        this.lstMethodes.get(idxMethode).setEstAbstraite(estAbstraite);
     }
 
-    public void setEstStatiqueMethode( int idxMethode, boolean estStatique )
+    public void setEstStatiqueMethode(int idxMethode, boolean estStatique)
     {
-        this.lstMethodes.get( idxMethode ).setEstStatique(estStatique);
+        this.lstMethodes.get(idxMethode).setEstStatique(estStatique);
     }
 
-    public void setEstConstanteMethode( int idxMethode, boolean estConstante )
+    public void setEstConstanteMethode(int idxMethode, boolean estConstante)
     {
-        this.lstMethodes.get( idxMethode ).setEstConstante(estConstante);
+        this.lstMethodes.get(idxMethode).setEstConstante(estConstante);
     }
 
-    public void setEstSyncroMethode( int idxMethode, boolean estSyncro )
+    public void setEstSyncroMethode(int idxMethode, boolean estSyncro)
     {
-        this.lstMethodes.get( idxMethode ).setEstSyncro(estSyncro);
+        this.lstMethodes.get(idxMethode).setEstSyncro(estSyncro);
     }
 
-    public void setTypeRetourMethode( int idxMethode, String typeRetour )
+    public void setTypeRetourMethode(int idxMethode, String typeRetour)
     {
-        this.lstMethodes.get( idxMethode ).setTypeRetour(typeRetour);
+        this.lstMethodes.get(idxMethode).setTypeRetour(typeRetour);
     }
 
     // ---------------------------------- //
     // Modification de la classe Variable //
 
-    public void addVariableMethode( int idxMethode )
+    public void addVariableMethode(int idxMethode)
     {
-        this.lstMethodes.get( idxMethode ).addVariable();
+        this.lstMethodes.get(idxMethode).addVariable();
     }
 
-    public void setNomVariableMethode( int idxMethode, int idxVariable, String nomVariable )
+    public void setNomVariableMethode(int idxMethode, int idxVariable, String nomVariable)
     {
-        this.lstMethodes.get( idxMethode ).setNomVariable( idxVariable, nomVariable );
+        this.lstMethodes.get(idxMethode).setNomVariable(idxVariable, nomVariable);
     }
 
-    public void setTypeVariableMethode( int idxMethode, int idxVariable, String typeVariable )
+    public void setTypeVariableMethode(int idxMethode, int idxVariable, String typeVariable)
     {
-        this.lstMethodes.get( idxMethode ).setTypeVariable( idxVariable, typeVariable );
+        this.lstMethodes.get(idxMethode).setTypeVariable(idxVariable, typeVariable);
     }
 
     // ---------------------------------- //
@@ -251,27 +270,27 @@ public class Classe
 
     public void addAttribut()
     {
-        this.lstAttributs.add( new Attribut() );
+        this.lstAttributs.add(new Attribut());
     }
 
-    public void setVisibiliteAttribut( int idxAttribut, char visibilite )
+    public void setVisibiliteAttribut(int idxAttribut, char visibilite)
     {
-        this.lstAttributs.get( idxAttribut ).setVisibilite( visibilite );
+        this.lstAttributs.get(idxAttribut).setVisibilite(visibilite);
     }
 
-    public void setEstStatiqueAttribut( int idxAttribut, boolean estStatique )
+    public void setEstStatiqueAttribut(int idxAttribut, boolean estStatique)
     {
-        this.lstAttributs.get( idxAttribut ).setEstStatic( estStatique );
+        this.lstAttributs.get(idxAttribut).setEstStatic(estStatique);
     }
 
-    public void setNomAttribut( int idxAttribut, String nomAttribut )
+    public void setNomAttribut(int idxAttribut, String nomAttribut)
     {
-        this.lstAttributs.get( idxAttribut ).setNom( nomAttribut );
+        this.lstAttributs.get(idxAttribut).setNom(nomAttribut);
     }
 
-    public void setTypeAttribut( int idxAttribut, String typeAttribut )
+    public void setTypeAttribut(int idxAttribut, String typeAttribut)
     {
-        this.lstAttributs.get( idxAttribut ).setType( typeAttribut );
+        this.lstAttributs.get(idxAttribut).setType(typeAttribut);
     }
 
     // --------------------------------------- //
@@ -280,21 +299,21 @@ public class Classe
 
     public void addConstanteEnum()
     {
-        this.addConstanteEnum( new ConstanteEnum() );
+        this.addConstanteEnum(new ConstanteEnum());
     }
 
-    public void setNomConstanteEnum( int idxConstante, String nomConstante )
+    public void setNomConstanteEnum(int idxConstante, String nomConstante)
     {
-        this.lstConstantesEnum.get( idxConstante ).setNom( nomConstante );
+        this.lstConstantesEnum.get(idxConstante).setNom(nomConstante);
     }
 
-    public void addTypeConstanteEnum( int idxConstante, String type )
+    public void addTypeConstanteEnum(int idxConstante, String type)
     {
-        this.lstConstantesEnum.get( idxConstante ).addType( type );
+        this.lstConstantesEnum.get(idxConstante).addType(type);
     }
 
-    public void setTypeConstanteEnum( int idxConstante, int idxType, String type )
+    public void setTypeConstanteEnum(int idxConstante, int idxType, String type)
     {
-        this.lstConstantesEnum.get( idxConstante ).setType( idxType, type );
+        this.lstConstantesEnum.get(idxConstante).setType(idxType, type);
     }
 }

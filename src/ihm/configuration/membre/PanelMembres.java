@@ -1,5 +1,6 @@
 package src.ihm.configuration.membre;
 
+import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +11,6 @@ import javax.swing.JPanel;
 
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribut;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.panelMembre.PanelMembre;
 

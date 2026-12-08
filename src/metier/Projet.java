@@ -47,6 +47,16 @@ public class Projet
     // Modification de la classe Classe //
     // -------------------------------- //
 
+    public void setPosXClasse( String nomClasse, int posX )
+    {
+         this.getClasse( nomClasse ).setPosX(posX);
+    }
+
+    public void setPosYClasse( String nomClasse, int posY )
+    {
+         this.getClasse( nomClasse ).setPosX(posY);
+    }
+
     public void setNomClasse( String nomClasse, String nom )
     {
         this.getClasse( nomClasse ).setNom( nom );

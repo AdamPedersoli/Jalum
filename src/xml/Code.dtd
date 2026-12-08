@@ -5,7 +5,7 @@
 <!-- ============================================================ -->
 
 <!-- Un projet : un nom et au moins une classe -->
-<!ELEMENT projet    (nomProjet, classe+)>
+<!ELEMENT projet (nomProjet, classe+)>
 <!ELEMENT nomProjet (#PCDATA)>
 
 <!-- Une classe, une interface ou une enumeration -->
@@ -14,58 +14,58 @@
                   attributs?, constructeur*, methodes?)>
 <!ATTLIST classe
     abstraite (true | false) "false"
-    statique  (true | false) "false"
+    statique (true | false) "false"
     constante (true | false) "false"
-    final     (true | false) "false">
+    final (true | false) "false">
 
 <!-- Position de la classe dans la vue (en pixels) -->
 <!ELEMENT position (x, y)>
 <!ELEMENT x (#PCDATA)>
 <!ELEMENT y (#PCDATA)>
 
-<!ELEMENT visibilite  (#PCDATA)>   <!-- public | private | protected | package -->
+<!ELEMENT visibilite (#PCDATA)>   <!-- public | private | protected | package -->
 <!ELEMENT declaration (#PCDATA)>   <!-- classe | interface | enum -->
-<!ELEMENT nomClasse   (#PCDATA)>
+<!ELEMENT nomClasse (#PCDATA)>
 
 <!-- Heritage et implementations (noms de classes) -->
-<!ELEMENT heritages       (heritage+)>
-<!ELEMENT heritage        (#PCDATA)>
+<!ELEMENT heritages (heritage+)>
+<!ELEMENT heritage (#PCDATA)>
 <!ELEMENT implementations (implementation+)>
-<!ELEMENT implementation  (#PCDATA)>
+<!ELEMENT implementation (#PCDATA)>
 
 <!-- Constantes d'une enumeration -->
-<!ELEMENT constantesEnum       (constanteEnum+)>
-<!ELEMENT constanteEnum        (nomConstanteEnum, valeursConstanteEnum?)>
-<!ELEMENT nomConstanteEnum     (#PCDATA)>
+<!ELEMENT constantesEnum (constanteEnum+)>
+<!ELEMENT constanteEnum (nomConstanteEnum, valeursConstanteEnum?)>
+<!ELEMENT nomConstanteEnum (#PCDATA)>
 <!ELEMENT valeursConstanteEnum (valeurConstanteEnum+)>
-<!ELEMENT valeurConstanteEnum  (#PCDATA)>
+<!ELEMENT valeurConstanteEnum (#PCDATA)>
 
 <!-- Attributs (valeurConstanteEnum = valeur d'une constante) -->
-<!ELEMENT attributs    (attribut+)>
-<!ELEMENT attribut     (visibilite, type, nomAttribut, valeurConstanteEnum?)>
+<!ELEMENT attributs (attribut+)>
+<!ELEMENT attribut (visibilite, type, nomAttribut, valeurConstanteEnum?)>
 <!ATTLIST attribut
-    statique  (true | false) "false"
+    statique (true | false) "false"
     constante (true | false) "false"
-    final     (true | false) "false">
-<!ELEMENT type         (#PCDATA)>
-<!ELEMENT nomAttribut  (#PCDATA)>
+    final (true | false) "false">
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT nomAttribut (#PCDATA)>
 
 <!-- Constructeurs -->
 <!ELEMENT constructeur (visibilite, parametres?)>
 
 <!-- Methodes -->
-<!ELEMENT methodes    (methode+)>
-<!ELEMENT methode     (visibilite, typeRetour, nomMethode, parametres?)>
+<!ELEMENT methodes (methode+)>
+<!ELEMENT methode (visibilite, typeRetour, nomMethode, parametres?)>
 <!ATTLIST methode
-    abstraite   (true | false) "false"
-    statique    (true | false) "false"
-    constante   (true | false) "false"
-    final       (true | false) "false"
+    abstraite (true | false) "false"
+    statique (true | false) "false"
+    constante (true | false) "false"
+    final (true | false) "false"
     synchronise (true | false) "false">
-<!ELEMENT typeRetour  (#PCDATA)>
-<!ELEMENT nomMethode  (#PCDATA)>
+<!ELEMENT typeRetour (#PCDATA)>
+<!ELEMENT nomMethode (#PCDATA)>
 
 <!-- Parametres (constructeurs et methodes) -->
-<!ELEMENT parametres    (parametre+)>
-<!ELEMENT parametre     (type, nomParametre)>
-<!ELEMENT nomParametre  (#PCDATA)>
+<!ELEMENT parametres (parametre+)>
+<!ELEMENT parametre (type, nomParametre)>
+<!ELEMENT nomParametre (#PCDATA)>

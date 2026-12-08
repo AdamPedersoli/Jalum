@@ -21,4 +21,9 @@ public class Constante extends Variable
             return;
         this.valeur = valeur;
     }
+
+    public String toString()
+    {
+        return super.toString() + " = " + this.valeur;
+    }
 }

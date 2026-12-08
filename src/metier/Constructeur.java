@@ -5,9 +5,9 @@ import java.util.List;
 
 public class Constructeur extends MembreClasse
 {
-    public Constructeur()
+    public Constructeur( String nom )
     {
-        this( null, new ArrayList<Variable>(), Visibilite.PUBLIC );
+        this( nom, new ArrayList<Variable>(), Visibilite.PUBLIC );
     }
 
     public Constructeur( String nom, List<Variable> lstParametres, Visibilite visibilite )

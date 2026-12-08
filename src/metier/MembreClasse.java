@@ -50,10 +50,18 @@ public abstract class MembreClasse
         this.lstVariables.get(idxVariable).setNom(nomVariable);
     }
 
-
-
     public void setTypeVariable( int idxVariable, String typeVariable )
     {
         this.lstVariables.get(idxVariable).setVariable(typeVariable);
+    }
+
+    public String toString()
+    {
+        String lstVariable = "";
+
+        for ( Variable v : this.lstVariables )
+            lstVariable += v + ", ";
+
+        return this.visibilite.getVisibilite() + " " + this.nom + lstVariable.substring(0, lstVariable.length() - 2);
     }
 }

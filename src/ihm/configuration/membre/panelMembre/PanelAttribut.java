@@ -1,16 +1,16 @@
 package src.ihm.configuration.membre.panelMembre;
 
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.membre.btnMembre.BtnAttribut;
 import src.ihm.configuration.membre.btnTitre.BtnTitreAttribut;
 
 public class PanelAttribut extends PanelMembre
 {
-	public PanelAttribut(PanelConfiguration panelConfiguration)
+	public PanelAttribut()
 	{
-		super(panelConfiguration);
+		super();
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -18,6 +18,8 @@ public class PanelAttribut extends PanelMembre
 		super.btnTitreMembre = new BtnTitreAttribut();
 		StyleOutils.removeStyleBtn(this.btnTitreMembre);
 		super.btnAddMembre.setText("+ Ajouter un attribut");
+		this.setAlignmentX(Component.LEFT_ALIGNMENT);
+
 
 		this.add(btnTitreMembre, 0);
 

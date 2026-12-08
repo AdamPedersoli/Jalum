@@ -52,4 +52,9 @@ public class Methode extends MembreClasse
     {
         this.typeRetour = typeRetour;
     }
+
+    public String toString()
+    {
+        return super.toString() + " : " + this.typeRetour;
+    }
 }

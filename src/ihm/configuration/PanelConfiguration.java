@@ -26,7 +26,7 @@ public class PanelConfiguration extends JPanel
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
 		this.setAlignmentX( Component.LEFT_ALIGNMENT );
-
+		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -34,8 +34,8 @@ public class PanelConfiguration extends JPanel
 		this.panelTitre = new PanelTitre();
 		this.panelPresentation = new PanelPresentation();
 		this.panelInfo = new PanelInfo();
-		this.panelAttribut = new PanelAttribut( this );
-		this.panelMethode = new PanelMethode( this );
+		this.panelAttribut = new PanelAttribut();
+		this.panelMethode = new PanelMethode();
 
 		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
 		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
@@ -51,7 +51,5 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelInfo );
 		this.add( this.panelAttribut );
 		this.add( this.panelMethode );
-
-		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
 	}
 }

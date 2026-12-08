@@ -1,17 +1,17 @@
 package src.ihm.configuration.membre.panelMembre;
 
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.membre.btnTitre.BtnTitreMethode;
 import src.ihm.configuration.membre.btnMembre.BtnMethode;
 
 public class PanelMethode extends PanelMembre
 {
-	public PanelMethode(PanelConfiguration panelConfiguration)
+	public PanelMethode()
 	{
-		super(panelConfiguration);
+		super();
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -19,6 +19,7 @@ public class PanelMethode extends PanelMembre
 		super.btnTitreMembre = new BtnTitreMethode();
 		StyleOutils.removeStyleBtn(this.btnTitreMembre);
 		super.btnAddMembre.setText("+ Ajouter une methode");
+		this.setAlignmentX(Component.LEFT_ALIGNMENT);
 
 		this.add(btnTitreMembre, 0);
 

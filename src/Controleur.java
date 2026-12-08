@@ -15,7 +15,6 @@ public class Controleur
 	{
 		this.frame = new Frame( this );
 		this.gestC = new GestionC();
-				
 	}
 
 	public void scannerFichier( File path )
@@ -35,6 +34,16 @@ public class Controleur
     // -------------------------------- //
     // Modification de la classe Classe //
     // -------------------------------- //
+
+    public void setPosXClasse( String nomClasse, int posX )
+    {
+        this.projet.setPosXClasse(nomClasse, posX);
+    }
+
+    public void setPosYClasse( String nomClasse, int posY )
+    {
+        this.projet.setPosYClasse(nomClasse, posY);
+    }
 
 	public void setNomClasse( String nomClasse, String nom )
 	{
@@ -223,4 +232,3 @@ public class Controleur
 		new Controleur();
 	}
 }
- 

@@ -2,14 +2,23 @@ package src.ihm.configuration.membre.panelConfiguration;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
+
+import src.ihm.PanelTitre;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
+import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
+import src.ihm.configuration.membre.panelMembre.PanelMembre;
+import src.ihm.configuration.membre.panelMembre.PanelParametre;
 import src.metier.Visibilite;
 
 public class PanelConfigurationMethode extends PanelConfigurationMembre
@@ -57,9 +66,11 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre
 
         ////////////////////////////////
         
-        
+        PanelParametre panelParametre = new PanelParametre();
 
         ////////////////////////////////
+
+
 
         panelNom.add(lblNom, BorderLayout.WEST);
         panelNom.add(txtNom, BorderLayout.EAST);
@@ -75,5 +86,6 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre
         this.add(panelNom);
         this.add(panelVisibilite);
         this.add(panelCheckBox);
+        this.add(panelParametre);
     }
 }

@@ -55,4 +55,9 @@ public class Attribut
 	{
 		this.variable.setVariable( type );
 	}
+
+	public String toString()
+	{
+		return this.visibilite.getVisibilite() + " " + this.variable;
+	}
 }
