@@ -17,4 +17,15 @@ public enum Declaration
     {
         return this.declaration;
     }
+
+    public static Declaration getConstante( String nom )
+    {
+        for ( Declaration declaration : values() )
+        {
+            if ( declaration.getDeclaration().equals( nom ) )
+                return declaration;
+        }
+
+        return null;
+    }
 }

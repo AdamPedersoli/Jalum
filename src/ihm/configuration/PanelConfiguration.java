@@ -6,7 +6,6 @@ import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import src.ihm.Frame;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.info.PanelInfo;
 import src.ihm.configuration.membre.panelMembre.PanelAttribut;
 import src.ihm.configuration.membre.panelMembre.PanelMethode;
 

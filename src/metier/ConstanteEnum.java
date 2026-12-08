@@ -33,4 +33,11 @@ public class ConstanteEnum
         this.lstNomVariable.add( nomVariable );
     }
 
+    public void setType( int idxType, String type )
+    {
+        if ( type == null )
+            return;
+        this.lstNomVariable.set( idxType, type );
+    }
 }
+ 

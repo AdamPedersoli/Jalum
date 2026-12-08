@@ -1,22 +1,19 @@
 package src.ihm.configuration.membre.panelMembre;
 
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-import java.awt.Dimension;
-import java.awt.Component;
-
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelConfiguration;
-import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribut;
 import src.ihm.configuration.membre.PanelMembres;
-import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
+import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribut;
 
 public class PanelMembre extends JPanel implements ActionListener
 {

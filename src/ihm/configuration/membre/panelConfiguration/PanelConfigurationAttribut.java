@@ -3,17 +3,13 @@ package src.ihm.configuration.membre.panelConfiguration;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import javax.swing.BoxLayout;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.JComboBox;
-import javax.swing.JCheckBox;
-
 import src.ihm.StyleOutils;
-
-import src.ihm.configuration.choix.PanelChoixVisibilite;
 import src.ihm.configuration.choix.PanelChoix;
-
+import src.ihm.configuration.choix.PanelChoixVisibilite;
 import src.metier.Visibilite;
 
 public class PanelConfigurationAttribut extends PanelConfigurationMembre
@@ -63,28 +59,10 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre
 
         ///////////////////////////////////
 
-        JPanel panelCheckBox = new JPanel(new BorderLayout());
+        JPanel panelCheckBox = new JPanel( new FlowLayout() );
         StyleOutils.setBackground(panelCheckBox, null);
 
-        JPanel panelCheckBoxAbstraite = new JPanel(new FlowLayout());
-        StyleOutils.setBackground(panelCheckBoxAbstraite, null);
-
-        JCheckBox cbStatic = new JCheckBox();
-        JLabel lblStatic = new JLabel("Static");
-
-        panelCheckBoxAbstraite.add(cbStatic);
-        panelCheckBoxAbstraite.add(lblStatic);
-
-        //
-
-        JPanel panelCheckBoxFinal = new JPanel(new FlowLayout());
-        StyleOutils.setBackground(panelCheckBoxFinal, null);
-
-        JCheckBox cbFinal = new JCheckBox();
-        JLabel lblFinal = new JLabel("Final");
-
-        panelCheckBoxFinal.add(cbFinal);
-        panelCheckBoxFinal.add(lblFinal);
+        PanelCheckbox panelCbAbstraite = new PanelCheckbox( "Abstraite" );
 
         ///////////////////////////////////
 
@@ -97,8 +75,7 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre
         panelVisibilite.add(lblVisibilite, BorderLayout.WEST);
         panelVisibilite.add(cmbVisibilite, BorderLayout.EAST);
 
-        panelCheckBox.add(panelCheckBoxAbstraite, BorderLayout.WEST);
-        panelCheckBox.add(panelCheckBoxFinal, BorderLayout.EAST);
+        panelCheckBox.add( panelCbAbstraite );
 
         this.add(panelNom);
         this.add(panelType);

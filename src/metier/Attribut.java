@@ -8,15 +8,15 @@ public class Attribut
 
 	public Attribut()
 	{
-		this( false, Visibilite.PRIVATE, null );
+		this( false, Visibilite.PRIVATE, new Variable() );
 	}
 
 
 	public Attribut(boolean estStatic, Visibilite visibilite, Variable variable)
 	{
-		this.visibilite = Visibilite.PRIVATE;
-		this.estStatic = false;
-		this.variable = null;
+		this.visibilite = visibilite;
+		this.estStatic = estStatic;
+		this.variable = variable;
 	}
 
 
@@ -39,5 +39,20 @@ public class Attribut
 		if ( variable == null )
 			return;
 		this.variable = variable;
+	}
+
+	public void setVisibilite( char visibilite )
+	{
+		this.setVisibilite( Visibilite.getConstante( visibilite ) );
+	}
+
+	public void setNom( String nom )
+	{
+		this.variable.setNom( nom );
+	}
+
+	public void setType( String type )
+	{
+		this.variable.setVariable( type );
 	}
 }

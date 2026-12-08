@@ -1,4 +1,4 @@
-package src.ihm.configuration.info;
+package src.ihm.configuration;
 
 import java.awt.*;
 import javax.swing.*;

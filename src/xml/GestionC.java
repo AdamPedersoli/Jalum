@@ -33,17 +33,19 @@ public class GestionC
 	}
 
 
-	public void scannerFichier( File path )
+	public Projet scannerFichier( File path )
 	{
 		try
 		{
 			Projet projet = new Projet( path );
 			this.scannerClasses( sxb.build( path ).getRootElement(), projet );
+			return projet;
 		}
 		catch (IOException | JDOMException e)
 		{
 			e.printStackTrace();
 		}
+		return null;
 	}
 
 
@@ -242,7 +244,7 @@ public class GestionC
 	private Classe existeClasse( String nomClasse, Projet projet )
 	{
 		for ( Classe c : projet.getClasses() )
-			if ( c.getNom().equals( nomClasse ) )
+			if ( c.getNom() != null && c.getNom().equals( nomClasse ) )
 				return c;
 		return null;
 	}
