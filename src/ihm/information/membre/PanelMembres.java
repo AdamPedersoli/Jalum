@@ -21,6 +21,8 @@ public class PanelMembres extends JPanel
 	public PanelMembres(PanelMembre panelMembre)
 	{
 		this.panelMembre = panelMembre;
+
+
 		this.lstBtnMembre = new ArrayList<BtnMembre>();
 
 		StyleOutils.setBackground( this, null );

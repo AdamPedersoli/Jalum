@@ -4,6 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Component;
 
 import javax.swing.JPanel;
@@ -33,8 +34,9 @@ public class PanelMembre extends JPanel implements ActionListener
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
 		this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 150 ) );
-		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 500 ) );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 400 ) );
 		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+
 
 		this.panelMembres = new PanelMembres( this );
 
@@ -70,7 +72,7 @@ public class PanelMembre extends JPanel implements ActionListener
 				this.add( this.spMembres, 1 );
 
 			this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 150 ) );
-			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 500 ) );
+			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 400 ) );
 			if ( this.btnTitreMembre != null )
 				this.btnTitreMembre.setIconFlecheBas();
 		}

@@ -10,13 +10,13 @@ import javax.swing.JPanel;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.Graphics2D;
 import java.awt.BasicStroke;
 import java.awt.Image;
 
-import src.ihm.LblIconFleche;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelPresentation;
 import src.ihm.information.PanelArborescence;
@@ -32,8 +32,6 @@ public class BtnMembre extends JPanel implements ActionListener
 	private Color				couleurBordure;
 
 	private JLabel				lblIconClass;
-
-	private LblIconFleche		lblIconFleche;
 
 	private boolean				estActif;
 
@@ -79,12 +77,13 @@ public class BtnMembre extends JPanel implements ActionListener
 
 		this.btn.setBackground( new Color( 245, 245, 245 ) );
 
-		this.lblIconFleche = new LblIconFleche();
+		this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 50 ) );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 50 ) );
 
 		panelText = new JPanel();
 		panelText.setOpaque( false );
 
-		this.lblIconClass = new JLabel( "Class" );
+		this.lblIconClass = new JLabel();
 		lblIconClass.setIcon( new ImageIcon( new ImageIcon( PanelPresentation.class.getResource( "/src/ihm/image/icon_classe.png" ) ).getImage()
 			.getScaledInstance( 20, 20, Image.SCALE_SMOOTH ) ) );
 		this.lblIconClass.setOpaque( false );
@@ -98,7 +97,6 @@ public class BtnMembre extends JPanel implements ActionListener
 		panelText.add( lblNom );
 
 		this.btn.add( panelText, BorderLayout.WEST );
-		this.btn.add( lblIconFleche, BorderLayout.EAST );
 
 		this.add( this.btn );
 
@@ -114,7 +112,7 @@ public class BtnMembre extends JPanel implements ActionListener
 		if ( e.getSource() == this.btn )
 		{
 			this.estActif = !estActif;
-			// Selectionne la classe sur le panel du milieu
+			this.panelMembres.setActivBtn( this.btn );
 		}
 	}
 
@@ -125,7 +123,6 @@ public class BtnMembre extends JPanel implements ActionListener
 		{
 			this.btn.setBackground( new Color( 238, 242, 255 ) );
 			this.setCouleurBordure( new Color( 199, 209, 255 ) );
-			this.lblIconFleche.setIconFlecheBas();
 		}
 		else
 		{
