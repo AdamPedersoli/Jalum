@@ -9,6 +9,7 @@ import java.io.File;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.JDOMException;
 import org.jdom2.Element;
+import org.jdom2.input.sax.XMLReaders;
 
 import src.metier.ConstanteEnum;
 import src.metier.Constructeur;
@@ -26,11 +27,10 @@ public class GestionC
 	private SAXBuilder		sxb;
 	private List<Projet>	lstProjets;
 
-	public GestionC()
-	{
-		this.lstProjets = new ArrayList<Projet>();
-		this.sxb = new SAXBuilder();
-	}
+	public GestionC() {
+        this.lstProjets = new ArrayList<Projet>();
+        this.sxb = new SAXBuilder( XMLReaders.DTDVALIDATING ); 
+    }
 
 
 	public Projet scannerFichier( File path )

@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE projet SYSTEM "Code.dtd">
 <projet>
     <nomProjet>Projet</nomProjet>
     <classe abstraite="true">
+        <position>
+            <x>100</x>
+            <y>100</y>
+        </position>
         <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Personne</nomClasse>
@@ -74,7 +79,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>interface</declaration>
         <nomClasse>Identifiable</nomClasse>
         <attributs>
@@ -99,7 +104,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Etudiant</nomClasse>
         <heritages>
@@ -169,7 +174,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Administrateur</nomClasse>
         <heritages>
@@ -212,7 +217,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>enum</declaration>
         <nomClasse>Couleur</nomClasse>
         <constantesEnum>
@@ -340,7 +345,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Adresse</nomClasse>
         <attributs>
@@ -391,7 +396,7 @@
         </methodes>
     </classe>
     <classe>
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Universite</nomClasse>
         <attributs>
@@ -444,7 +449,7 @@
         </methodes>
     </classe>
     <classe final="true">
-        <visibilite>+</visibilite>
+        <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Calcul</nomClasse>
         <attributs>
