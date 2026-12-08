@@ -1,189 +1,226 @@
 package src;
 
-import src.ihm.Frame;
-
 import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-
-import src.xml.GestionC;
-import src.metier.Attribut;
-import src.metier.Classe;
-import src.metier.Constante;
-import src.metier.ConstanteEnum;
-import src.metier.Constructeur;
-import src.metier.Declaration;
-import src.metier.MembreClasse;
-import src.metier.Methode;
+import src.ihm.Frame;
 import src.metier.Projet;
-import src.metier.Variable;
-import src.metier.Visibilite;
+import src.xml.GestionC;
 
 public class Controleur
 {
-    private Frame    frame;
-    private GestionC gestC;
-    private Projet   projet;
+	private Frame		frame;
+	private GestionC	gestC;
+	private Projet      projet;
 
-    public Controleur()
+	public Controleur()
+	{
+		this.frame = new Frame( this );
+		this.gestC = new GestionC();
+				
+	}
+
+	public void scannerFichier( File path )
+	{
+		this.projet = this.gestC.scannerFichier( path );
+	}
+
+    // -------------------------------- //
+    // Modification de la classe Projet //
+    // -------------------------------- //
+
+    public void setNomProjet( String nom )
     {
-        this.gestC = new GestionC();
-        this.frame = new Frame( this );
+        this.projet.setNom( nom );
     }
 
-    public void scannerFichier(File path)
-    {
-        Projet nouveau = this.gestC.scannerFichier(path);
+    // -------------------------------- //
+    // Modification de la classe Classe //
+    // -------------------------------- //
 
-        if ( nouveau != null )
-        {
-            this.projet = nouveau;
-            this.frame.viderVision();
-            for(int i=0; i < this.getNbClasses(); i++)
-            {
-                this.frame.addClasse(this.getNomClasse(i),
-                                     this.getStereotype(i),
-                                     this.estAbstraite(i),
-                                     this.getConstantesEnum(i),
-                                     this.getConstructeurs(i),
-                                     this.getAttributs(i),
-                                     this.getMethodes(i));
-            }
-        }
+	public void setNomClasse( String nomClasse, String nom )
+	{
+		this.projet.setNomClasse(nomClasse, nom);
+	}
+
+	public void setDeclarationClasse( String nomClasse, String declaration )
+	{
+		this.projet.setDeclarationClasse( nomClasse, declaration );
+	}
+
+	public void setVisibiliteClasse( String nomClasse, char visibilite )
+	{
+		this.projet.setVisibiliteClasse( nomClasse, visibilite );
+	}
+
+    public void setEstAbstraiteClasse( String nomClasse, boolean estAbstraite )
+    {
+        this.projet.setEstAbstraiteClasse( nomClasse, estAbstraite );
     }
 
-    public boolean aProjet()
+    public void setEstStatiqueClasse( String nomClasse, boolean estStatique )
     {
-        return this.projet != null;
+        this.projet.setEstStatiqueClasse( nomClasse, estStatique );
     }
 
-    public int getNbClasses()
+    public void setEstConstanteClasse( String nomClasse, boolean estConstante )
     {
-        return this.getClasses().size();
+        this.projet.setEstConstanteClasse( nomClasse, estConstante );
     }
 
-    public String getNomClasse( int i )
+    // -------------------------------------- //
+    // Modification de la classe Constructeur //
+    // -------------------------------------- //
+
+    public void addConstructeur( String nomClasse )
     {
-        return this.getClasses().get( i ).getNom();
+        this.projet.addConstructeur( nomClasse );
     }
 
-    public String getStereotype( int i )
+    public void setNomConstructeur( String nomClasse, int idxConstructeur, String nomConstructeur )
     {
-        Declaration decl = this.getClasses().get( i ).getDeclaration();
-
-        if ( decl == Declaration.INTERFACE   ) return "interface";
-        if ( decl == Declaration.ENUMERATION ) return "enumeration";
-        return "";
+        this.projet.setNomConstructeur( nomClasse, idxConstructeur, nomConstructeur );
     }
 
-    public boolean estAbstraite( int i )
+    public void setVisibiliteConstructeur( String nomClasse, int idxConstructeur, char visibilite )
     {
-        return this.getClasses().get( i ).estAbstraite();
+        this.projet.setVisibiliteConstructeur( nomClasse, idxConstructeur, visibilite );
     }
 
-    public List<String> getConstantesEnum( int i )
-    {
-        List<String> lst = new ArrayList<String>();
+    // ---------------------------------- //
+    // Modification de la classe Varaible //
 
-        for ( ConstanteEnum ce : this.getClasses().get( i ).getConstantesEnum() )
-        {
-            String txt = String.valueOf( ce.getNom() );
-            if ( ce.getValeurs() != null && ! ce.getValeurs().isEmpty() )
-                txt += "( " + String.join( ", ", ce.getValeurs() ) + " )";
-            lst.add( txt );
-        }
-        return lst;
+    public void addVariableConstructeur( String nomClasse, int idxConstructeur )
+    {
+       this.projet.addVariableConstructeur( nomClasse, idxConstructeur );
     }
 
-    public List<String> getAttributs( int i )
+    public void setNomVariableConstructeur( String nomClasse, int idxConstructeur, int idxVariable, String nomVariable )
     {
-        List<String> lst = new ArrayList<String>();
-
-        for ( Attribut a : this.getClasses().get( i ).getAttributs() )
-        {
-            Variable v = a.getVariable();
-            if ( v == null )
-            {
-                lst.add( Controleur.symbole( a.getVisibilite() ) + "?" );
-                continue;
-            }
-
-            String txt = Controleur.symbole( a.getVisibilite() ) + v.getNom();
-            if ( v.getType() != null )
-                txt += " : " + v.getType();
-            if ( v instanceof Constante && ( (Constante) v ).getValeur() != null )
-                txt += " = " + ( (Constante) v ).getValeur();
-            lst.add( txt );
-        }
-        return lst;
+        this.projet.setNomVariableConstructeur( nomClasse, idxConstructeur, idxVariable, nomVariable );
     }
 
-    public boolean estAttributStatique( int i, int j )
+    public void setTypeVariableConstructeur( String nomClasse, int idxConstructeur, int idxVariable, String typeVariable )
     {
-        return this.getClasses().get( i ).getAttributs().get( j ).estStatic();
+        this.projet.setTypeVariableConstructeur( nomClasse, idxConstructeur, idxVariable, typeVariable );
     }
 
-    public List<String> getConstructeurs( int i )
-    {
-        List<String> lst = new ArrayList<String>();
+	// --------------------------------- //
+    // Modification de la classe Methode //
+    // --------------------------------- //
 
-        for ( Constructeur k : this.getClasses().get( i ).getConstructeurs() )
-            lst.add( Controleur.symbole( k.getVisibilite() ) + k.getNom() + "(" + Controleur.params( k ) + ")" );
-        return lst;
+    public void addMethode( String nomClasse )
+    {
+        this.projet.addMethode( nomClasse );
     }
 
-    public List<String> getMethodes( int i )
+    public void setNomMethode( String nomClasse, int idxMethode, String nomMethode )
     {
-        List<String> lst = new ArrayList<String>();
-
-        for ( Methode m : this.getClasses().get( i ).getMethodes() )
-        {
-            String txt = Controleur.symbole( m.getVisibilite() ) + m.getNom() + "(" + Controleur.params( m ) + ")";
-            if ( m.getTypeRetour() != null && ! m.getTypeRetour().isEmpty() )
-                txt += " : " + m.getTypeRetour();
-            lst.add( txt );
-        }
-        return lst;
+        this.projet.setNomMethode( nomClasse, idxMethode, nomMethode );
     }
 
-    public boolean estMethodeStatique( int i, int j )
+    public void setVisibiliteMethode( String nomClasse, int idxMethode, char visibilite )
     {
-        return this.getClasses().get( i ).getMethodes().get( j ).estStatique();
+        this.projet.setVisibiliteMethode( nomClasse, idxMethode, visibilite );
+	}
+
+    public void setEstAbstraiteMethode( String nomClasse, int idxMethode, boolean estAbstraite )
+    {
+        this.projet.setEstAbstraiteMethode( nomClasse, idxMethode, estAbstraite );
     }
 
-    public boolean estMethodeAbstraite( int i, int j )
+    public void setEstStatiqueMethode( String nomClasse, int idxMethode, boolean estStatique )
     {
-        return this.getClasses().get( i ).getMethodes().get( j ).estAbstraite();
+        this.projet.setEstStatiqueMethode( nomClasse, idxMethode, estStatique );
     }
 
-    private List<Classe> getClasses()
+    public void setEstConstanteMethode( String nomClasse, int idxMethode, boolean estConstante )
     {
-        List<Classe> lst = new ArrayList<Classe>();
-
-        if ( this.projet != null )
-            for ( Classe c : this.projet.getClasses() )
-                if ( c != null && c.getNom() != null )
-                    lst.add( c );
-        return lst;
+        this.projet.setEstConstanteMethode( nomClasse, idxMethode, estConstante );
     }
 
-    private static String symbole( Visibilite v )
+    public void setEstSyncroMethode( String nomClasse, int idxMethode, boolean estSyncro )
     {
-        return v == null ? "~ " : v.getVisibilite() + " ";
+        this.projet.setEstSyncroMethode( nomClasse, idxMethode, estSyncro );
     }
 
-    private static String params( MembreClasse m )
+    public void setTypeRetourMethode( String nomClasse, int idxMethode, String typeRetour )
     {
-        List<String> lst = new ArrayList<String>();
-
-        if ( m.getParametres() != null )
-            for ( Variable p : m.getParametres() )
-                lst.add( p.getNom() + " : " + p.getType() );
-        return String.join( ", ", lst );
+        this.projet.setTypeRetourMethode( nomClasse, idxMethode, typeRetour );
     }
 
-    public static void main( String[] args )
+    // ---------------------------------- //
+    // Modification de la classe Variable //
+
+    public void addVariableMethode( String nomClasse, int idxMethode )
     {
-        new Controleur();
+        this.projet.addVariableMethode( nomClasse, idxMethode );
     }
+
+    public void setNomVariableMethode( String nomClasse, int idxMethode, int idxVariable, String nomVariable )
+    {
+        this.projet.setNomVariableMethode( nomClasse, idxMethode, idxVariable, nomVariable );
+    }
+
+    public void setTypeVariableMethode( String nomClasse, int idxMethode, int idxVariable, String typeVariable )
+    {
+        this.projet.setTypeVariableMethode( nomClasse, idxMethode, idxVariable, typeVariable );
+    }
+
+    // ---------------------------------- //
+    // Modification de la classe Attribut //
+    // ---------------------------------- //
+
+    public void addAttribut( String nomClasse )
+    {
+        this.projet.addAttribut( nomClasse );
+    }
+
+    public void setVisibiliteAttribut( String nomClasse, int idxAttribut, char visibilite )
+    {
+        this.projet.setVisibiliteAttribut( nomClasse, idxAttribut, visibilite );
+    }
+
+    public void setEstStatiqueAttribut( String nomClasse, int idxAttribut, boolean estStatique )
+    {
+        this.projet.setEstStatiqueAttribut( nomClasse, idxAttribut, estStatique );
+    }
+
+    public void setNomAttribut( String nomClasse, int idxAttribut, String nomAttribut )
+    {
+        this.projet.setNomAttribut( nomClasse, idxAttribut, nomAttribut );
+    }
+
+    public void setTypeAttribut( String nomClasse, int idxAttribut, String typeAttribut )
+    {
+        this.projet.setTypeAttribut( nomClasse, idxAttribut, typeAttribut );
+    }
+
+    // --------------------------------------- //
+    // Modification de la classe ConstanteEnum //
+    // --------------------------------------- //
+
+    public void addConstanteEnum( String nomClasse )
+    {
+        this.projet.addConstanteEnum( nomClasse );
+    }
+
+    public void setNomConstanteEnum( String nomClasse, int idxConstante, String nomConstante )
+    {
+        this.projet.setNomConstanteEnum( nomClasse, idxConstante, nomConstante );
+    }
+
+    public void addTypeConstanteEnum( String nomClasse, int idxConstante, String type )
+    {
+        this.projet.addTypeConstanteEnum( nomClasse, idxConstante, type );
+    }
+
+    public void setTypeConstanteEnum( String nomClasse, int idxConstante, int idxType, String type )
+    {
+        this.projet.setTypeConstanteEnum( nomClasse, idxConstante, idxType, type );
+    }
+
+	public static void main( String[] args )
+	{
+		new Controleur();
+	}
 }
+ 

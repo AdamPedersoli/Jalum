@@ -27,4 +27,29 @@ public class Methode extends MembreClasse
         
         this.typeRetour = typeRetour;
     }
+
+    public void setEstAbstraite( boolean estAbstraite )
+    {
+        this.estAbstraite = estAbstraite;
+    }
+
+    public void setEstStatique( boolean estStatique )
+    {
+        this.estStatique = estStatique;
+    }
+
+    public void setEstConstante( boolean estConstante )
+    {
+        this.estConstante = estConstante;
+    }
+
+    public void setEstSyncro( boolean estSyncro )
+    {
+        this.estSyncro = estSyncro;
+    }
+
+    public void setTypeRetour( String typeRetour )
+    {
+        this.typeRetour = typeRetour;
+    }
 }

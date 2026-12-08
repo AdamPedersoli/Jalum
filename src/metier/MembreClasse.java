@@ -5,20 +5,53 @@ import java.util.List;
 public abstract class MembreClasse
 {
     protected String         nom;
-    private List<Variable> lstParametres;
+    private   List<Variable> lstVariables;
     protected Visibilite     visibilite;
 
-    protected MembreClasse( String nom, List<Variable> lstParametres, Visibilite visibilite )
+    protected MembreClasse( String nom, List<Variable> lstVariables, Visibilite visibilite )
     {
         this.nom = nom;
-        this.lstParametres = lstParametres;
+        this.lstVariables = lstVariables;
         this.visibilite = visibilite;
     }
 
-    public void addParametre( Variable variable )
+    public void addVariable( Variable variable )
     {
         if ( variable == null )
             return;
-        this.lstParametres.add( variable );
+        this.lstVariables.add( variable );
+    }
+
+    // -------------------------------------- //
+    // Modification de la classe MembreClasse //
+    // -------------------------------------- //
+
+    public void setNom( String nom )
+    {
+        this.nom = nom;
+    }
+
+    public void setVisibilite( char visibilite )
+    {
+        this.visibilite = Visibilite.getConstante(visibilite);
+    }
+
+    // ---------------------------------- //
+    // Modification de la classe Varaible //
+    // ---------------------------------- //
+
+    public void addVariable()
+    {
+        this.lstVariables.add( new Variable() );
+    }
+
+    public void setNomVariable( int idxVariable, String nomVariable )
+    {
+        this.lstVariables.get(idxVariable).setNom(nomVariable);
+    }
+
+    public void setTypeVariable( int idxVariable, String typeVariable )
+    {
+        this.lstVariables.get(idxVariable).setVariable(typeVariable);
     }
 }

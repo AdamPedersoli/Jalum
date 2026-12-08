@@ -9,6 +9,7 @@ import java.io.File;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.JDOMException;
 import org.jdom2.Element;
+import org.jdom2.input.sax.XMLReaders;
 
 import src.metier.ConstanteEnum;
 import src.metier.Constructeur;
@@ -21,199 +22,236 @@ import src.metier.Methode;
 import src.metier.Classe;
 import src.metier.Projet;
 
-public class GestionC {
-    private SAXBuilder sxb;
-    private List<Projet> lstProjets;
+public class GestionC
+{
+	private SAXBuilder		sxb;
+	private List<Projet>	lstProjets;
 
-    public GestionC() {
+	public GestionC() {
         this.lstProjets = new ArrayList<Projet>();
-        this.sxb = new SAXBuilder();
+        this.sxb = new SAXBuilder( XMLReaders.DTDVALIDATING ); 
     }
 
-    public void scannerFichier(File path) {
-        try {
-            Projet projet = new Projet(path);
-            this.scannerClasses(sxb.build(path).getRootElement(), projet);
-        } catch (IOException | JDOMException e) {
-            e.printStackTrace();
-        }
-    }
 
-    private void scannerClasses(Element racine, Projet projet) {
-        projet.setNom(racine.getChildText("nomProjet"));
+	public Projet scannerFichier( File path )
+	{
+		try
+		{
+			Projet projet = new Projet( path );
+			this.scannerClasses( sxb.build( path ).getRootElement(), projet );
+			return projet;
+		}
+		catch (IOException | JDOMException e)
+		{
+			e.printStackTrace();
+		}
+		return null;
+	}
 
-        for (Element elemClasse : racine.getChildren("classe")) {
-            Classe classe = this.scannerClasse(elemClasse, projet);
 
-            if (elemClasse.getChild("heritages") != null)
-                for (Element elemHeritage : elemClasse.getChild("heritages").getChildren("heritage"))
-                    this.scannerHeritage(elemHeritage, classe, projet);
+	private void scannerClasses( Element racine, Projet projet )
+	{
+		projet.setNom( racine.getChildText( "nomProjet" ) );
 
-            if (elemClasse.getChild("implementations") != null)
-                for (Element elemImplementation : elemClasse.getChild("implementations").getChildren("implementation"))
-                    this.scannerImplementation(elemImplementation, classe, projet);
+		for ( Element elemClasse : racine.getChildren( "classe" ) )
+		{
+			Classe classe = this.scannerClasse( elemClasse, projet );
 
-            if (elemClasse.getChild("constantesEnum") != null)
-                for (Element elemConstanteEnum : elemClasse.getChild("constantesEnum").getChildren("constanteEnum"))
-                    classe.addConstanteEnum((this.scannerConstanteEnum(elemConstanteEnum)));
+			if ( elemClasse.getChild( "heritages" ) != null )
+				for ( Element elemHeritage : elemClasse.getChild( "heritages" ).getChildren( "heritage" ) )
+					this.scannerHeritage( elemHeritage, classe, projet );
 
-            if (elemClasse.getChild("attributs") != null)
-                for (Element elemAttribut : elemClasse.getChild("attributs").getChildren("attribut"))
-                    classe.addAttribut(this.scannerAttribut(elemAttribut));
+			if ( elemClasse.getChild( "implementations" ) != null )
+				for ( Element elemImplementation : elemClasse.getChild( "implementations" ).getChildren( "implementation" ) )
+					this.scannerImplementation( elemImplementation, classe, projet );
 
-            if (elemClasse.getChild("constructeurs") != null)
-                for (Element elemConstructeur : elemClasse.getChild("constructeurs").getChildren("constructeur"))
-                    classe.addConstructeur(this.scannerConstructeur(elemConstructeur, classe));
+			if ( elemClasse.getChild( "constantesEnum" ) != null )
+				for ( Element elemConstanteEnum : elemClasse.getChild( "constantesEnum" ).getChildren( "constanteEnum" ) )
+					classe.addConstanteEnum( (this.scannerConstanteEnum( elemConstanteEnum )) );
 
-            if (elemClasse.getChild("methodes") != null)
-                for (Element elemMethode : elemClasse.getChild("methodes").getChildren("methode"))
-                    classe.addMethode(this.scannerMethode(elemMethode));
+			if ( elemClasse.getChild( "attributs" ) != null )
+				for ( Element elemAttribut : elemClasse.getChild( "attributs" ).getChildren( "attribut" ) )
+					classe.addAttribut( this.scannerAttribut( elemAttribut ) );
 
-            if (this.existeClasse(classe.getNom(), projet) == null)
-                projet.addClasse(classe);
-        }
+			if ( elemClasse.getChild( "constructeurs" ) != null )
+				for ( Element elemConstructeur : elemClasse.getChild( "constructeurs" ).getChildren( "constructeur" ) )
+					classe.addConstructeur( this.scannerConstructeur( elemConstructeur, classe ) );
 
-        this.lstProjets.add(projet);
-    }
+			if ( elemClasse.getChild( "methodes" ) != null )
+				for ( Element elemMethode : elemClasse.getChild( "methodes" ).getChildren( "methode" ) )
+					classe.addMethode( this.scannerMethode( elemMethode ) );
 
-    private Visibilite scannerVisibilite(Element elem) {
-        char txtVisibilite = elem.getChildText("visibilite").charAt(0);
-        for (Visibilite v : Visibilite.values())
-            if (v.getVisibilite() == txtVisibilite)
-                return v;
-        return null;
-    }
+			if ( this.existeClasse( classe.getNom(), projet ) == null )
+				projet.addClasse( classe );
+		}
 
-    private Classe scannerClasse(Element elem, Projet projet) {
-        if (elem == null)
-            return null;
+		this.lstProjets.add( projet );
+	}
 
-        boolean estAbstraite = this.estActif(elem, "abstraite");
-        boolean estStatique = this.estActif(elem, "statique");
-        boolean estConstante = this.estActif(elem, "constante");
 
-        Visibilite visibilite = this.scannerVisibilite(elem);
+	private Visibilite scannerVisibilite( Element elem )
+	{
+		char txtVisibilite = elem.getChildText( "visibilite" ).charAt( 0 );
+		for ( Visibilite v : Visibilite.values() )
+			if ( v.getVisibilite() == txtVisibilite )
+				return v;
+		return null;
+	}
 
-        String txtDeclaration = elem.getChildText("declaration");
-        Declaration declaration = null;
-        for (Declaration d : Declaration.values())
-            if (d.getDeclaration().equals(txtDeclaration))
-                declaration = d;
 
-        String nomClasse = elem.getChildText("nomClasse");
+	private Classe scannerClasse( Element elem, Projet projet )
+	{
+		if ( elem == null )
+			return null;
 
-        Classe c = this.existeClasse(nomClasse, projet);
-        if (c != null) {
-            c.setClasse(estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse);
-            return c;
-        }
-        c = new Classe(estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse);
-        projet.addClasse(c);
+		boolean estAbstraite = this.estActif( elem, "abstraite" );
+		boolean estStatique = this.estActif( elem, "statique" );
+		boolean estConstante = this.estActif( elem, "constante" );
 
-        return c;
-    }
+		Visibilite visibilite = this.scannerVisibilite( elem );
 
-    private void scannerHeritage(Element elem, Classe classe, Projet projet) {
-        Classe c = this.existeClasse(elem.getChildText("heritage"), projet);
-        if (c == null) {
-            c = new Classe();
-            c.setNom(elem.getChildText("heritage"));
-            projet.addClasse(c);
-        }
+		String txtDeclaration = elem.getChildText( "declaration" );
+		Declaration declaration = null;
+		for ( Declaration d : Declaration.values() )
+			if ( d.getDeclaration().equals( txtDeclaration ) )
+				declaration = d;
 
-        classe.addHeritage(c);
-    }
+		String nomClasse = elem.getChildText( "nomClasse" );
 
-    private void scannerImplementation(Element elem, Classe classe, Projet projet) {
-        Classe c = this.existeClasse(elem.getChildText("implementation"), projet);
-        if (c == null) {
-            c = new Classe();
-            c.setNom(elem.getChildText("implementation"));
-            projet.addClasse(c);
+		Classe c = this.existeClasse( nomClasse, projet );
+		if ( c != null )
+		{
+			c.setClasse( estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse );
+			return c;
+		}
+		c = new Classe( estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse );
+		projet.addClasse( c );
 
-        }
+		return c;
+	}
 
-        classe.addImplementation(c);
-    }
 
-    private ConstanteEnum scannerConstanteEnum(Element elem) {
-        String nomConstanteEnum = elem.getChildText("nomConstanteEnum");
+	private void scannerHeritage( Element elem, Classe classe, Projet projet )
+	{
+		Classe c = this.existeClasse( elem.getChildText( "heritage" ), projet );
+		if ( c == null )
+		{
+			c = new Classe();
+			c.setNom( elem.getChildText( "heritage" ) );
+			projet.addClasse( c );
+		}
 
-        ArrayList<String> lstValeursConstanteEnum = new ArrayList<String>();
-        if (elem.getChild("valeursConstanteEnum") != null)
-            for (Element elemValeurConstanteEnum : elem.getChild("valeursConstanteEnum")
-                    .getChildren("valeurConstanteEnum"))
-                lstValeursConstanteEnum.add(elemValeurConstanteEnum.getText());
+		classe.addHeritage( c );
+	}
 
-        return new ConstanteEnum(nomConstanteEnum, lstValeursConstanteEnum);
-    }
 
-    private Attribut scannerAttribut(Element elem) {
-        boolean estStatique = this.estActif(elem, "statique");
+	private void scannerImplementation( Element elem, Classe classe, Projet projet )
+	{
+		Classe c = this.existeClasse( elem.getChildText( "implementation" ), projet );
+		if ( c == null )
+		{
+			c = new Classe();
+			c.setNom( elem.getChildText( "implementation" ) );
+			projet.addClasse( c );
 
-        Visibilite visibilite = scannerVisibilite(elem);
-        Variable variable = scannerVariable(elem, "Attribut");
+		}
 
-        return new Attribut(estStatique, visibilite, variable);
-    }
+		classe.addImplementation( c );
+	}
 
-    private Variable scannerVariable(Element elem, String nom) {
-        String type = elem.getChildText("type");
-        String nomAttribut = elem.getChildText("nom" + nom);
 
-        if (this.estActif(elem, "constante")) {
-            String valeur = elem.getChildText("valeur");
-            return new Constante(type, nomAttribut, valeur);
-        }
+	private ConstanteEnum scannerConstanteEnum( Element elem )
+	{
+		String nomConstanteEnum = elem.getChildText( "nomConstanteEnum" );
 
-        return new Variable(type, nomAttribut);
-    }
+		ArrayList<String> lstValeursConstanteEnum = new ArrayList<String>();
+		if ( elem.getChild( "valeursConstanteEnum" ) != null )
+			for ( Element elemValeurConstanteEnum : elem.getChild( "valeursConstanteEnum" ).getChildren( "valeurConstanteEnum" ) )
+				lstValeursConstanteEnum.add( elemValeurConstanteEnum.getText() );
 
-    private Constructeur scannerConstructeur(Element elem, Classe classe) {
-        ArrayList<Variable> lstVariables = new ArrayList<Variable>();
-        if (elem.getChild("parametres") != null)
-            lstVariables = this.scannerParametre(elem);
+		return new ConstanteEnum( nomConstanteEnum, lstValeursConstanteEnum );
+	}
 
-        Visibilite visibilite = this.scannerVisibilite(elem);
 
-        return new Constructeur(classe.getNom(), lstVariables, visibilite);
-    }
+	private Attribut scannerAttribut( Element elem )
+	{
+		boolean estStatique = this.estActif( elem, "statique" );
 
-    private Methode scannerMethode(Element elem) {
-        boolean estAbstraite = this.estActif(elem, "abstraite");
-        boolean estStatique = this.estActif(elem, "statique");
-        boolean estConstante = this.estActif(elem, "constante");
-        boolean estSynchronise = this.estActif(elem, "synchronise");
+		Visibilite visibilite = scannerVisibilite( elem );
+		Variable variable = scannerVariable( elem, "Attribut" );
 
-        String typeRetour = elem.getChildText("typeRetour");
+		return new Attribut( estStatique, visibilite, variable );
+	}
 
-        String nomMethode = elem.getChildText("nomMethode");
 
-        ArrayList<Variable> lstVariable = new ArrayList<Variable>();
-        if (elem.getChild("parametres") != null)
-            lstVariable = this.scannerParametre(elem);
+	private Variable scannerVariable( Element elem, String nom )
+	{
+		String type = elem.getChildText( "type" );
+		String nomAttribut = elem.getChildText( "nom" + nom );
 
-        Visibilite visibilite = this.scannerVisibilite(elem);
+		if ( this.estActif( elem, "constante" ) )
+		{
+			String valeur = elem.getChildText( "valeur" );
+			return new Constante( type, nomAttribut, valeur );
+		}
 
-        return new Methode(estStatique, estAbstraite, estConstante, estSynchronise, typeRetour, nomMethode, lstVariable,
-                visibilite);
-    }
+		return new Variable( type, nomAttribut );
+	}
 
-    private ArrayList<Variable> scannerParametre(Element elem) {
-        ArrayList<Variable> lstVariables = new ArrayList<Variable>();
-        for (Element elemParametre : elem.getChild("parametres").getChildren("parametre"))
-            lstVariables.add(this.scannerVariable(elemParametre, "Parametre"));
-        return lstVariables;
-    }
 
-    private Classe existeClasse(String nomClasse, Projet projet) {
-        for (Classe c : projet.getClasses())
-            if (c.getNom().equals(nomClasse))
-                return c;
-        return null;
-    }
+	private Constructeur scannerConstructeur( Element elem, Classe classe )
+	{
+		ArrayList<Variable> lstVariables = new ArrayList<Variable>();
+		if ( elem.getChild( "parametres" ) != null )
+			lstVariables = this.scannerParametre( elem );
 
-    private boolean estActif(Element elem, String attribut) {
-        return Boolean.parseBoolean(elem.getAttributeValue(attribut));
-    }
+		Visibilite visibilite = this.scannerVisibilite( elem );
+
+		return new Constructeur( classe.getNom(), lstVariables, visibilite );
+	}
+
+
+	private Methode scannerMethode( Element elem )
+	{
+		boolean estAbstraite = this.estActif( elem, "abstraite" );
+		boolean estStatique = this.estActif( elem, "statique" );
+		boolean estConstante = this.estActif( elem, "constante" );
+		boolean estSynchronise = this.estActif( elem, "synchronise" );
+
+		String typeRetour = elem.getChildText( "typeRetour" );
+
+		String nomMethode = elem.getChildText( "nomMethode" );
+
+		ArrayList<Variable> lstVariable = new ArrayList<Variable>();
+		if ( elem.getChild( "parametres" ) != null )
+			lstVariable = this.scannerParametre( elem );
+
+		Visibilite visibilite = this.scannerVisibilite( elem );
+
+		return new Methode( estStatique, estAbstraite, estConstante, estSynchronise, typeRetour, nomMethode, lstVariable, visibilite );
+	}
+
+
+	private ArrayList<Variable> scannerParametre( Element elem )
+	{
+		ArrayList<Variable> lstVariables = new ArrayList<Variable>();
+		for ( Element elemParametre : elem.getChild( "parametres" ).getChildren( "parametre" ) )
+			lstVariables.add( this.scannerVariable( elemParametre, "Parametre" ) );
+		return lstVariables;
+	}
+
+
+	private Classe existeClasse( String nomClasse, Projet projet )
+	{
+		for ( Classe c : projet.getClasses() )
+			if ( c.getNom() != null && c.getNom().equals( nomClasse ) )
+				return c;
+		return null;
+	}
+
+
+	private boolean estActif( Element elem, String attribut )
+	{
+		return Boolean.parseBoolean( elem.getAttributeValue( attribut ) );
+	}
 }

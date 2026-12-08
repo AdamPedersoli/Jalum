@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE projet SYSTEM "Code.dtd">
 <projet>
     <nomProjet>Projet</nomProjet>
     <classe abstraite="true">
+        <position>
+            <x>100</x>
+            <y>100</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Personne</nomClasse>
@@ -74,6 +79,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>400</x>
+            <y>100</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>interface</declaration>
         <nomClasse>Identifiable</nomClasse>
@@ -99,6 +108,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>700</x>
+            <y>100</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Etudiant</nomClasse>
@@ -169,6 +182,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>100</x>
+            <y>400</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Administrateur</nomClasse>
@@ -212,6 +229,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>400</x>
+            <y>400</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>enum</declaration>
         <nomClasse>Couleur</nomClasse>
@@ -340,6 +361,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>700</x>
+            <y>400</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Adresse</nomClasse>
@@ -391,6 +416,10 @@
         </methodes>
     </classe>
     <classe>
+        <position>
+            <x>100</x>
+            <y>700</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Universite</nomClasse>
@@ -444,6 +473,10 @@
         </methodes>
     </classe>
     <classe final="true">
+        <position>
+            <x>400</x>
+            <y>700</y>
+        </position>
         <visibilite>public</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Calcul</nomClasse>

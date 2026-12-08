@@ -18,4 +18,15 @@ public enum Visibilite
     {
         return this.visibilite;
     }
+
+    public static Visibilite getConstante( char nom )
+    {
+        for ( Visibilite visibilite : values() )
+        {
+            if ( visibilite.getVisibilite() == nom )
+                return visibilite;
+        }
+
+        return null;
+    }
 }

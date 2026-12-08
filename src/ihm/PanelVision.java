@@ -1,4 +1,4 @@
-package src.ihm.configuration;
+package src.ihm;
 
 import javax.swing.JPanel;
 
@@ -50,27 +50,26 @@ public class PanelVision extends JPanel
         this.lstBlocs.clear();
     }
 
-        public void addClasse( String       nom, 
-                               String       stereotype, 
-                               boolean      estAbstraite,
-                               List<String> lstConstantes,
-                               List<String> lstAttributs,
-                               List<String> lstConstructeurs, 
-                               List<String> lstMethodes)
-            this.
+    public void addClasse( String       nom,
+                           String       stereotype,
+                           boolean      estAbstraite,
+                           List<String> lstConstantes,
+                           List<String> lstAttributs,
+                           List<String> lstConstructeurs,
+                           List<String> lstMethodes )
     {
-        this.lstBlocs.add(new Bloc(nom, 
-                                   stereotype,
-                                   estAbstraite,
-                                   lstConstantes, 
-                                   lstAttributs,
-                                   lstConstructeurs, 
-                                   lstMethodes));
+        this.lstBlocs.add( new Bloc( nom,
+                                     stereotype,
+                                     estAbstraite,
+                                     lstConstantes,
+                                     lstAttributs,
+                                     lstConstructeurs,
+                                     lstMethodes ) );
     }
 
     private class Bloc
     {
-        //Donnée reçu par constructeur.
+        // Données reçues par le constructeur
         private String       nom;
         private String       stereotype;
         private boolean      estAbstraite;
@@ -78,29 +77,28 @@ public class PanelVision extends JPanel
         private List<String> lstAttributs;
         private List<String> lstConstructeurs;
         private List<String> lstMethodes;
-        
+
         private int x;
         private int y;
 
-    public Bloc( String nom, 
-                 String stereotype,
-                 boolean estAbstraite,
-                 List<String> lstConstantes,
-                 List<String> lstAttributs,
-                 List<String> lstConstructeurs,
-                 List<String> lstMethodes )
+        public Bloc( String       nom,
+                     String       stereotype,
+                     boolean      estAbstraite,
+                     List<String> lstConstantes,
+                     List<String> lstAttributs,
+                     List<String> lstConstructeurs,
+                     List<String> lstMethodes )
         {
-
-       this.nom = nom;
-       this.stereotype          =     stereotype;
-       this.estAbstraite        =     estAbstraite;
-       this.lstConstantes       =     lstConstantes;
-       this.lstConstructeurs    =     lstConstructeurs;
-       this.lstMethodes         =     lstMethodes;
-       this.lstAttributs        =     lstAttributs;
+            this.nom              = nom;
+            this.stereotype       = stereotype;
+            this.estAbstraite     = estAbstraite;
+            this.lstConstantes    = lstConstantes;
+            this.lstAttributs     = lstAttributs;
+            this.lstConstructeurs = lstConstructeurs;
+            this.lstMethodes      = lstMethodes;
         }
     }
-}
+
     /*
      * RESTE A FAIRE :
      *
@@ -148,3 +146,4 @@ public class PanelVision extends JPanel
      *
      * - Export image / PDF de la vue (I3)
      */
+}
