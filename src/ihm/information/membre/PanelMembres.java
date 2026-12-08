@@ -1,4 +1,4 @@
-package src.ihm.configuration.membre;
+package src.ihm.information.membre;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,16 +9,14 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelConfigurationAttribut;
-import src.ihm.configuration.membre.btnMembre.BtnMembre;
-import src.ihm.configuration.membre.panelMembre.PanelMembre;
+import src.ihm.information.membre.btnMembre.BtnMembre;
+import src.ihm.information.membre.panelMembre.PanelMembre;
 
 public class PanelMembres extends JPanel
 {
 	private PanelMembre		panelMembre;
 
 	private List<BtnMembre>	lstBtnMembre;
-
 
 	public PanelMembres(PanelMembre panelMembre)
 	{
@@ -63,27 +61,7 @@ public class PanelMembres extends JPanel
 		for ( BtnMembre btnMembre : this.lstBtnMembre )
 			if ( btnMembre.getBtn() == btn )
 				btnMembre.btnActif( btnMembre.getActif() );
-
 			else
 				btnMembre.btnActif( false );
-	}
-
-
-	public void setPanelConfigurationAttributVisible( BtnMembre btnMembre, PanelConfigurationAttribut panelConfigurationAttribut, boolean estVisible )
-	{
-		for ( int cpt = 0; cpt < this.lstBtnMembre.size(); cpt++ )
-			if ( btnMembre == this.lstBtnMembre.get( cpt ) )
-			{
-				if ( estVisible )
-				{
-					this.add( panelConfigurationAttribut, cpt + 1 );
-				}
-				else
-					this.remove( panelConfigurationAttribut );
-
-				this.revalidate();
-				this.repaint();
-				return;
-			}
 	}
 }

@@ -12,9 +12,9 @@ import java.awt.Dimension;
 
 public class PanelInformation extends JPanel
 {
-	private Frame		frame;
+	private Frame				frame;
 
-	private PanelTitre	panelTitre;
+	private PanelArborescence	panelArborescence;
 
 	public PanelInformation(Frame frame)
 	{
@@ -24,21 +24,17 @@ public class PanelInformation extends JPanel
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
 		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 
-
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-
-		this.panelTitre = new PanelTitre( "Arborescence" );
-		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
-
+		this.panelArborescence = new PanelArborescence();
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-
-		this.add( this.panelTitre );
+		this.add( this.panelArborescence );
 
 		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
+		this.panelArborescence.setAlignmentY( Component.TOP_ALIGNMENT );
 	}
 }

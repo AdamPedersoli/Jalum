@@ -1,30 +1,22 @@
-package src.ihm.configuration;
+package src.ihm.information;
 
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.panelMembre.PanelAttribut;
-import src.ihm.configuration.membre.panelMembre.PanelMethode;
-import src.ihm.Frame;
+import src.ihm.PanelTitre;
+import src.ihm.information.membre.panelMembre.PanelClass;
 
 import java.awt.Component;
 import java.awt.Dimension;
 
 public class PanelArborescence extends JPanel
 {
-	private Frame				frame;
+	private PanelTitre	panelTitre;
+	private PanelClass	panelClass;
 
-	private PanelTitre			panelTitre;
-	private PanelPresentation	panelPresentation;
-	private PanelInfo			panelInfo;
-	private PanelAttribut		panelAttribut;
-	private PanelMethode		panelMethode;
-
-	public PanelConfiguration(Frame frame)
+	public PanelArborescence()
 	{
-		this.frame = frame;
-
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
 		this.setAlignmentX( Component.LEFT_ALIGNMENT );
@@ -33,27 +25,21 @@ public class PanelArborescence extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelTitre = new PanelTitre();
-		this.panelPresentation = new PanelPresentation();
-		this.panelInfo = new PanelInfo();
-		this.panelAttribut = new PanelAttribut( this );
-		this.panelMethode = new PanelMethode( this );
+		this.panelTitre = new PanelTitre( "Arborescence" ); //Remplacer par nom dossier
+		this.panelClass = new PanelClass( this );
 
-		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelInfo, 0, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelAttribut, 0, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelMethode, 0, 1, 1, 1 );
+		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 0, 1 );
+		StyleOutils.addStyleBorder( this.panelClass, 0, 1, 1, 1 );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
 		this.add( this.panelTitre );
-		this.add( this.panelPresentation );
-		this.add( this.panelInfo );
-		this.add( this.panelAttribut );
-		this.add( this.panelMethode );
+		this.add( this.panelClass );
 
 		this.setPreferredSize( new Dimension( 400, Integer.MAX_VALUE ) );
+		this.panelTitre.setMaximumSize( new Dimension( Integer.MAX_VALUE, this.panelTitre.getPreferredSize().height ) );
+		this.panelTitre.setAlignmentY( Component.TOP_ALIGNMENT );
+
 	}
 }
