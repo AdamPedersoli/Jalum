@@ -2,6 +2,7 @@
 <!DOCTYPE projet SYSTEM "Code.dtd">
 <projet>
     <nomProjet>Projet</nomProjet>
+    
     <classe abstraite="true">
         <position>
             <x>100</x>
@@ -27,7 +28,7 @@
                 <nomAttribut>age</nomAttribut>
             </attribut>
             <attribut statique="true" constante="true">
-                <visibilite>+</visibilite>
+                <visibilite>+</visibilite>Commande
                 <type>int</type>
                 <nomAttribut>AGE_MINIMUM</nomAttribut>
                 <valeurConstanteEnum>18</valeurConstanteEnum>

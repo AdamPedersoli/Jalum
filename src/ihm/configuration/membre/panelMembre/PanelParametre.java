@@ -1,68 +1,67 @@
+
 package src.ihm.configuration.membre.panelMembre;
 
-import java.awt.event.ActionEvent;
 import java.awt.Dimension;
-
+import java.awt.event.ActionEvent;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
-import src.ihm.configuration.membre.btnMembre.BtnMethode;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationParametre;
 
 public class PanelParametre extends PanelMembre
 {
-	public PanelParametre()
-	{
-		super();
-		/*-------------------------*/
-		// Creation des composants //
-		/*-------------------------*/
-		super.btnTitreMembre = new BtnTitreParametre();
-		StyleOutils.removeStyleBtn(this.btnTitreMembre);
-		super.btnAddMembre.setText("+ Ajouter un parametre");
+    public PanelParametre()
+    {
+        super();
 
-		this.add(btnTitreMembre, 0);
+        this.btnTitreMembre = new BtnTitreParametre();
 
-		this.btnTitreMembre.addActionListener(this);
+        StyleOutils.removeStyleBtn(this.btnTitreMembre);
+        this.btnAddMembre.setText("+ Ajouter un paramètre");
 
-		this.setAttributsVisible(!this.estActif);
-	}
+        this.add(this.btnTitreMembre, 0);
 
-	public void addMethode()
-	{
-		BtnMethode btnMethode = new BtnMethode();
-		super.addMembre(btnMethode);
-	}
+        this.btnTitreMembre.addActionListener(this);
 
-	public void actionPerformed(ActionEvent e)
-	{
-		if (e.getSource() == super.btnAddMembre)
-        {
-            //super.setAttributsVisible(true);
-            //this.addMethode();
-        }
-
-		super.actionPerformed(e);
-	}
+        this.setAttributsVisible(false);
+    }
 
     @Override
-    protected void setAttributsVisible(boolean isVisible)
+    public void actionPerformed(ActionEvent e)
     {
-        this.estActif = isVisible;
-
-        if (this.estActif)
+        if (e.getSource() == this.btnAddMembre)
         {
-            if (this.spMembres != null)
+            PanelConfigurationParametre panel =
+                new PanelConfigurationParametre();
+
+            this.addComposant(panel);
+
+            this.setAttributsVisible( true );
+        }
+        else if (e.getSource() == this.btnTitreMembre)
+        {
+            this.setAttributsVisible(!this.estActif);
+        }
+    }
+
+    @Override
+    protected void setAttributsVisible(boolean estVisible)
+    {
+        this.estActif = estVisible;
+
+        if (estVisible)
+        {
+            if (this.spMembres.getParent() != this)
                 this.add(this.spMembres, 1);
 
-            this.setMinimumSize(new Dimension(0, 70));
-            this.setPreferredSize(new Dimension(getPreferredSize().width, 70));
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+            this.setMinimumSize(new Dimension(0, 150));
+            this.setPreferredSize(new Dimension(getPreferredSize().width, 150));
+            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
 
             this.btnTitreMembre.setIconFlecheBas();
         }
         else
         {
-            if (this.spMembres != null)
-                this.remove(this.spMembres);
+            this.remove(this.spMembres);
 
             this.setMinimumSize(new Dimension(0, 70));
             this.setPreferredSize(new Dimension(getPreferredSize().width, 70));
@@ -71,8 +70,9 @@ public class PanelParametre extends PanelMembre
             this.btnTitreMembre.setIconFlecheGauche();
         }
 
+        this.setAlignmentX(CENTER_ALIGNMENT);
+
         this.revalidate();
         this.repaint();
-        this.setAlignmentX( CENTER_ALIGNMENT );
     }
 }

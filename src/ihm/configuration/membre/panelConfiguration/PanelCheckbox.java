@@ -21,4 +21,9 @@ public class PanelCheckbox extends JPanel
 		this.add( this.cb );
 		this.add( lbl );
 	}
+
+	public JCheckBox getCb()
+	{
+		return this.cb;
+	}
 }

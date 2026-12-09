@@ -31,7 +31,7 @@ public class PanelAttribut extends PanelMembre
 	public void addAttribut()
 	{
 		BtnAttribut btnAttribut = new BtnAttribut();
-		super.addMembre(btnAttribut);
+		super.addComposant(btnAttribut);
 	}
 
 	public void actionPerformed(ActionEvent e)

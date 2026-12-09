@@ -1,6 +1,7 @@
 package src.ihm.configuration;
 
 import java.awt.*;
+import java.awt.event.*;
 import javax.swing.*;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
@@ -9,10 +10,19 @@ import src.ihm.configuration.choix.PanelChoixVisibilite;
 import src.metier.Declaration;
 import src.metier.Visibilite;
 
-public class PanelInfo extends JPanel
+public class PanelInfo extends JPanel implements ActionListener
 {
-    public PanelInfo()
+    private PanelConfiguration panelConfiguration;
+
+    private JTextField txtNom;
+    private JComboBox<PanelChoix> cmbDeclaration;
+    private JComboBox<PanelChoix> cmbVisibilite;
+
+
+    public PanelInfo( PanelConfiguration panelConfiguration )
     {
+        this.panelConfiguration = panelConfiguration;
+
         this.setMaximumSize(new Dimension(Integer.MAX_VALUE, this.getMinimumSize().height));
 
         StyleOutils.setBackground(this, null);
@@ -25,12 +35,12 @@ public class PanelInfo extends JPanel
         StyleOutils.setBackground(panelNom, null);
 
         JLabel lblNom = new JLabel("Nom");
-        JTextField txtNom = StyleOutils.getTxt();
+        this.txtNom = StyleOutils.getTxt();
         StyleOutils.addSyleTxt(txtNom);
         txtNom.setText("Commande");
 
         panelNom.add( lblNom, BorderLayout.WEST );
-        panelNom.add( txtNom, BorderLayout.EAST );
+        panelNom.add( this.txtNom, BorderLayout.EAST );
 
         ///////////////////////////////////////////////////////
 
@@ -39,15 +49,15 @@ public class PanelInfo extends JPanel
 
         JLabel lblDeclaration = new JLabel("Déclaration");
 
-        JComboBox<PanelChoix> cmbDeclaration = StyleOutils.getCombo();
-        cmbDeclaration.setRenderer( StyleOutils.getLstCellRend() );
+        this.cmbDeclaration = StyleOutils.getCombo();
+        this.cmbDeclaration.setRenderer( StyleOutils.getLstCellRend() );
             
-        cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.CLASSE      ) );
-        cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.ENUMERATION ) );
-        cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.INTERFACE   ) );
+        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.CLASSE      ) );
+        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.ENUMERATION ) );
+        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.INTERFACE   ) );
         
         panelDeclaration.add( lblDeclaration, BorderLayout.WEST );
-        panelDeclaration.add( cmbDeclaration, BorderLayout.EAST );
+        panelDeclaration.add( this.cmbDeclaration, BorderLayout.EAST );
 
         ///////////////////////////////////////////////////////
         
@@ -56,21 +66,34 @@ public class PanelInfo extends JPanel
 
         JLabel lblVisibilite = new JLabel("Déclaration");
 
-        JComboBox<PanelChoix> cmbVisibilite = StyleOutils.getCombo();
-        cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
+        this.cmbVisibilite = StyleOutils.getCombo();
+        this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
             
-        cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC    ) );
-        cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE   ) );
-        cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
-        cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE   ) );
+        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC    ) );
+        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE   ) );
+        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
+        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE   ) );
 
         panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
-        panelVisibilite.add( cmbVisibilite, BorderLayout.EAST );
+        panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
 
         ///////////////////////////////////////////////////////
         
         this.add( panelNom );
         this.add( panelDeclaration );
         this.add( panelVisibilite );
+
+        this.txtNom        .addActionListener(this);
+        this.cmbDeclaration.addActionListener(this);
+    }
+
+    public void actionPerformed(ActionEvent e)
+    {
+        if ( e.getSource() == this.txtNom )
+            panelConfiguration.setNomClasse( this.txtNom.getText() );
+        if ( e.getSource() == this.cmbDeclaration )
+            panelConfiguration.setDeclarationClasse( ( (PanelChoixDeclaration) cmbDeclaration.getSelectedItem() ).getDeclaration().getDeclaration() );
+        if ( e.getSource() == this.cmbVisibilite )
+            panelConfiguration.setVisibiliteDeclaration( ( (PanelChoixVisibilite) cmbDeclaration.getSelectedItem() ).getVisibilite().getVisibilite() );
     }
 }

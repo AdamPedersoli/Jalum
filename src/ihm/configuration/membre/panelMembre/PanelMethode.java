@@ -2,10 +2,9 @@ package src.ihm.configuration.membre.panelMembre;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;
-
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.btnTitre.BtnTitreMethode;
 import src.ihm.configuration.membre.btnMembre.BtnMethode;
+import src.ihm.configuration.membre.btnTitre.BtnTitreMethode;
 
 public class PanelMethode extends PanelMembre
 {
@@ -31,7 +30,7 @@ public class PanelMethode extends PanelMembre
 	public void addMethode()
 	{
 		BtnMethode btnMethode = new BtnMethode();
-		super.addMembre(btnMethode);
+		super.addComposant(btnMethode);
 	}
 
 	public void actionPerformed(ActionEvent e)

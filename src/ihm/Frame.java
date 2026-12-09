@@ -1,31 +1,30 @@
 package src.ihm;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JFrame;
 import src.Controleur;
 import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
 import src.ihm.menu_bar.PanelMenuBar;
-import src.ihm.PanelVision;
-
-import java.awt.BorderLayout;
-import java.awt.Color;
-
-import java.io.File;
-import java.util.HashMap;
-import java.util.List;
-
-import javax.swing.JFrame;
 
 public class Frame extends JFrame
 {
     private Controleur ctrl;
     private PanelVision panelVision;
-    private HashMap<BtnClasse, PanelConfiguration> mapConfiguration;
+
+    private List<BtnClasse> lstBtnClasse;
+    private List<PanelConfiguration> lstPanelConfiguration;
 
 	public Frame(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
-		this.mapConfiguration = new HashMap<BtnClasse, PanelConfiguration>();
+        this.lstBtnClasse = new ArrayList<BtnClasse>();
+        this.lstPanelConfiguration = new ArrayList<PanelConfiguration>();
 
 		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
 		this.setLayout(new BorderLayout());
@@ -59,25 +58,35 @@ public class Frame extends JFrame
         this.ctrl.scannerFichier( path );
     }
 
+    private int getIdxClasse( PanelConfiguration panelConfig )
+    {
+        return lstPanelConfiguration.indexOf( panelConfig );
+    }
+
+
+    public void setNomClasse( PanelConfiguration panelConfig, String nomClasse )
+    {
+        ctrl.setNomClasse( this.getIdxClasse( panelConfig ), nomClasse );
+    }
+
+    public void setDeclarationClasse( PanelConfiguration panelConfig, String nomDeclaration )
+    {
+        ctrl.setDeclarationClasse( this.getIdxClasse( panelConfig ), nomDeclaration );
+    }
+
+    public void setVisibiliteClasse( PanelConfiguration panelConfig, char visibilite )
+    {
+        ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
+    }
+
+
     public void viderVision()
     {
         this.panelVision.vider();
     }
 
-        public void addClasse( String       nom,
-                           String       stereotype,
-                           boolean      estAbstraite,
-                           List<String> lstConstantes,
-                           List<String> lstAttributs,
-                           List<String> lstConstructeurs,
-                           List<String> lstMethodes )        
+    public void addClasse( String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs, List<String> lstConstructeurs, List<String> lstMethodes )        
     {
-        this.panelVision.addClasse( nom,
-                                    stereotype,
-                                    estAbstraite,
-                                    lstConstantes,
-                                    lstAttributs,
-                                    lstConstructeurs,
-                                    lstMethodes );
+        this.panelVision.addClasse( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
     }
 }

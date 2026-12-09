@@ -3,10 +3,9 @@ package src.ihm.information.membre.panelMembre;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
-
 import src.ihm.StyleOutils;
-import src.ihm.information.membre.btnMembre.BtnClass;
 import src.ihm.information.PanelArborescence;
+import src.ihm.information.membre.btnMembre.BtnClass;
 import src.ihm.information.membre.btnTitre.BtnTitrleFichier;
 
 public class PanelClass extends PanelMembre
