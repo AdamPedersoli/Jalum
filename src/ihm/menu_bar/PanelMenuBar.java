@@ -16,79 +16,78 @@ import java.util.Locale;
 
 public class PanelMenuBar extends JPanel implements ActionListener
 {
-    private Frame   frame;
-    
-    private BtnMenuBar btnImporter;
-    private BtnMenuBar btnEnregistrer;
-    private BtnMenuBar btnEnregistrerSous;
+	private Frame		frame;
 
-    public PanelMenuBar( Frame frame )
-    {
-        this.frame = frame;
+	private BtnMenuBar	btnImporter;
+	private BtnMenuBar	btnEnregistrer;
+	private BtnMenuBar	btnEnregistrerSous;
 
-        StyleOutils.setBackground( this, null );
-        
-        StyleOutils.addStyleBorder( this, 1, 1, 0, 1 );
-        this.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 15));
+	public PanelMenuBar(Frame frame)
+	{
+		this.frame = frame;
 
-        /*-------------------------*/
-        // Creation des composants //
-        /*-------------------------*/
-        this.btnImporter = new BtnMenuBar("Importer");
-        this.btnEnregistrer = new BtnMenuBar("Enregistrer");
-        this.btnEnregistrerSous = new BtnMenuBar("Enregistrer Sous");
+		StyleOutils.setBackground( this, null );
 
-        /*-------------------------------*/
-        // Positionnement des composants //
-        /*-------------------------------*/
-        this.add(btnImporter );
-        this.add(btnEnregistrer);
-        this.add(btnEnregistrerSous);
+		StyleOutils.addStyleBorder( this, 1, 1, 0, 1 );
+		this.setLayout( new FlowLayout( FlowLayout.LEFT, 15, 15 ) );
 
-        /*---------------------------*/
-        // Activation des composants //
-        /*---------------------------*/
-        this.btnImporter.addActionListener(this);
-        this.btnEnregistrer.addActionListener(this);
-        this.btnEnregistrerSous.addActionListener(this);
-    }
+		/*-------------------------*/
+		// Creation des composants //
+		/*-------------------------*/
+		this.btnImporter = new BtnMenuBar( "Importer" );
+		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
+		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 
-    public void actionPerformed(ActionEvent e)
-    {
-        if (e.getSource() == this.btnImporter)
-        {
-            UIManager.put("FileChooser.openButtonText"              , "Ouvrir"             );
-            UIManager.put("FileChooser.cancelButtonText"            , "Annuler"            );
-            UIManager.put("FileChooser.saveButtonText"              , "Enregistrer"        );
-            UIManager.put("FileChooser.lookInLabelText"             , "Rechercher dans :"  );
-            UIManager.put("FileChooser.fileNameLabelText"           , "Nom du fichier :"   );
-            UIManager.put("FileChooser.filesOfTypeLabelText"        , "Type de fichiers :" );
-            UIManager.put("FileChooser.upFolderToolTipText"         , "Dossier parent"     );
-            UIManager.put("FileChooser.homeFolderToolTipText"       , "Dossier personnel"  );
-            UIManager.put("FileChooser.newFolderToolTipText"        , "Nouveau dossier"    );
-            UIManager.put("FileChooser.listViewButtonToolTipText"   , "Liste"              );
-            UIManager.put("FileChooser.detailsViewButtonToolTipText", "Détails"            );
 
-            JFileChooser selecteur = new JFileChooser();
+	public void actionPerformed( ActionEvent e )
+	{
+		if ( e.getSource() == this.btnImporter )
+		{
+			UIManager.put( "FileChooser.openButtonText", "Ouvrir" );
+			UIManager.put( "FileChooser.cancelButtonText", "Annuler" );
+			UIManager.put( "FileChooser.saveButtonText", "Enregistrer" );
+			UIManager.put( "FileChooser.lookInLabelText", "Rechercher dans :" );
+			UIManager.put( "FileChooser.fileNameLabelText", "Nom du fichier :" );
+			UIManager.put( "FileChooser.filesOfTypeLabelText", "Type de fichiers :" );
+			UIManager.put( "FileChooser.upFolderToolTipText", "Dossier parent" );
+			UIManager.put( "FileChooser.homeFolderToolTipText", "Dossier personnel" );
+			UIManager.put( "FileChooser.newFolderToolTipText", "Nouveau dossier" );
+			UIManager.put( "FileChooser.listViewButtonToolTipText", "Liste" );
+			UIManager.put( "FileChooser.detailsViewButtonToolTipText", "Détails" );
 
-            FileNameExtensionFilter filtre = new FileNameExtensionFilter("Fichiers XML (*.xml)", "xml");
+			JFileChooser selecteur = new JFileChooser();
 
-            selecteur.setFileFilter(filtre);
-            selecteur.setAcceptAllFileFilterUsed(false);
-            selecteur.setDialogTitle("Importer un fichier XML");
+			FileNameExtensionFilter filtre = new FileNameExtensionFilter( "Fichiers XML (*.xml)", "xml" );
 
-            int resultat = selecteur.showOpenDialog(this);
+			selecteur.setFileFilter( filtre );
+			selecteur.setAcceptAllFileFilterUsed( false );
+			selecteur.setDialogTitle( "Importer un fichier XML" );
 
-            if (resultat == JFileChooser.APPROVE_OPTION)
-                this.frame.scannerFichier(selecteur.getSelectedFile());
-        }
-        if (e.getSource() == this.btnEnregistrer)
-        {
+			int resultat = selecteur.showOpenDialog( this );
 
-        }
-        if (e.getSource() == this.btnEnregistrerSous)
-        {
+			if ( resultat == JFileChooser.APPROVE_OPTION )
+				this.frame.scannerFichier( selecteur.getSelectedFile() );
+		}
+		if ( e.getSource() == this.btnEnregistrer )
+		{
 
-        }
-    }
+			FileNameExtensionFilter filtre = new FileNameExtensionFilter( "Fichiers XML (*.xml)", "xml" );
+
+			selecteur.setFileFilter( filtre );
+			selecteur.setAcceptAllFileFilterUsed( false );
+
+			int resultat = selecteur.showOpenDialog( this );
+
+			if ( resultat == JFileChooser.APPROVE_OPTION )
+				this.frame.scannerFichier( selecteur.getSelectedFile() );
+		}
+		if ( e.getSource() == this.btnEnregistrer )
+		{
+
+		}
+		if ( e.getSource() == this.btnEnregistrerSous )
+		{
+
+		}
+	}
 }

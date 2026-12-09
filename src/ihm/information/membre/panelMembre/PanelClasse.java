@@ -5,20 +5,20 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 
 import src.ihm.StyleOutils;
-import src.ihm.information.membre.btnMembre.BtnClass;
-import src.ihm.information.PanelArborescence;
-import src.ihm.information.membre.btnTitre.BtnTitrleFichier;
+import src.ihm.information.PanelInformation;
+import src.ihm.information.membre.btnMembre.BtnClasse;
+import src.ihm.information.membre.btnTitre.BtnTitreFichier;
 
-public class PanelClass extends PanelMembre
+public class PanelClasse extends PanelMembre
 {
-	public PanelClass(PanelArborescence panelArborescence)
+	public PanelClasse(PanelInformation panelInformation)
 	{
-		super( panelArborescence );
+		super( panelInformation );
 
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		super.btnTitreMembre = new BtnTitrleFichier( "Nom Dossier" ); // A récupérer par XML
+		super.btnTitreMembre = new BtnTitreFichier( "Nom Dossier" ); // A récupérer par XML
 		StyleOutils.removeStyleBtn( super.btnTitreMembre );
 
 		super.btnTitreMembre.setMaximumSize( new Dimension( Integer.MAX_VALUE, super.btnTitreMembre.getPreferredSize().height ) );
@@ -39,7 +39,7 @@ public class PanelClass extends PanelMembre
 
 	public void addClass( String nomClasse )
 	{
-		BtnClass btnClass = new BtnClass( nomClasse );
+		BtnClasse btnClass = new BtnClasse( nomClasse );
 		super.addMembre( btnClass );
 	}
 
