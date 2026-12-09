@@ -1,22 +1,14 @@
 package src.ihm;
 
 import javax.swing.JPanel;
+import javax.swing.JLabel;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.FontMetrics;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.font.TextAttribute;
-import java.awt.geom.Line2D;
-import java.awt.geom.Rectangle2D;
-import java.awt.image.BufferedImage;
-
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import src.Controleur;
@@ -34,18 +26,82 @@ public class PanelVision extends JPanel
     private static final Font  POLICE = new Font( "SansSerif", Font.PLAIN, 13 );
 
     private Controleur ctrl;
-    private List<Bloc> lstBlocs;
 
     public PanelVision( Controleur ctrl )
     {
-        this.ctrl     = ctrl;
-        this.lstBlocs = new ArrayList<Bloc>();
+        this.ctrl = ctrl;
 
-        this.setBackground( Color.WHITE );
-        this.setOpaque( true );
+        this.setBackground(Color.decode("#EEEEEE"));
+        this.setOpaque(true);
+        this.setLayout(null);
+
+        this.genererExemple();
     }
 
+    private void genererExemple()
+    {
+        JPanel panelBloc;
+        JLabel lblTexte;
+        JLabel lblMarque;
+        JLabel lblAnnee;
+        JLabel lblModele;
+        JLabel lblNbRoues;
+
+        panelBloc  = new JPanel();
+        lblTexte   = new JLabel( "Voiture" );
+        lblMarque  = this.creerAttribut( '-',
+                                         "marque",
+                                         "String",
+                                         false);
+        lblAnnee   = this.creerAttribut( '-',
+                                         "année",
+                                         "int",
+                                         false );
+        lblModele  = this.creerAttribut( '-', "modèle"  , "String", false );
+        lblNbRoues = this.creerAttribut( '+', "NB_ROUES", "int"   , true  );
+
+        panelBloc.setBorder( BorderFactory.createLineBorder( COULEUR_TRAIT ) );
+        panelBloc.setBackground( COULEUR_BLOC );
+        panelBloc.setLayout( new BoxLayout( panelBloc, BoxLayout.Y_AXIS ) );
+
+        panelBloc.add( lblTexte );
+        panelBloc.add( lblMarque );
+        panelBloc.add( lblAnnee );
+        panelBloc.add( lblModele );
+        panelBloc.add( lblNbRoues );
+        this.add( panelBloc );
+
+        panelBloc.setBounds( MARGE,
+                             MARGE,
+                             panelBloc.getPreferredSize().width,
+                             panelBloc.getPreferredSize().height );
+    }
+
+    private JLabel creerAttribut(char visibilite, String nom, String type, boolean estStatique )
+    {
+        String txt = visibilite + " " + nom + " : " + type;
+        JLabel lbl = new JLabel( txt );
+
+        if (estStatique)
+        {
+            HashMap<TextAttribute, Object> attributs = new HashMap<TextAttribute, Object>();
+            attributs.put( TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+            lbl.setFont( lbl.getFont().deriveFont( attributs));
+        }
+
+        return lbl;
+    }
+
+    //private JLabel creerEnTete(String interface)
+
     public void vider()
+    {
+        this.removeAll();
+        this.revalidate();
+        this.repaint();
+    }
+}
+    /*public void vider()
     {
         this.lstBlocs.clear();
     }
@@ -67,7 +123,9 @@ public class PanelVision extends JPanel
                                      lstMethodes ) );
     }
 
-    private class Bloc
+}  
+
+    /*private class Bloc
     {
         // Données reçues par le constructeur
         private String       nom;
@@ -81,8 +139,8 @@ public class PanelVision extends JPanel
         private int x;
         private int y;
 
-        public Bloc( String       nom,
-                     String       stereotype,
+        public Bloc( String       nom,              Mise en pause pour développent
+                     String       stereotype,           et test valeur dur.
                      boolean      estAbstraite,
                      List<String> lstConstantes,
                      List<String> lstAttributs,
@@ -97,7 +155,7 @@ public class PanelVision extends JPanel
             this.lstConstructeurs = lstConstructeurs;
             this.lstMethodes      = lstMethodes;
         }
-    }
+        */
 
     /*
      * RESTE A FAIRE :
@@ -146,4 +204,3 @@ public class PanelVision extends JPanel
      *
      * - Export image / PDF de la vue (I3)
      */
-}
