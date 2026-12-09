@@ -1,8 +1,8 @@
 package src.ihm.information.membre.btnTitre;
 
-public class BtnTitrleFichier extends BtnTitreMembre
+public class BtnTitreFichier extends BtnTitreMembre
 {
-	public BtnTitrleFichier(String name)
+	public BtnTitreFichier(String name)
 	{
 		super();
 		super.lblTitre.setText( name );

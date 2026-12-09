@@ -1,34 +1,33 @@
 package src.ihm.information.membre.panelMembre;
 
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Component;
-
+import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.BoxLayout;
 
 import src.ihm.StyleOutils;
 import src.ihm.information.PanelArborescence;
+import src.ihm.information.PanelInformation;
+import src.ihm.information.membre.PanelMembres;
 import src.ihm.information.membre.btnMembre.BtnMembre;
 import src.ihm.information.membre.btnTitre.BtnTitreMembre;
-import src.ihm.information.membre.PanelMembres;
 
 public class PanelMembre extends JPanel implements ActionListener
 {
-	protected PanelArborescence	panelArborescence;
+	protected PanelInformation	panelInformation;
 	protected BtnTitreMembre	btnTitreMembre;
 	protected boolean			estActif;
 
 	private PanelMembres		panelMembres;
 	private JScrollPane			spMembres;
 
-	protected PanelMembre(PanelArborescence panelArborescence)
+	protected PanelMembre(PanelInformation panelInformation)
 	{
-		this.panelArborescence = panelArborescence;
+		this.panelInformation = panelInformation;
 		this.estActif = false;
 
 		StyleOutils.setBackground( this, null );

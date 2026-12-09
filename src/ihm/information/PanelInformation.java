@@ -15,6 +15,7 @@ public class PanelInformation extends JPanel
 	private Frame				frame;
 
 	private PanelArborescence	panelArborescence;
+	private PanelRelations		panelRelations;
 
 	public PanelInformation(Frame frame)
 	{
@@ -27,14 +28,15 @@ public class PanelInformation extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelArborescence = new PanelArborescence();
+		this.panelArborescence = new PanelArborescence( this );
+		this.panelRelations = new PanelRelations( this );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
 		this.add( this.panelArborescence );
+		this.add( this.panelRelations );
 
 		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
-		this.panelArborescence.setAlignmentY( Component.TOP_ALIGNMENT );
 	}
 }

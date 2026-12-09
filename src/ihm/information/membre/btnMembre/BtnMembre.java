@@ -3,6 +3,7 @@ package src.ihm.information.membre.btnMembre;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -18,24 +19,21 @@ import java.awt.BasicStroke;
 import java.awt.Image;
 
 import src.ihm.StyleOutils;
-import src.ihm.configuration.PanelPresentation;
 import src.ihm.information.PanelArborescence;
 import src.ihm.information.membre.PanelMembres;
 
 public class BtnMembre extends JPanel implements ActionListener
 {
-	protected JLabel			lblNom;
+	protected JLabel		lblNom;
+	protected JLabel		lblIcon;
+	protected JLabel		lblOccurence;
 
-	private PanelMembres		panelMembres;
+	private PanelMembres	panelMembres;
 
-	private JButton				btn;
-	private Color				couleurBordure;
+	private JButton			btn;
+	private Color			couleurBordure;
 
-	private JLabel				lblIconClass;
-
-	private boolean				estActif;
-
-	private PanelArborescence	panelArborescence;
+	private boolean			estActif;
 
 	public BtnMembre()
 	{
@@ -80,23 +78,35 @@ public class BtnMembre extends JPanel implements ActionListener
 		this.setMinimumSize( new Dimension( Integer.MAX_VALUE, 50 ) );
 		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 50 ) );
 
-		panelText = new JPanel();
+		panelText = new JPanel( new BorderLayout( 8, 0 ) );
 		panelText.setOpaque( false );
+		panelText.setBorder( BorderFactory.createEmptyBorder( 0, 10, 0, 0 ) );
 
-		this.lblIconClass = new JLabel();
-		lblIconClass.setIcon( new ImageIcon( new ImageIcon( PanelPresentation.class.getResource( "/src/ihm/image/icon_classe.png" ) ).getImage()
-			.getScaledInstance( 20, 20, Image.SCALE_SMOOTH ) ) );
-		this.lblIconClass.setOpaque( false );
+		this.lblIcon = new JLabel();
+		this.lblIcon.setOpaque( false );
+
 		this.lblNom = new JLabel( "" );
 		this.lblNom.setOpaque( false );
+
+		if ( this instanceof BtnRelation )
+		{
+			this.lblOccurence = new JLabel( "" );
+			this.lblOccurence.setOpaque( false );
+		}
+
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		panelText.add( lblIconClass );
-		panelText.add( lblNom );
+		panelText.add( this.lblIcon, BorderLayout.WEST );
+		panelText.add( this.lblNom, BorderLayout.CENTER );
 
 		this.btn.add( panelText, BorderLayout.WEST );
+
+		if ( this instanceof BtnRelation )
+		{
+			this.btn.add( this.lblOccurence, BorderLayout.EAST );
+		}
 
 		this.add( this.btn );
 
