@@ -35,196 +35,196 @@ public class Controleur
     // Modification de la classe Classe //
     // -------------------------------- //
 
-    public void setPosXClasse( String nomClasse, int posX )
+    public void setPosXClasse( int idxClasse, int posX )
     {
-        this.projet.setPosXClasse(nomClasse, posX);
+        this.projet.setPosXClasse(idxClasse, posX);
     }
 
-    public void setPosYClasse( String nomClasse, int posY )
+    public void setPosYClasse( int idxClasse, int posY )
     {
-        this.projet.setPosYClasse(nomClasse, posY);
+        this.projet.setPosYClasse(idxClasse, posY);
     }
 
-	public void setNomClasse( String nomClasse, String nom )
+	public void setNomClasse( int idxClasse, String nom )
 	{
-		this.projet.setNomClasse(nomClasse, nom);
+		this.projet.setidxClasse(idxClasse, nom);
 	}
 
-	public void setDeclarationClasse( String nomClasse, String declaration )
+	public void setDeclarationClasse( int idxClasse, String declaration )
 	{
-		this.projet.setDeclarationClasse( nomClasse, declaration );
+		this.projet.setDeclarationClasse( idxClasse, declaration );
 	}
 
-	public void setVisibiliteClasse( String nomClasse, char visibilite )
+	public void setVisibiliteClasse( int idxClasse, char visibilite )
 	{
-		this.projet.setVisibiliteClasse( nomClasse, visibilite );
+		this.projet.setVisibiliteClasse( idxClasse, visibilite );
 	}
 
-    public void setEstAbstraiteClasse( String nomClasse, boolean estAbstraite )
+    public void setEstAbstraiteClasse( int idxClasse, boolean estAbstraite )
     {
-        this.projet.setEstAbstraiteClasse( nomClasse, estAbstraite );
+        this.projet.setEstAbstraiteClasse( idxClasse, estAbstraite );
     }
 
-    public void setEstStatiqueClasse( String nomClasse, boolean estStatique )
+    public void setEstStatiqueClasse( int idxClasse, boolean estStatique )
     {
-        this.projet.setEstStatiqueClasse( nomClasse, estStatique );
+        this.projet.setEstStatiqueClasse( idxClasse, estStatique );
     }
 
-    public void setEstConstanteClasse( String nomClasse, boolean estConstante )
+    public void setEstConstanteClasse( int idxClasse, boolean estConstante )
     {
-        this.projet.setEstConstanteClasse( nomClasse, estConstante );
+        this.projet.setEstConstanteClasse( idxClasse, estConstante );
     }
 
     // -------------------------------------- //
     // Modification de la classe Constructeur //
     // -------------------------------------- //
 
-    public void addConstructeur( String nomClasse )
+    public void addConstructeur( int idxClasse )
     {
-        this.projet.addConstructeur( nomClasse );
+        this.projet.addConstructeur( idxClasse );
     }
 
-    public void setNomConstructeur( String nomClasse, int idxConstructeur, String nomConstructeur )
+    public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
     {
-        this.projet.setNomConstructeur( nomClasse, idxConstructeur, nomConstructeur );
+        this.projet.setNomConstructeur( idxClasse, idxConstructeur, nomConstructeur );
     }
 
-    public void setVisibiliteConstructeur( String nomClasse, int idxConstructeur, char visibilite )
+    public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
     {
-        this.projet.setVisibiliteConstructeur( nomClasse, idxConstructeur, visibilite );
+        this.projet.setVisibiliteConstructeur( idxClasse, idxConstructeur, visibilite );
     }
 
     // ---------------------------------- //
     // Modification de la classe Varaible //
 
-    public void addVariableConstructeur( String nomClasse, int idxConstructeur )
+    public void addVariableConstructeur( int idxClasse, int idxConstructeur )
     {
-       this.projet.addVariableConstructeur( nomClasse, idxConstructeur );
+       this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
     }
 
-    public void setNomVariableConstructeur( String nomClasse, int idxConstructeur, int idxVariable, String nomVariable )
+    public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
     {
-        this.projet.setNomVariableConstructeur( nomClasse, idxConstructeur, idxVariable, nomVariable );
+        this.projet.setNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable, nomVariable );
     }
 
-    public void setTypeVariableConstructeur( String nomClasse, int idxConstructeur, int idxVariable, String typeVariable )
+    public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
     {
-        this.projet.setTypeVariableConstructeur( nomClasse, idxConstructeur, idxVariable, typeVariable );
+        this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
     }
 
 	// --------------------------------- //
     // Modification de la classe Methode //
     // --------------------------------- //
 
-    public void addMethode( String nomClasse )
+    public void addMethode( int idxClasse )
     {
-        this.projet.addMethode( nomClasse );
+        this.projet.addMethode( idxClasse );
     }
 
-    public void setNomMethode( String nomClasse, int idxMethode, String nomMethode )
+    public void setNomMethode( int idxClasse, int idxMethode, String nomMethode )
     {
-        this.projet.setNomMethode( nomClasse, idxMethode, nomMethode );
+        this.projet.setNomMethode( idxClasse, idxMethode, nomMethode );
     }
 
-    public void setVisibiliteMethode( String nomClasse, int idxMethode, char visibilite )
+    public void setVisibiliteMethode( int idxClasse, int idxMethode, char visibilite )
     {
-        this.projet.setVisibiliteMethode( nomClasse, idxMethode, visibilite );
+        this.projet.setVisibiliteMethode( idxClasse, idxMethode, visibilite );
 	}
 
-    public void setEstAbstraiteMethode( String nomClasse, int idxMethode, boolean estAbstraite )
+    public void setEstAbstraiteMethode( int idxClasse, int idxMethode, boolean estAbstraite )
     {
-        this.projet.setEstAbstraiteMethode( nomClasse, idxMethode, estAbstraite );
+        this.projet.setEstAbstraiteMethode( idxClasse, idxMethode, estAbstraite );
     }
 
-    public void setEstStatiqueMethode( String nomClasse, int idxMethode, boolean estStatique )
+    public void setEstStatiqueMethode( int idxClasse, int idxMethode, boolean estStatique )
     {
-        this.projet.setEstStatiqueMethode( nomClasse, idxMethode, estStatique );
+        this.projet.setEstStatiqueMethode( idxClasse, idxMethode, estStatique );
     }
 
-    public void setEstConstanteMethode( String nomClasse, int idxMethode, boolean estConstante )
+    public void setEstConstanteMethode( int idxClasse, int idxMethode, boolean estConstante )
     {
-        this.projet.setEstConstanteMethode( nomClasse, idxMethode, estConstante );
+        this.projet.setEstConstanteMethode( idxClasse, idxMethode, estConstante );
     }
 
-    public void setEstSyncroMethode( String nomClasse, int idxMethode, boolean estSyncro )
+    public void setEstSyncroMethode( int idxClasse, int idxMethode, boolean estSyncro )
     {
-        this.projet.setEstSyncroMethode( nomClasse, idxMethode, estSyncro );
+        this.projet.setEstSyncroMethode( idxClasse, idxMethode, estSyncro );
     }
 
-    public void setTypeRetourMethode( String nomClasse, int idxMethode, String typeRetour )
+    public void setTypeRetourMethode( int idxClasse, int idxMethode, String typeRetour )
     {
-        this.projet.setTypeRetourMethode( nomClasse, idxMethode, typeRetour );
+        this.projet.setTypeRetourMethode( idxClasse, idxMethode, typeRetour );
     }
 
     // ---------------------------------- //
     // Modification de la classe Variable //
 
-    public void addVariableMethode( String nomClasse, int idxMethode )
+    public void addVariableMethode( int idxClasse, int idxMethode )
     {
-        this.projet.addVariableMethode( nomClasse, idxMethode );
+        this.projet.addVariableMethode( idxClasse, idxMethode );
     }
 
-    public void setNomVariableMethode( String nomClasse, int idxMethode, int idxVariable, String nomVariable )
+    public void setNomVariableMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
     {
-        this.projet.setNomVariableMethode( nomClasse, idxMethode, idxVariable, nomVariable );
+        this.projet.setNomVariableMethode( idxClasse, idxMethode, idxVariable, nomVariable );
     }
 
-    public void setTypeVariableMethode( String nomClasse, int idxMethode, int idxVariable, String typeVariable )
+    public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
     {
-        this.projet.setTypeVariableMethode( nomClasse, idxMethode, idxVariable, typeVariable );
+        this.projet.setTypeVariableMethode( idxClasse, idxMethode, idxVariable, typeVariable );
     }
 
     // ---------------------------------- //
     // Modification de la classe Attribut //
     // ---------------------------------- //
 
-    public void addAttribut( String nomClasse )
+    public void addAttribut( int idxClasse )
     {
-        this.projet.addAttribut( nomClasse );
+        this.projet.addAttribut( idxClasse );
     }
 
-    public void setVisibiliteAttribut( String nomClasse, int idxAttribut, char visibilite )
+    public void setVisibiliteAttribut( int idxClasse, int idxAttribut, char visibilite )
     {
-        this.projet.setVisibiliteAttribut( nomClasse, idxAttribut, visibilite );
+        this.projet.setVisibiliteAttribut( idxClasse, idxAttribut, visibilite );
     }
 
-    public void setEstStatiqueAttribut( String nomClasse, int idxAttribut, boolean estStatique )
+    public void setEstStatiqueAttribut( int idxClasse, int idxAttribut, boolean estStatique )
     {
-        this.projet.setEstStatiqueAttribut( nomClasse, idxAttribut, estStatique );
+        this.projet.setEstStatiqueAttribut( idxClasse, idxAttribut, estStatique );
     }
 
-    public void setNomAttribut( String nomClasse, int idxAttribut, String nomAttribut )
+    public void setNomAttribut( int idxClasse, int idxAttribut, String nomAttribut )
     {
-        this.projet.setNomAttribut( nomClasse, idxAttribut, nomAttribut );
+        this.projet.setNomAttribut( idxClasse, idxAttribut, nomAttribut );
     }
 
-    public void setTypeAttribut( String nomClasse, int idxAttribut, String typeAttribut )
+    public void setTypeAttribut( int idxClasse, int idxAttribut, String typeAttribut )
     {
-        this.projet.setTypeAttribut( nomClasse, idxAttribut, typeAttribut );
+        this.projet.setTypeAttribut( idxClasse, idxAttribut, typeAttribut );
     }
 
     // --------------------------------------- //
     // Modification de la classe ConstanteEnum //
     // --------------------------------------- //
 
-    public void addConstanteEnum( String nomClasse )
+    public void addConstanteEnum( int idxClasse )
     {
-        this.projet.addConstanteEnum( nomClasse );
+        this.projet.addConstanteEnum( idxClasse );
     }
 
-    public void setNomConstanteEnum( String nomClasse, int idxConstante, String nomConstante )
+    public void setNomConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
     {
-        this.projet.setNomConstanteEnum( nomClasse, idxConstante, nomConstante );
+        this.projet.setNomConstanteEnum( idxClasse, idxConstante, nomConstante );
     }
 
-    public void addTypeConstanteEnum( String nomClasse, int idxConstante, String type )
+    public void addTypeConstanteEnum( int idxClasse, int idxConstante, String type )
     {
-        this.projet.addTypeConstanteEnum( nomClasse, idxConstante, type );
+        this.projet.addTypeConstanteEnum( idxClasse, idxConstante, type );
     }
 
-    public void setTypeConstanteEnum( String nomClasse, int idxConstante, int idxType, String type )
+    public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
     {
-        this.projet.setTypeConstanteEnum( nomClasse, idxConstante, idxType, type );
+        this.projet.setTypeConstanteEnum( idxClasse, idxConstante, idxType, type );
     }
 
 	public static void main( String[] args )

@@ -2,7 +2,7 @@ package src.metier;
 
 public enum Visibilite
 {
-    PRIVATE( '-' ),
+    PRIVATE( '-'),
     PUBLIC( '+' ),
     PROTECTED( '#' ),
     PACKAGE( '~' );

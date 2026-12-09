@@ -4,12 +4,30 @@ import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationAttribu
 
 public class BtnAttribut extends BtnMembre
 {
-    private static int cpt = 0;
-
 	public BtnAttribut()
 	{
-		super( cpt++ );
+		super();
 		
-		super.panelConfigurationMembre = new PanelConfigurationAttribut();
+		super.panelConfigurationMembre = new PanelConfigurationAttribut( this );
+	}
+
+	public void setNomAttribut( String nomAttribut )
+	{
+
+	}
+
+	public void setTypeAttribut( String typeAttribut )
+	{
+
+	}
+
+	public void setEstStatiqueAttribut( boolean estStatique )
+	{
+
+	}
+
+	public void setVisibiliteAttribut( char visibilite )
+	{
+		
 	}
 }

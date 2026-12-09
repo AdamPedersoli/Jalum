@@ -13,13 +13,11 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import src.ihm.LblIconFleche;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.PanelMembres;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
+import src.ihm.configuration.membre.panelMembres.PanelMembres;
 
 public class BtnMembre extends JPanel implements ActionListener
 {
-	protected int id;
-	
 	private PanelMembres panelMembres;
 
 	private JButton btn;
@@ -34,9 +32,8 @@ public class BtnMembre extends JPanel implements ActionListener
 
 	protected PanelConfigurationMembre panelConfigurationMembre;
 
-	public BtnMembre( int id )
+	public BtnMembre()
 	{
-		this.id = id;
 		this.estActif = false;
 		this.couleurBordure = new Color(245, 245, 245);
 

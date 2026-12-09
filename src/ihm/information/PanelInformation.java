@@ -1,14 +1,11 @@
 package src.ihm.information;
 
-import javax.swing.BoxLayout;
-import javax.swing.JPanel;
-
-import src.ihm.StyleOutils;
-import src.ihm.Frame;
-import src.ihm.PanelTitre;
-
 import java.awt.Component;
 import java.awt.Dimension;
+import javax.swing.BoxLayout;
+import javax.swing.JPanel;
+import src.ihm.Frame;
+import src.ihm.StyleOutils;
 
 public class PanelInformation extends JPanel
 {
