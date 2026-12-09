@@ -1,8 +1,7 @@
 package src.ihm.menu_bar;
 
 import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
@@ -34,6 +33,10 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 
+		this.add( this.btnImporter );
+		this.add( this.btnEnregistrer );
+		this.add( this.btnEnregistrerSous );
+	}
 
 	public void actionPerformed( ActionEvent e )
 	{
@@ -63,19 +66,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 
 			if ( resultat == JFileChooser.APPROVE_OPTION )
 				this.frame.scannerFichier( selecteur.getSelectedFile() );
-		}
-		if ( e.getSource() == this.btnEnregistrer )
-		{
 
-			FileNameExtensionFilter filtre = new FileNameExtensionFilter( "Fichiers XML (*.xml)", "xml" );
-
-			selecteur.setFileFilter( filtre );
-			selecteur.setAcceptAllFileFilterUsed( false );
-
-			int resultat = selecteur.showOpenDialog( this );
-
-			if ( resultat == JFileChooser.APPROVE_OPTION )
-				this.frame.scannerFichier( selecteur.getSelectedFile() );
 		}
 		if ( e.getSource() == this.btnEnregistrer )
 		{

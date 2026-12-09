@@ -1,13 +1,11 @@
 package src.ihm.information;
 
-import javax.swing.JLabel;
-import javax.swing.JPanel;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-
+import javax.swing.JPanel;
+import src.ihm.PanelTitre;
 import src.ihm.StyleOutils;
 import src.ihm.information.membre.panelMembre.PanelRelation;
-import src.ihm.PanelTitre;
 
 public class PanelRelations extends JPanel
 {
