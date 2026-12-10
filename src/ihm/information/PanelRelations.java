@@ -9,6 +9,8 @@ import src.ihm.StyleOutils;
 import src.ihm.information.membre.panelMembre.PanelRelation;
 import src.ihm.PanelTitre;
 
+import src.ihm.Relation;
+
 public class PanelRelations extends JPanel
 {
 	private PanelTitre		panelTitre;
@@ -49,4 +51,12 @@ public class PanelRelations extends JPanel
 	{
 		this.panelOccurence.setOccurenceText( nbOccurence );
 	}
+
+
+	public Relation getRelation()
+	{
+		return this.panelRelation.getRelation();
+	}
+
+
 }

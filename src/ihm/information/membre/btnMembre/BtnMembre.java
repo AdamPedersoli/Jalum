@@ -18,6 +18,7 @@ import java.awt.Graphics2D;
 import java.awt.BasicStroke;
 import java.awt.Image;
 
+import src.ihm.Relation;
 import src.ihm.StyleOutils;
 import src.ihm.information.PanelArborescence;
 import src.ihm.information.membre.PanelMembres;
@@ -34,6 +35,8 @@ public class BtnMembre extends JPanel implements ActionListener
 	private Color			couleurBordure;
 
 	private boolean			estActif;
+
+	private Relation		relation;
 
 	public BtnMembre()
 	{
@@ -123,7 +126,13 @@ public class BtnMembre extends JPanel implements ActionListener
 		{
 			this.estActif = !estActif;
 			this.panelMembres.setActivBtn( this.btn );
+
+			if ( this instanceof BtnRelation )
+			{
+				this.relation = this.getRelation();
+			}
 		}
+
 	}
 
 
@@ -172,5 +181,11 @@ public class BtnMembre extends JPanel implements ActionListener
 	public void setPanelMembres( PanelMembres panelMembres )
 	{
 		this.panelMembres = panelMembres;
+	}
+
+
+	public Relation getRelation()
+	{
+		return this.relation;
 	}
 }

@@ -66,4 +66,15 @@ public class PanelMembres extends JPanel
 			else
 				btnMembre.btnActif( false );
 	}
+
+
+	public BtnMembre getBtnActif()
+	{
+		for ( BtnMembre btnMembre : this.lstBtnMembre )
+		{
+			if ( btnMembre.getActif() )
+				return btnMembre;
+		}
+		return null;
+	}
 }

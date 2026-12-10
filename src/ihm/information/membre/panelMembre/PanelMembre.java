@@ -21,8 +21,8 @@ public class PanelMembre extends JPanel implements ActionListener
 	protected PanelInformation	panelInformation;
 	protected BtnTitreMembre	btnTitreMembre;
 	protected boolean			estActif;
+	protected PanelMembres		panelMembres;
 
-	private PanelMembres		panelMembres;
 	private JScrollPane			spMembres;
 
 	protected PanelMembre(PanelInformation panelInformation)
