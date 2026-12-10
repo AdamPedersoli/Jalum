@@ -33,7 +33,7 @@ public class PanelConfiguration extends JPanel
 		/*-------------------------*/
 		this.panelTitre = new PanelTitre();
 		this.panelPresentation = new PanelPresentation();
-		this.panelInfo = new PanelInfo();
+		this.panelInfo = new PanelInfo( this );
 		this.panelAttribut = new PanelAttribut();
 		this.panelMethode = new PanelMethode();
 
@@ -51,5 +51,20 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelInfo );
 		this.add( this.panelAttribut );
 		this.add( this.panelMethode );
+	}
+
+	public void setNomClasse( String nomClasse )
+	{
+		frame.setNomClasse( this, nomClasse );
+	}
+
+    public void setDeclarationClasse( String nomDeclaration )
+    {
+        frame.setDeclarationClasse( this, nomDeclaration );
+    }
+
+	public void setVisibiliteDeclaration( char visibilite )
+	{
+		frame.setVisibiliteClasse( this, visibilite );
 	}
 }

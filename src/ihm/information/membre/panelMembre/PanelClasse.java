@@ -3,7 +3,6 @@ package src.ihm.information.membre.panelMembre;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
-
 import src.ihm.StyleOutils;
 import src.ihm.information.PanelInformation;
 import src.ihm.information.membre.btnMembre.BtnClasse;

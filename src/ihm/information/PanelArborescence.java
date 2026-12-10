@@ -1,11 +1,11 @@
 package src.ihm.information;
 
-import javax.swing.JPanel;
 import java.awt.BorderLayout;
-
-import src.ihm.StyleOutils;
+import javax.swing.JPanel;
 import src.ihm.PanelTitre;
+import src.ihm.StyleOutils;
 import src.ihm.information.membre.panelMembre.PanelClasse;
+
 
 public class PanelArborescence extends JPanel
 {

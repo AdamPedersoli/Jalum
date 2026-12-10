@@ -1,22 +1,13 @@
 package src.ihm.menu_bar;
 
-
-import javax.swing.JButton;
+import java.awt.FlowLayout;
+import java.awt.event.*;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import javax.swing.filechooser.FileNameExtensionFilter;
-
-
 import src.ihm.Frame;
 import src.ihm.StyleOutils;
-
-
-import java.awt.FlowLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.Locale;
-
 
 public class PanelMenuBar extends JPanel implements ActionListener
 {
@@ -45,6 +36,9 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 
+		this.add( this.btnImporter );
+		this.add( this.btnEnregistrer );
+		this.add( this.btnEnregistrerSous );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -96,10 +90,10 @@ public class PanelMenuBar extends JPanel implements ActionListener
 
 			if ( resultat == JFileChooser.APPROVE_OPTION )
 				this.frame.scannerFichier( selecteur.getSelectedFile() );
+
 		}
 		if ( e.getSource() == this.btnEnregistrer )
 		{
-
 
 		}
 		if ( e.getSource() == this.btnEnregistrerSous )
