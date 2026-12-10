@@ -13,6 +13,7 @@ import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
 import src.ihm.menu_bar.PanelMenuBar;
+import src.ihm.vision.PanelVision;
 
 public class Frame extends JFrame
 {
