@@ -112,6 +112,7 @@ public class PanelVision extends JPanel
         bloc = new Bloc( panelBloc );
         bloc.setPosition( MARGE, MARGE );
         this.lstBlocs.add( bloc );
+        this.majTaille();
     }
 
     private JLabel creerAttribut(char visibilite, String nom, String type, boolean estStatique )
@@ -182,6 +183,23 @@ public class PanelVision extends JPanel
         return (int) ( e.getY() / this.zoom );
     }
 
+    private void majTaille()
+    {
+        int maxX = 0;
+        int maxY = 0;
+
+        for ( Bloc b : this.lstBlocs )
+        {
+            maxX = Math.max( maxX, b.getX() + b.getLargeur() );
+            maxY = Math.max( maxY, b.getY() + b.getHauteur() );
+        }
+
+        this.setPreferredSize( new Dimension( (int) ( ( maxX + MARGE ) * this.zoom ),
+                                            (int) ( ( maxY + MARGE ) * this.zoom ) ) );
+        this.revalidate();
+        this.repaint();
+    }
+
     private Bloc blocEn( int x, int y )
     {
         for ( int i = this.lstBlocs.size() - 1; i >= 0; i-- )
@@ -220,7 +238,7 @@ public class PanelVision extends JPanel
             {
                 blocDeplace.setPosition( getZoomX( e ) - decalageX,
                                          getZoomY( e ) - decalageY );
-                repaint();
+                majTaille();
             }
         }
 
@@ -242,7 +260,7 @@ public class PanelVision extends JPanel
             if ( nouveau != zoom )
             {
                 zoom = nouveau;
-                repaint();
+                majTaille();
             }
         }
     }
@@ -309,12 +327,14 @@ public class PanelVision extends JPanel
         }
         public int getX() { return this.x; }
         public int getY() { return this.y; }
+        public int getLargeur() { return this.largeur; }
+        public int getHauteur() { return this.hauteur; }
  
         public void setPosition( int x, int y )
         {
-            this.x = x;
-            this.y = y;
-            this.panel.setBounds( x, y, this.largeur, this.hauteur );
+            this.x = Math.max( 0, x );
+            this.y = Math.max( 0, y );
+            this.panel.setBounds( this.x, this.y, this.largeur, this.hauteur );
         }
  
         public boolean contient( int px, int py )
