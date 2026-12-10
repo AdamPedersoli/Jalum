@@ -102,7 +102,6 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre impleme
         if ( e.getSource() == this.cmbVisibilite )
             this.btnAttribut.setVisibiliteAttribut( ( (PanelChoixVisibilite) cmbVisibilite.getSelectedItem() ).getVisibilite().getVisibilite() );
         if ( e.getSource() == this.panelCbAbstraite.getCb() )
-            this.btnAttribut.setEstStatiqueAttribut( this.panelCbAbstraite.getCb().isSelected() );
-    
+            this.btnAttribut.setEstStatiqueAttribut( this.panelCbAbstraite.getCb().isSelected() ); 
     }
 }

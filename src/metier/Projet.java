@@ -37,10 +37,7 @@ public class Projet
     
     private Classe getClasse( int idxClasse )
     {
-        for ( Classe c : this.lstClasse )
-            if ( c.getNom().equals(idxClasse) )
-                return c;
-        return null;
+        return lstClasse.get(idxClasse);
     }
 
     // -------------------------------- //
@@ -49,15 +46,15 @@ public class Projet
 
     public void setPosXClasse( int idxClasse, int posX )
     {
-         this.getClasse( idxClasse ).setPosX(posX);
+        this.getClasse( idxClasse ).setPosX(posX);
     }
 
     public void setPosYClasse( int idxClasse, int posY )
     {
-         this.getClasse( idxClasse ).setPosX(posY);
+        this.getClasse( idxClasse ).setPosX(posY);
     }
 
-    public void setidxClasse( int idxClasse, String nom )
+    public void setNomClasse( int idxClasse, String nom )
     {
         this.getClasse( idxClasse ).setNom( nom );
     }
@@ -176,14 +173,14 @@ public class Projet
         this.getClasse( idxClasse ).addVariableMethode( idxMethode );
     }
 
-    public void setNomVariableMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+    public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
     {
-        this.getClasse( idxClasse ).setNomVariableMethode( idxMethode, idxVariable, nomVariable );
+        this.getClasse( idxClasse ).setNomParametreMethode( idxMethode, idxVariable, nomVariable );
     }
 
-    public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+    public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
     {
-        this.getClasse( idxClasse ).setTypeVariableMethode( idxMethode, idxVariable, typeVariable );
+        this.getClasse( idxClasse ).setTypeParametreMethode( idxMethode, idxVariable, typeVariable );
     }
 
     // ---------------------------------- //

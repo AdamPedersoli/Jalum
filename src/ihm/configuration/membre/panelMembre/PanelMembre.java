@@ -10,14 +10,17 @@ import javax.swing.JComponent;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.panelMembres.PanelMembres;
+import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.btnTitre.BtnTitreMembre;
+import src.ihm.configuration.membre.panelMembres.PanelMembres;
 
 public class PanelMembre extends JPanel implements ActionListener
 {
     private static final int HAUTEUR_REPLIE = 100;
     private static final int HAUTEUR_MIN_OUVERT = 150;
+
+    protected PanelConfiguration panelConfiguration;
 
     protected BtnTitreMembre btnTitreMembre;
     protected boolean estActif;
@@ -27,14 +30,14 @@ public class PanelMembre extends JPanel implements ActionListener
 
     protected JButton btnAddMembre;
 
-    protected PanelMembre()
+    protected PanelMembre( PanelConfiguration panelConfiguration )
     {
         this.estActif = false;
+        this.panelConfiguration = panelConfiguration;
 
         StyleOutils.setBackground(this, null);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        this.panelMembres = new PanelMembres(this);
         this.spMembres = new JScrollPane(this.panelMembres);
         this.btnAddMembre = new JButton();
 
@@ -63,7 +66,6 @@ public class PanelMembre extends JPanel implements ActionListener
         this.setMaximumSize(new Dimension(Integer.MAX_VALUE, hauteur));
     }
 
-    @Override
     public void actionPerformed(ActionEvent e)
     {
         if (e.getSource() == this.btnTitreMembre)
@@ -96,5 +98,11 @@ public class PanelMembre extends JPanel implements ActionListener
 
         this.revalidate();
         this.repaint();
+    }
+
+    protected void setPanelMembres(PanelMembres panelMembres)
+    {
+        this.panelMembres = panelMembres;
+        this.spMembres.setViewportView(panelMembres);
     }
 }
