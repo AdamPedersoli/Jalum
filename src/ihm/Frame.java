@@ -6,6 +6,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+
 import src.Controleur;
 import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
@@ -37,21 +39,20 @@ public class Frame extends JFrame
         /*-------------------------*/
         // Creation des composants //
         /*-------------------------*/
-        panelMenuBar = new PanelMenuBar(this);
-        panelConfiguration = new PanelConfiguration(this);
-        panelInformation = new PanelInformation(this);
-        this.panelVision = new PanelVision(this);
-        
-        /*-------------------------------*/
-        // Positionnement des composants //
-        /*-------------------------------*/
-        this.add( panelMenuBar, BorderLayout.NORTH );
-        this.add( panelConfiguration, BorderLayout.EAST );
-        this.add( this.panelVision, BorderLayout.CENTER );
-        this.add(panelInformation, BorderLayout.WEST);
+    panelMenuBar = new PanelMenuBar(this);
+    panelConfiguration = new PanelConfiguration(this);
+    panelInformation = new PanelInformation(this);
+    this.panelVision = new PanelVision( this );
 
-		this.setVisible( true );
+    /*-------------------------------*/
+    // Positionnement des composants //
+    /*-------------------------------*/
+    this.add( panelMenuBar, BorderLayout.NORTH );
+    this.add( panelConfiguration, BorderLayout.EAST );
+    this.add( new JScrollPane( this.panelVision ), BorderLayout.CENTER );
+    this.add( panelInformation, BorderLayout.WEST );
 
+    this.setVisible( true );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 	}
 
