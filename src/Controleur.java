@@ -47,7 +47,7 @@ public class Controleur
 
 	public void setNomClasse( int idxClasse, String nom )
 	{
-		this.projet.setidxClasse(idxClasse, nom);
+		this.projet.setNomClasse(idxClasse, nom);
 	}
 
 	public void setDeclarationClasse( int idxClasse, String declaration )
@@ -164,14 +164,14 @@ public class Controleur
         this.projet.addVariableMethode( idxClasse, idxMethode );
     }
 
-    public void setNomVariableMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+    public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
     {
-        this.projet.setNomVariableMethode( idxClasse, idxMethode, idxVariable, nomVariable );
+        this.projet.setNomParametreMethode( idxClasse, idxMethode, idxVariable, nomVariable );
     }
 
-    public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+    public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
     {
-        this.projet.setTypeVariableMethode( idxClasse, idxMethode, idxVariable, typeVariable );
+        this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxVariable, typeVariable );
     }
 
     // ---------------------------------- //

@@ -5,13 +5,19 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
-import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationParametre;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMethode;
+import src.ihm.configuration.membre.panelMembres.PanelParametresMethode;
 
-public class PanelParametre extends PanelMembre
+public class PanelParametreMethode extends PanelMembre
 {
-    public PanelParametre()
+    private PanelConfigurationMethode panelConfigurationMethode;
+
+    public PanelParametreMethode( PanelConfigurationMethode panelConfigurationMethode )
     {
-        super();
+        super( null );
+        this.setPanelMembres( new PanelParametresMethode(this) );
+
+        this.panelConfigurationMethode = panelConfigurationMethode;
 
         this.btnTitreMembre = new BtnTitreParametre();
 
@@ -30,10 +36,7 @@ public class PanelParametre extends PanelMembre
     {
         if (e.getSource() == this.btnAddMembre)
         {
-            PanelConfigurationParametre panel =
-                new PanelConfigurationParametre();
-
-            this.addComposant(panel);
+            ( ( PanelParametresMethode ) super.panelMembres ).addPanelConfigurationParametre();
 
             this.setAttributsVisible( true );
         }
@@ -74,5 +77,16 @@ public class PanelParametre extends PanelMembre
 
         this.revalidate();
         this.repaint();
+    }
+
+    public void setNomParametreMethode( int idxParametre, String nomParametre )
+    {
+        //idxClasse, idxMethode, idxParametre
+        this.panelConfigurationMethode.setNomParametreMethode( idxParametre, nomParametre );
+    }
+
+    public void setTypeParametreMethode( int idxParametre, String nomParametre )
+    {
+        this.panelConfigurationMethode.setTypeParametreMethode( idxParametre, nomParametre );
     }
 }

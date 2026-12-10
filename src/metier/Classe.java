@@ -254,12 +254,12 @@ public class Classe
         this.lstMethodes.get(idxMethode).addVariable();
     }
 
-    public void setNomVariableMethode(int idxMethode, int idxVariable, String nomVariable)
+    public void setNomParametreMethode(int idxMethode, int idxVariable, String nomVariable)
     {
         this.lstMethodes.get(idxMethode).setNomVariable(idxVariable, nomVariable);
     }
 
-    public void setTypeVariableMethode(int idxMethode, int idxVariable, String typeVariable)
+    public void setTypeParametreMethode(int idxMethode, int idxVariable, String typeVariable)
     {
         this.lstMethodes.get(idxMethode).setTypeVariable(idxVariable, typeVariable);
     }

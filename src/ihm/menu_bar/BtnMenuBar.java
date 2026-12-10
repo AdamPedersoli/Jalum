@@ -1,9 +1,7 @@
 package src.ihm.menu_bar;
 
-import javax.swing.JButton;
-
 import java.awt.Graphics;
-
+import javax.swing.JButton;
 import src.ihm.StyleOutils;
 
 public class BtnMenuBar extends JButton
