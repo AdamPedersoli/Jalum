@@ -6,8 +6,12 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GridLayout;
 import java.awt.font.TextAttribute;
+import java.awt.Graphics;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -19,9 +23,10 @@ public class PanelVision extends JPanel
     private static final int   MARGE       = 30;
     private static final int   LARGEUR_MIN = 120;
 
-    private static final Color COULEUR_BLOC  = new Color( 255, 253, 235 );
-    private static final Color COULEUR_TRAIT = new Color(  60,  60,  60 );
-    private static final Color COULEUR_TXT   = new Color(  30,  30,  30 );
+    private static final Color COULEUR_BLOC   = new Color(255, 255, 255);
+    private static final Color COULEUR_ENTETE = new Color(242, 242, 238);
+    private static final Color COULEUR_TRAIT  = new Color( 60,  60,  60);
+    private static final Color COULEUR_TXT    = new Color( 30,  30,  30);
 
     private static final Font  POLICE = new Font( "SansSerif", Font.PLAIN, 13 );
 
@@ -31,7 +36,7 @@ public class PanelVision extends JPanel
     {
         this.ctrl = ctrl;
 
-        this.setBackground(Color.decode("#EEEEEE"));
+        this.setBackground(Color.decode("#F7F8FA"));
         this.setOpaque(true);
         this.setLayout(null);
 
@@ -41,14 +46,36 @@ public class PanelVision extends JPanel
     private void genererExemple()
     {
         JPanel panelBloc;
-        JLabel lblTexte;
+        JPanel panelEnTete;
+        JPanel panelAttribut;
+        JPanel panelMethodes;
         JLabel lblMarque;
         JLabel lblAnnee;
         JLabel lblModele;
         JLabel lblNbRoues;
 
-        panelBloc  = new JPanel();
-        lblTexte   = new JLabel( "Voiture" );
+        panelBloc = new JPanel()
+        {
+            protected void paintComponent(Graphics g)
+            {
+                StyleOutils.dessinerArrondi(g, this);
+                super.paintComponent(g);
+                g.setColor(COULEUR_TRAIT);
+                g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 15, 15);
+            }
+        };
+        panelEnTete = this.creerEnTete(null,
+                                       "Voiture",
+                                       false);
+        panelEnTete.setAlignmentX( Component.LEFT_ALIGNMENT );
+        panelEnTete.setMaximumSize( new Dimension( Integer.MAX_VALUE, panelEnTete.getPreferredSize().height));
+
+        panelAttribut = this.creerCompartiment();
+        panelMethodes = this.creerCompartiment();
+        lblNbRoues = this.creerAttribut( '+',
+                                         "NB_ROUES",
+                                         "int",
+                                         true);
         lblMarque  = this.creerAttribut( '-',
                                          "marque",
                                          "String",
@@ -56,20 +83,25 @@ public class PanelVision extends JPanel
         lblAnnee   = this.creerAttribut( '-',
                                          "année",
                                          "int",
-                                         false );
-        lblModele  = this.creerAttribut( '-', "modèle"  , "String", false );
-        lblNbRoues = this.creerAttribut( '+', "NB_ROUES", "int"   , true  );
+                                         false);
+        lblModele  = this.creerAttribut( '-',
+                                         "modèle",
+                                         "String",
+                                         false);
 
-        panelBloc.setBorder( BorderFactory.createLineBorder( COULEUR_TRAIT ) );
-        panelBloc.setBackground( COULEUR_BLOC );
-        panelBloc.setLayout( new BoxLayout( panelBloc, BoxLayout.Y_AXIS ) );
+        panelBloc.setBorder( BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        panelBloc.setBackground(COULEUR_BLOC);
+        panelBloc.setOpaque(false);
+        panelBloc.setLayout(new BoxLayout(panelBloc, BoxLayout.Y_AXIS));
 
-        panelBloc.add( lblTexte );
-        panelBloc.add( lblMarque );
-        panelBloc.add( lblAnnee );
-        panelBloc.add( lblModele );
-        panelBloc.add( lblNbRoues );
-        this.add( panelBloc );
+        panelBloc.add(panelEnTete);
+        panelBloc.add(panelAttribut);
+        panelBloc.add(panelMethodes);
+        panelAttribut.add(lblNbRoues);
+        panelAttribut.add(lblMarque);
+        panelAttribut.add(lblAnnee);
+        panelAttribut.add(lblModele);
+        this.add(panelBloc);
 
         panelBloc.setBounds( MARGE,
                              MARGE,
@@ -92,7 +124,49 @@ public class PanelVision extends JPanel
         return lbl;
     }
 
-    //private JLabel creerEnTete(String interface)
+    private JPanel creerEnTete(String stereotype, String nom, boolean estAbstraite)
+    {
+        JPanel panelEnTete = new JPanel()
+        {
+            protected void paintComponent(Graphics g)
+            {
+                StyleOutils.dessinerArrondi(g, this);
+                super.paintComponent(g);
+            }
+        };
+        panelEnTete.setLayout(new BoxLayout(panelEnTete, BoxLayout.Y_AXIS ));
+        panelEnTete.setOpaque(false);
+        panelEnTete.setBackground(COULEUR_ENTETE);
+        panelEnTete.setBorder(BorderFactory.createEmptyBorder(4,PADDING,4,PADDING));
+        if (stereotype != null)
+        {
+            JLabel lblStereotype = new JLabel("«"+stereotype+"»");
+            lblStereotype.setAlignmentX(Component.CENTER_ALIGNMENT);
+            panelEnTete.add(lblStereotype);
+        }
+        int style = Font.BOLD;
+        if (estAbstraite)
+        {
+            style = Font.BOLD | Font.ITALIC;
+        }
+        JLabel lblNom = new JLabel(nom);
+        lblNom.setFont(lblNom.getFont().deriveFont(style));
+        lblNom.setAlignmentX(Component.CENTER_ALIGNMENT);
+        panelEnTete.add(lblNom);
+        return panelEnTete;
+    }
+
+    private JPanel creerCompartiment()
+    {
+        JPanel panelCompartiment = new JPanel();
+        panelCompartiment.setLayout(new GridLayout(0, 1));
+        panelCompartiment.setOpaque(false);
+        panelCompartiment.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panelCompartiment.setBorder(BorderFactory.createCompoundBorder(
+                                    BorderFactory.createMatteBorder(1, 0, 0, 0, COULEUR_TRAIT),
+                                    BorderFactory.createEmptyBorder(4,PADDING,4,PADDING)));
+        return panelCompartiment;
+    }
 
     public void vider()
     {
