@@ -40,7 +40,7 @@ public class Frame extends JFrame
         panelMenuBar = new PanelMenuBar(this);
         panelConfiguration = new PanelConfiguration(this);
         panelInformation = new PanelInformation(this);
-        this.panelVision = new PanelVision(this.ctrl);
+        this.panelVision = new PanelVision(this);
         
         /*-------------------------------*/
         // Positionnement des composants //
