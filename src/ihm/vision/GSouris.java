@@ -11,7 +11,7 @@ public class GSouris extends MouseAdapter
     private Bloc blocDeplace;
     private int  decalageX;
     private int  decalageY;
-    private int  derniereX;
+    private int  derniereX;   
     private int  derniereY;
 
     public GSouris( PanelVision panel )
@@ -21,8 +21,8 @@ public class GSouris extends MouseAdapter
 
     public void mousePressed( MouseEvent e )
     {
-        this.derniereX = e.getX();
-        this.derniereY = e.getY();
+        this.derniereX = e.getXOnScreen();
+        this.derniereY = e.getYOnScreen();
 
         int x = this.panel.getZoomX( e );
         int y = this.panel.getZoomY( e );
@@ -49,6 +49,14 @@ public class GSouris extends MouseAdapter
                                           this.panel.getZoomY( e ) - this.decalageY );
             this.panel.majTaille();
         }
+        else
+        {
+            this.panel.deplacerVue( e.getXOnScreen() - this.derniereX,
+                                    e.getYOnScreen() - this.derniereY );
+        }
+
+        this.derniereX = e.getXOnScreen();
+        this.derniereY = e.getYOnScreen();
     }
 
     public void mouseClicked( MouseEvent e )

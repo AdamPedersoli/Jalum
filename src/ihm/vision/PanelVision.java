@@ -20,8 +20,8 @@ public class PanelVision extends JPanel
 {
     private Frame      frame;
     private List<Bloc> lstBlocs;
-    private Bloc      blocSelectionne;
-    private double    zoom;
+    private Bloc       blocSelectionne;
+    private double     zoom;
 
     public PanelVision( Frame frame )
     {
@@ -110,11 +110,16 @@ public class PanelVision extends JPanel
         super.paint( g2 );
     }
 
+    private JViewport getViewport()
+    {
+        return (JViewport) SwingUtilities.getAncestorOfClass( JViewport.class, this );
+    }
+
     /*---------------------------------------------------------*/
     /* Méthodes utilisées par GSouris                          */
     /*---------------------------------------------------------*/
 
-    int getZoomX( MouseEvent e )
+    public int getZoomX( MouseEvent e )
     {
         return (int) ( e.getX() / this.zoom );
     }
@@ -139,6 +144,11 @@ public class PanelVision extends JPanel
         this.repaint();
     }
 
+    /**
+     * Taille de la zone = contenu * zoom + une zone libre de la taille de la fenêtre
+     * à droite et en bas. Cette marge laisse de la place pour recaler la vue
+     * quand on zoome (sinon le viewport ne peut pas défiler assez loin).
+     */
     public void majTaille()
     {
         int maxX = 0;
@@ -150,29 +160,44 @@ public class PanelVision extends JPanel
             maxY = Math.max( maxY, b.getY() + b.getHauteur() );
         }
 
-        this.setPreferredSize( new Dimension( (int) ( ( maxX + MARGE ) * this.zoom ),
-                                              (int) ( ( maxY + MARGE ) * this.zoom ) ) );
+        int extraX = 0;
+        int extraY = 0;
+
+        JViewport vp = this.getViewport();
+        if ( vp != null )
+        {
+            extraX = vp.getExtentSize().width;
+            extraY = vp.getExtentSize().height;
+        }
+
+        this.setPreferredSize( new Dimension( (int) ( ( maxX + MARGE ) * this.zoom ) + extraX,
+                                              (int) ( ( maxY + MARGE ) * this.zoom ) + extraY ) );
         this.revalidate();
         this.repaint();
     }
-    
+
+    /** Zoom centré sur la souris (sourisX / sourisY : coordonnées dans ce panel). */
     public void zoomer( int crans, int sourisX, int sourisY )
     {
-        double nouveau = this.zoom - crans * ZOOM_PAS;
+        double nouveau = this.zoom * Math.pow( 1 + ZOOM_PAS, -crans );
         nouveau = Math.max( ZOOM_MIN, Math.min( ZOOM_MAX, nouveau ) );
-        nouveau = Math.round( nouveau * 100 ) / 100.0;
 
         if ( nouveau == this.zoom ) return;
 
+        // point sous la souris dans le repère du modèle (avant le changement de zoom)
         double mx = sourisX / this.zoom;
         double my = sourisY / this.zoom;
 
-        JViewport vp = (JViewport) SwingUtilities.getAncestorOfClass( JViewport.class, this );
-        Point pos = ( vp != null ) ? vp.getViewPosition() : new Point( 0, 0 );
-
         // position de la souris dans la zone visible
-        int sx = sourisX - pos.x;
-        int sy = sourisY - pos.y;
+        JViewport vp = this.getViewport();
+        int sx = 0;
+        int sy = 0;
+        if ( vp != null )
+        {
+            Point pos = vp.getViewPosition();
+            sx = sourisX - pos.x;
+            sy = sourisY - pos.y;
+        }
 
         this.zoom = nouveau;
         this.majTaille();
@@ -182,8 +207,27 @@ public class PanelVision extends JPanel
             final int nx = Math.max( 0, (int) ( mx * this.zoom ) - sx );
             final int ny = Math.max( 0, (int) ( my * this.zoom ) - sy );
 
-            SwingUtilities.invokeLater( () -> vp.setViewPosition( new Point( nx, ny ) ) );
+            // la nouvelle taille doit être validée avant de décaler la vue
+            SwingUtilities.invokeLater( () -> {
+                vp.validate();
+                vp.setViewPosition( new Point( nx, ny ) );
+            } );
         }
+    }
+
+    /** Déplace la vue (glisser sur le fond), dx / dy en pixels écran. */
+    public void deplacerVue( int dx, int dy )
+    {
+        JViewport vp = this.getViewport();
+        if ( vp == null ) return;
+
+        Point p = vp.getViewPosition();
+        p.translate( -dx, -dy );
+
+        p.x = Math.max( 0, Math.min( p.x, this.getWidth()  - vp.getWidth()  ) );
+        p.y = Math.max( 0, Math.min( p.y, this.getHeight() - vp.getHeight() ) );
+
+        vp.setViewPosition( p );
     }
 
     /*
@@ -204,7 +248,7 @@ public class PanelVision extends JPanel
      *
      * - Relations entre les classes (V3) : heritage, implementation, association, agregation, composition
      * - Placement automatique (V4)
-     * - Zone de consultation (E3) : deplacement de la vue par glisser-deplacer sur le fond, ajustement a la fenetre
+     * - Zone de consultation (E3) : ajustement de la vue a la fenetre
      * - Classes imbriquees : non affichees
      * - Gestion d'erreurs (E4) : message si le fichier XML est invalide
      * - Export image / PDF de la vue (I3)
