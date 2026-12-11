@@ -6,11 +6,14 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
+import javax.swing.JScrollPane;
+
 import src.Controleur;
 import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
 import src.ihm.menu_bar.PanelMenuBar;
+import src.ihm.vision.PanelVision;
 
 public class Frame extends JFrame
 {
@@ -50,8 +53,15 @@ public class Frame extends JFrame
 		this.add( this.panelVision, BorderLayout.CENTER );
 		this.add( panelInformation, BorderLayout.WEST );
 
-		this.setVisible( true );
+    /*-------------------------------*/
+    // Positionnement des composants //
+    /*-------------------------------*/
+    this.add( panelMenuBar, BorderLayout.NORTH );
+    this.add( panelConfiguration, BorderLayout.EAST );
+    this.add( new JScrollPane( this.panelVision ), BorderLayout.CENTER );
+    this.add( panelInformation, BorderLayout.WEST );
 
+    this.setVisible( true );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 	}
 

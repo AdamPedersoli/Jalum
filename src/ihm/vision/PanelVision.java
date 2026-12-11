@@ -115,7 +115,9 @@ public class PanelVision extends JPanel
         return (JViewport) SwingUtilities.getAncestorOfClass( JViewport.class, this );
     }
 
-
+    /*---------------------------------------------------------*/
+    /* Méthodes utilisées par GSouris                          */
+    /*---------------------------------------------------------*/
 
     public int getZoomX( MouseEvent e )
     {
@@ -142,7 +144,11 @@ public class PanelVision extends JPanel
         this.repaint();
     }
 
-
+    /**
+     * Taille de la zone = contenu * zoom + une zone libre de la taille de la fenêtre
+     * à droite et en bas. Cette marge laisse de la place pour recaler la vue
+     * quand on zoome (sinon le viewport ne peut pas défiler assez loin).
+     */
     public void majTaille()
     {
         int maxX = 0;
@@ -170,6 +176,7 @@ public class PanelVision extends JPanel
         this.repaint();
     }
 
+    /** Zoom centré sur la souris (sourisX / sourisY : coordonnées dans ce panel). */
     public void zoomer( int crans, int sourisX, int sourisY )
     {
         double nouveau = this.zoom * Math.pow( 1 + ZOOM_PAS, -crans );
@@ -177,9 +184,11 @@ public class PanelVision extends JPanel
 
         if ( nouveau == this.zoom ) return;
 
+        // point sous la souris dans le repère du modèle (avant le changement de zoom)
         double mx = sourisX / this.zoom;
         double my = sourisY / this.zoom;
 
+        // position de la souris dans la zone visible
         JViewport vp = this.getViewport();
         int sx = 0;
         int sy = 0;
@@ -198,17 +207,15 @@ public class PanelVision extends JPanel
             final int nx = Math.max( 0, (int) ( mx * this.zoom ) - sx );
             final int ny = Math.max( 0, (int) ( my * this.zoom ) - sy );
 
-            SwingUtilities.invokeLater( new Runnable()
-            {
-                public void run()
-                {
-                    vp.validate();
-                    vp.setViewPosition( new Point( nx, ny ) );
-                }
+            // la nouvelle taille doit être validée avant de décaler la vue
+            SwingUtilities.invokeLater( () -> {
+                vp.validate();
+                vp.setViewPosition( new Point( nx, ny ) );
             } );
         }
     }
 
+    /** Déplace la vue (glisser sur le fond), dx / dy en pixels écran. */
     public void deplacerVue( int dx, int dy )
     {
         JViewport vp = this.getViewport();
