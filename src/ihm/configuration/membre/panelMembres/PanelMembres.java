@@ -15,12 +15,10 @@ import src.ihm.configuration.membre.panelMembre.PanelMembre;
 
 public class PanelMembres extends JPanel
 {
-    protected PanelMembre panelMembre;
-    protected List<JComponent> lstComposants;
+    private List<JComponent> lstComposants;
 
     public PanelMembres(PanelMembre panelMembre)
     {
-        this.panelMembre = panelMembre;
         this.lstComposants = new ArrayList<>();
 
         StyleOutils.setBackground(this, null);
@@ -110,9 +108,5 @@ public class PanelMembres extends JPanel
         this.repaint();
     }
 
-    protected int getIdxMembre( PanelMembres panelMembres )
-    {
-        return lstComposants.indexOf( panelMembres );
-    }
     
 }

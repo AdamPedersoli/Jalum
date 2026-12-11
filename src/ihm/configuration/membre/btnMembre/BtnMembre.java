@@ -18,7 +18,7 @@ import src.ihm.configuration.membre.panelMembres.PanelMembres;
 
 public class BtnMembre extends JPanel implements ActionListener
 {
-	protected PanelMembres panelMembres;
+	private PanelMembres panelMembres;
 
 	private JButton btn;
 	private Color couleurBordure;

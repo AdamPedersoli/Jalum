@@ -41,20 +41,54 @@ public class Attribut
 		this.variable = variable;
 	}
 
+
 	public void setVisibilite( char visibilite )
 	{
 		this.setVisibilite( Visibilite.getConstante( visibilite ) );
 	}
+
 
 	public void setNom( String nom )
 	{
 		this.variable.setNom( nom );
 	}
 
+
 	public void setType( String type )
 	{
 		this.variable.setVariable( type );
 	}
+
+
+	public Visibilite getVisibilite()
+	{
+		return this.visibilite;
+	}
+
+
+	public boolean estStatic()
+	{
+		return this.estStatic;
+	}
+
+
+	public Variable getVariable()
+	{
+		return this.variable;
+	}
+
+
+	public String getNom()
+	{
+		return this.variable.getNom();
+	}
+
+
+	public String getType()
+	{
+		return this.variable.getType();
+	}
+
 
 	public String toString()
 	{

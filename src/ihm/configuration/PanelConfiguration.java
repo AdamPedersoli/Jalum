@@ -34,8 +34,8 @@ public class PanelConfiguration extends JPanel
 		this.panelTitre = new PanelTitre();
 		this.panelPresentation = new PanelPresentation();
 		this.panelInfo = new PanelInfo( this );
-		this.panelAttribut = new PanelAttribut( this );
-		this.panelMethode = new PanelMethode( this );
+		this.panelAttribut = new PanelAttribut();
+		this.panelMethode = new PanelMethode();
 
 		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
 		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
@@ -53,108 +53,18 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelMethode );
 	}
 
-	// -------------------------------- //
-    // Modification de la classe Classe //
-    // -------------------------------- //
-
 	public void setNomClasse( String nomClasse )
 	{
-		this.frame.setNomClasse( this, nomClasse );
+		frame.setNomClasse( this, nomClasse );
 	}
 
     public void setDeclarationClasse( String nomDeclaration )
     {
-        this.frame.setDeclarationClasse( this, nomDeclaration );
+        frame.setDeclarationClasse( this, nomDeclaration );
     }
 
 	public void setVisibiliteDeclaration( char visibilite )
 	{
-		this.frame.setVisibiliteClasse( this, visibilite );
-	}
-
-	// --------------------------------- //
-    // Modification de la classe Methode //
-    // --------------------------------- //
-
-    public void addMethode()
-    {
-        this.frame.addMethode( this );
-    }
-
-    public void setNomMethode( int idxMethode, String nomMethode )
-    {
-        this.frame.setNomMethode( this, idxMethode, nomMethode );
-    }
-
-    public void setVisibiliteMethode( int idxMethode, char visibilite )
-    {
-        this.frame.setVisibiliteMethode( this, idxMethode, visibilite );
-	}
-
-    public void setEstAbstraiteMethode( int idxMethode, boolean estAbstraite )
-    {
-        this.frame.setEstAbstraiteMethode( this, idxMethode, estAbstraite );
-    }
-
-    public void setEstStatiqueMethode( int idxMethode, boolean estStatique )
-    {
-        this.frame.setEstStatiqueMethode( this, idxMethode, estStatique );
-    }
-
-    public void setEstConstanteMethode( int idxMethode, boolean estConstante )
-    {
-        this.frame.setEstConstanteMethode( this, idxMethode, estConstante );
-    }
-
-    public void setEstSyncroMethode( int idxMethode, boolean estSyncro )
-    {
-        this.frame.setEstSyncroMethode( this, idxMethode, estSyncro );
-    }
-
-    public void setTypeRetourMethode( int idxMethode, String typeRetour )
-    {
-        this.frame.setTypeRetourMethode( this, idxMethode, typeRetour );
-    }
-
-    // ---------------------------------- //
-    // Modification de la classe Variable //
-
-    public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
-    {
-        this.frame.setNomParametreMethode( this, idxMethode, idxParametre, nomParametre );
-    }
-
-    public void setTypeParametreMethode( int idxMethode, int idxParametre, String typeParametre )
-    {
-        this.frame.setTypeParametreMethode( this, idxMethode, idxParametre, typeParametre );
-    }
-
-    // ---------------------------------- //
-    // Modification de la classe Attribut //
-    // ---------------------------------- //
-
-    public void addAttribut()
-    {
-        this.frame.addAttribut( this );
-    }
-
-	public void setNomAttribut( int idxAttribut, String nomAttribut )
-	{
-		this.frame.setNomAttribut( this, idxAttribut, nomAttribut );
-	}
-
-	public void setTypeAttribut( int idxAttribut, String typeAttribut )
-	{
-		this.frame.setTypeAttribut( this, idxAttribut, typeAttribut );
-	}
-
-	public void setEstStatiqueAttribut( int idxAttribut, boolean estStatique )
-	{
-		this.frame.setEstStatiqueAttribut( this, idxAttribut, estStatique );
-	}
-
-	public void setVisibiliteAttribut( int idxAttribut, char visibilite )
-	{
-		this.frame.setVisibiliteAttribut( this, idxAttribut, visibilite );
+		frame.setVisibiliteClasse( this, visibilite );
 	}
 }

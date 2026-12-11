@@ -1,6 +1,5 @@
 package src.ihm.configuration.membre.panelMembres;
 
-import src.ihm.configuration.membre.panelMembre.PanelAttribut;
 import src.ihm.configuration.membre.panelMembre.PanelMembre;
 
 public class PanelAttributs extends PanelMembres
@@ -9,24 +8,4 @@ public class PanelAttributs extends PanelMembres
     {
         super(panelMembre);
     }
-
-	public void setNomAttribut( String nomAttribut )
-	{
-        ( ( PanelAttribut ) super.panelMembre ).setNomAttribut( super.getIdxMembre( this ), nomAttribut );
-    }
-
-	public void setTypeAttribut( String typeAttribut )
-	{
-        ( ( PanelAttribut ) super.panelMembre ).setTypeAttribut( super.getIdxMembre( this ), typeAttribut );
-	}
-
-	public void setEstStatiqueAttribut( boolean estStatique )
-	{
-        ( ( PanelAttribut ) super.panelMembre ).setEstStatiqueAttribut( super.getIdxMembre( this ), estStatique );
-	}
-
-	public void setVisibiliteAttribut( char visibilite )
-	{
-        ( ( PanelAttribut ) super.panelMembre ).setVisibiliteAttribut( super.getIdxMembre( this ), visibilite );
-	}
 }

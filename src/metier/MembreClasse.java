@@ -4,64 +4,93 @@ import java.util.List;
 
 public abstract class MembreClasse
 {
-    protected String         nom;
-    private   List<Variable> lstVariables;
-    protected Visibilite     visibilite;
+	protected String		nom;
+	private List<Variable>	lstVariables;
+	protected Visibilite	visibilite;
 
-    protected MembreClasse( String nom, List<Variable> lstVariables, Visibilite visibilite )
-    {
-        this.nom = nom;
-        this.lstVariables = lstVariables;
-        this.visibilite = visibilite;
-    }
+	protected MembreClasse(String nom, List<Variable> lstVariables, Visibilite visibilite)
+	{
+		this.nom = nom;
+		this.lstVariables = lstVariables;
+		this.visibilite = visibilite;
+	}
 
-    public void addVariable( Variable variable )
-    {
-        if ( variable == null )
-            return;
-        this.lstVariables.add( variable );
-    }
 
-    // -------------------------------------- //
-    // Modification de la classe MembreClasse //
-    // -------------------------------------- //
+	public void addVariable( Variable variable )
+	{
+		if ( variable == null )
+			return;
+		this.lstVariables.add( variable );
+	}
 
-    public void setNom( String nom )
-    {
-        this.nom = nom;
-    }
+	// -------------------------------------- //
+	// Modification de la classe MembreClasse //
+	// -------------------------------------- //
 
-    public void setVisibilite( char visibilite )
-    {
-        this.visibilite = Visibilite.getConstante(visibilite);
-    }
 
-    // ---------------------------------- //
-    // Modification de la classe Varaible //
-    // ---------------------------------- //
+	public void setNom( String nom )
+	{
+		this.nom = nom;
+	}
 
-    public void addVariable()
-    {
-        this.lstVariables.add( new Variable() );
-    }
 
-    public void setNomVariable( int idxVariable, String nomVariable )
-    {
-        this.lstVariables.get(idxVariable).setNom(nomVariable);
-    }
+	public void setVisibilite( char visibilite )
+	{
+		this.visibilite = Visibilite.getConstante( visibilite );
+	}
 
-    public void setTypeVariable( int idxVariable, String typeVariable )
-    {
-        this.lstVariables.get(idxVariable).setVariable(typeVariable);
-    }
+	// ---------------------------------- //
+	// Modification de la classe Varaible //
+	// ---------------------------------- //
 
-    public String toString()
-    {
-        String lstVariable = "";
 
-        for ( Variable v : this.lstVariables )
-            lstVariable += v + ", ";
+	public void addVariable()
+	{
+		this.lstVariables.add( new Variable() );
+	}
 
-        return this.visibilite.getVisibilite() + " " + this.nom + lstVariable.substring(0, lstVariable.length() - 2);
-    }
+
+	public void setNomVariable( int idxVariable, String nomVariable )
+	{
+		this.lstVariables.get( idxVariable ).setNom( nomVariable );
+	}
+
+
+	public void setTypeVariable( int idxVariable, String typeVariable )
+	{
+		this.lstVariables.get( idxVariable ).setVariable( typeVariable );
+	}
+
+	// ------------------------------ //
+	// Accesseurs de la classe Classe //
+	// ------------------------------ //
+
+
+	public String getNom()
+	{
+		return this.nom;
+	}
+
+
+	public List<Variable> getLstVariables()
+	{
+		return this.lstVariables;
+	}
+
+
+	public Visibilite getVisibilite()
+	{
+		return this.visibilite;
+	}
+
+
+	public String toString()
+	{
+		String lstVariable = "";
+
+		for ( Variable v : this.lstVariables )
+			lstVariable += v + ", ";
+
+		return this.visibilite.getVisibilite() + " " + this.nom + lstVariable.substring( 0, lstVariable.length() - 2 );
+	}
 }

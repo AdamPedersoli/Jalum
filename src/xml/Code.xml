@@ -34,23 +34,25 @@
                 <valeurConstanteEnum>18</valeurConstanteEnum>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>+</visibilite>
-            <parametres>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>nom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>prenom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>age</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>+</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>nom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>prenom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>age</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -72,7 +74,7 @@
                 <typeRetour>int</typeRetour>
                 <nomMethode>getAgeMinimum</nomMethode>
             </methode>
-            <methode final="true">
+            <methode constante="true">
                 <visibilite>#</visibilite>
                 <typeRetour>void</typeRetour>
                 <nomMethode>afficherAge</nomMethode>
@@ -84,7 +86,7 @@
             <x>400</x>
             <y>100</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>interface</declaration>
         <nomClasse>Identifiable</nomClasse>
         <attributs>
@@ -113,7 +115,7 @@
             <x>100</x>
             <y>300</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Etudiant</nomClasse>
         <heritages>
@@ -134,31 +136,33 @@
                 <nomAttribut>annee</nomAttribut>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>+</visibilite>
-            <parametres>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>nom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>prenom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>age</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>formation</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>annee</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>+</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>nom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>prenom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>age</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>formation</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>annee</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -175,7 +179,7 @@
                 <typeRetour>boolean</typeRetour>
                 <nomMethode>estIdentifie</nomMethode>
             </methode>
-            <methode final="true">
+            <methode constante="true">
                 <visibilite>+</visibilite>
                 <typeRetour>int</typeRetour>
                 <nomMethode>getAnnee</nomMethode>
@@ -187,29 +191,31 @@
             <x>400</x>
             <y>300</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Administrateur</nomClasse>
         <heritages>
             <heritage>Personne</heritage>
         </heritages>
-        <constructeur>
-            <visibilite>+</visibilite>
-            <parametres>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>nom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>prenom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>age</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>+</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>nom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>prenom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>age</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -234,7 +240,7 @@
             <x>700</x>
             <y>100</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>enum</declaration>
         <nomClasse>Couleur</nomClasse>
         <constantesEnum>
@@ -312,27 +318,29 @@
                 <valeurConstanteEnum>5</valeurConstanteEnum>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>-</visibilite>
-            <parametres>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>rouge</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>vert</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>int</type>
-                    <nomParametre>bleu</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>nom</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>-</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>rouge</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>vert</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>int</type>
+                        <nomParametre>bleu</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>nom</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -366,7 +374,7 @@
             <x>700</x>
             <y>300</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Adresse</nomClasse>
         <attributs>
@@ -386,23 +394,25 @@
                 <nomAttribut>codePostal</nomAttribut>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>+</visibilite>
-            <parametres>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>rue</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>ville</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>codePostal</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>+</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>rue</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>ville</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>codePostal</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -421,7 +431,7 @@
             <x>100</x>
             <y>550</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Universite</nomClasse>
         <attributs>
@@ -441,19 +451,21 @@
                 <nomAttribut>adresse</nomAttribut>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>+</visibilite>
-            <parametres>
-                <parametre>
-                    <type>String</type>
-                    <nomParametre>nom</nomParametre>
-                </parametre>
-                <parametre>
-                    <type>Adresse</type>
-                    <nomParametre>adresse</nomParametre>
-                </parametre>
-            </parametres>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>+</visibilite>
+                <parametres>
+                    <parametre>
+                        <type>String</type>
+                        <nomParametre>nom</nomParametre>
+                    </parametre>
+                    <parametre>
+                        <type>Adresse</type>
+                        <nomParametre>adresse</nomParametre>
+                    </parametre>
+                </parametres>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode>
                 <visibilite>+</visibilite>
@@ -473,12 +485,12 @@
             </methode>
         </methodes>
     </classe>
-    <classe final="true">
+    <classe constante="true">
         <position>
             <x>400</x>
             <y>550</y>
         </position>
-        <visibilite>public</visibilite>
+        <visibilite>+</visibilite>
         <declaration>classe</declaration>
         <nomClasse>Calcul</nomClasse>
         <attributs>
@@ -489,9 +501,11 @@
                 <valeurConstanteEnum>3.14159</valeurConstanteEnum>
             </attribut>
         </attributs>
-        <constructeur>
-            <visibilite>-</visibilite>
-        </constructeur>
+        <constructeurs>
+            <constructeur>
+                <visibilite>-</visibilite>
+            </constructeur>
+        </constructeurs>
         <methodes>
             <methode statique="true">
                 <visibilite>+</visibilite>

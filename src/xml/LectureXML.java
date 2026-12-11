@@ -10,6 +10,8 @@ import org.jdom2.input.SAXBuilder;
 import org.jdom2.JDOMException;
 import org.jdom2.Element;
 import org.jdom2.input.sax.XMLReaders;
+import org.jdom2.output.Format;
+import org.jdom2.output.XMLOutputter;
 
 import src.metier.ConstanteEnum;
 import src.metier.Constructeur;
@@ -22,15 +24,17 @@ import src.metier.Methode;
 import src.metier.Classe;
 import src.metier.Projet;
 
-public class GestionC
+public class LectureXML
 {
 	private SAXBuilder		sxb;
+	private XMLOutputter	xlo;
 	private List<Projet>	lstProjets;
 
-	public GestionC()
+	public LectureXML()
 	{
 		this.lstProjets = new ArrayList<Projet>();
 		this.sxb = new SAXBuilder( XMLReaders.DTDVALIDATING );
+
 	}
 
 
@@ -137,11 +141,12 @@ public class GestionC
 
 	private void scannerHeritage( Element elem, Classe classe, Projet projet )
 	{
-		Classe c = this.existeClasse( elem.getChildText( "heritage" ), projet );
+		String nomHeritage = elem.getText();
+		Classe c = this.existeClasse( nomHeritage, projet );
 		if ( c == null )
 		{
 			c = new Classe();
-			c.setNom( elem.getChildText( "heritage" ) );
+			c.setNom( nomHeritage );
 			projet.addClasse( c );
 		}
 
@@ -151,11 +156,12 @@ public class GestionC
 
 	private void scannerImplementation( Element elem, Classe classe, Projet projet )
 	{
-		Classe c = this.existeClasse( elem.getChildText( "implementation" ), projet );
+		String nomImpl = elem.getText();
+		Classe c = this.existeClasse( nomImpl, projet );
 		if ( c == null )
 		{
 			c = new Classe();
-			c.setNom( elem.getChildText( "implementation" ) );
+			c.setNom( nomImpl );
 			projet.addClasse( c );
 
 		}
@@ -193,9 +199,10 @@ public class GestionC
 		String type = elem.getChildText( "type" );
 		String nomAttribut = elem.getChildText( "nom" + nom );
 
+
 		if ( this.estActif( elem, "constante" ) )
 		{
-			String valeur = elem.getChildText( "valeur" );
+			String valeur = elem.getChildText( "valeurConstanteEnum" );
 			return new Constante( type, nomAttribut, valeur );
 		}
 
@@ -208,6 +215,7 @@ public class GestionC
 		ArrayList<Variable> lstVariables = new ArrayList<Variable>();
 		if ( elem.getChild( "parametres" ) != null )
 			lstVariables = this.scannerParametre( elem );
+
 
 		Visibilite visibilite = this.scannerVisibilite( elem );
 

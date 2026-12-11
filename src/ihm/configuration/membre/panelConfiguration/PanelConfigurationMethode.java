@@ -2,7 +2,6 @@ package src.ihm.configuration.membre.panelConfiguration;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.awt.event.*;
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -11,25 +10,14 @@ import javax.swing.JTextField;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
-import src.ihm.configuration.membre.btnMembre.BtnMethode;
-import src.ihm.configuration.membre.panelMembre.PanelParametreMethode;
+import src.ihm.configuration.membre.panelMembre.PanelParametre;
 import src.metier.Visibilite;
 
-public class PanelConfigurationMethode extends PanelConfigurationMembre implements ActionListener
+public class PanelConfigurationMethode extends PanelConfigurationMembre
 {
-    private BtnMethode btnMethode;
-
-    private JTextField txtNom;
-    private JComboBox<PanelChoix> cmbVisibilite;
-    private PanelCheckbox panelCbAbstraite;
-    private PanelCheckbox panelCbStatique;
-    private PanelCheckbox panelCbConstante;
-    private PanelCheckbox panelCbSyncro;
-    
-    public PanelConfigurationMethode( BtnMethode btnMethode )
+    public PanelConfigurationMethode()
     {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        this.btnMethode = btnMethode;
 
         StyleOutils.setBackground(this, null);
 
@@ -39,9 +27,9 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 
         JLabel lblNom = new JLabel("Nom");
 
-        this.txtNom = StyleOutils.getTxt();
+        JTextField txtNom = StyleOutils.getTxt();
 
-        StyleOutils.addSyleTxt(this.txtNom);
+        StyleOutils.addSyleTxt(txtNom);
 
         ////////////////////////////////
 
@@ -50,75 +38,46 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 
         JLabel lblVisibilite = new JLabel("Déclaration");
 
-        this.cmbVisibilite = StyleOutils.getCombo();
-        this.cmbVisibilite.setRenderer(StyleOutils.getLstCellRend());
+        JComboBox<PanelChoix> cmbVisibilite = StyleOutils.getCombo();
+        cmbVisibilite.setRenderer(StyleOutils.getLstCellRend());
 
-        this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PUBLIC));
-        this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PRIVATE));
-        this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PROTECTED));
-        this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PACKAGE));
+        cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PUBLIC));
+        cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PRIVATE));
+        cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PROTECTED));
+        cmbVisibilite.addItem(new PanelChoixVisibilite(this, Visibilite.PACKAGE));
 
         ////////////////////////////////
 
         JPanel panelCheckBox = new JPanel(new GridLayout(2,2));
         StyleOutils.setBackground(panelCheckBox, null);
 
-        this.panelCbAbstraite = new PanelCheckbox( "Abstraite" );
-        this.panelCbStatique  = new PanelCheckbox( "Statique" );
-        this.panelCbConstante = new PanelCheckbox( "Constante" );
-        this.panelCbSyncro    = new PanelCheckbox( "Syncronisé" );
+        PanelCheckbox panelCbAbstraite = new PanelCheckbox( "Abstraite" );
+        PanelCheckbox panelCbStatique  = new PanelCheckbox( "Statique" );
+        PanelCheckbox panelCbConstante = new PanelCheckbox( "Constante" );
+        PanelCheckbox panelCbSyncro    = new PanelCheckbox( "Syncronisé" );
 
         ////////////////////////////////
         
-        PanelParametreMethode panelParametre = new PanelParametreMethode( this );
+        PanelParametre panelParametre = new PanelParametre();
 
         ////////////////////////////////
 
 
+
         panelNom.add(lblNom, BorderLayout.WEST);
-        panelNom.add(this.txtNom, BorderLayout.EAST);
+        panelNom.add(txtNom, BorderLayout.EAST);
 
         panelVisibilite.add(lblVisibilite, BorderLayout.WEST);
-        panelVisibilite.add(this.cmbVisibilite, BorderLayout.EAST);
+        panelVisibilite.add(cmbVisibilite, BorderLayout.EAST);
 
-        panelCheckBox.add(this.panelCbAbstraite );
-        panelCheckBox.add(this.panelCbStatique );
-        panelCheckBox.add(this.panelCbConstante );
-        panelCheckBox.add(this.panelCbSyncro );
+        panelCheckBox.add(panelCbAbstraite );
+        panelCheckBox.add(panelCbStatique );
+        panelCheckBox.add(panelCbConstante );
+        panelCheckBox.add(panelCbSyncro );
 
         this.add(panelNom);
         this.add(panelVisibilite);
         this.add(panelCheckBox);
         this.add(panelParametre);
-    }
-
-    public void actionPerformed(ActionEvent e)
-    {
-        if ( e.getSource() == this.txtNom )
-            this.btnMethode.setNomMethode( this.txtNom.getText() );
-        if ( e.getSource() == this.cmbVisibilite )
-            this.btnMethode.setVisibiliteMethode( ( (PanelChoixVisibilite) cmbVisibilite.getSelectedItem() ).getVisibilite().getVisibilite() );
-        if ( e.getSource() == this.panelCbAbstraite.getCb() )
-            this.btnMethode.setEstStatiqueMethode( this.panelCbAbstraite.getCb().isSelected() );
-        if ( e.getSource() == this.panelCbStatique.getCb() )
-            this.btnMethode.setEstStatiqueMethode( this.panelCbStatique.getCb().isSelected() );
-        if ( e.getSource() == this.panelCbConstante.getCb() )
-            this.btnMethode.setEstConstanteMethode( this.panelCbConstante.getCb().isSelected() );
-        if ( e.getSource() == this.panelCbSyncro.getCb() )
-            this.btnMethode.setEstSyncroMethode( this.panelCbSyncro.getCb().isSelected() );
-    }
-
-    // ----------------------------------- //
-    // Modification de la classe Parametre //
-    // ----------------------------------- //
-
-    public void setNomParametreMethode( int idxParametre, String nomParametre )
-    {
-        this.btnMethode.setNomParametreMethode( idxParametre, nomParametre );
-    }
-
-    public void setTypeParametreMethode( int idxParametre, String nomParametre )
-    {
-        this.btnMethode.setTypeParametreMethode( idxParametre, nomParametre );
     }
 }
