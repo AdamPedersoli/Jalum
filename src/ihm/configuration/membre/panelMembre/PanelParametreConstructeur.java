@@ -1,17 +1,22 @@
 
 package src.ihm.configuration.membre.panelMembre;
 
-import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
-import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationParametre;
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationConstructeur;
+import src.ihm.configuration.membre.panelMembres.PanelParametresConstructeur;
 
-public class PanelParametre extends PanelMembre
+public class PanelParametreConstructeur extends PanelMembre
 {
-    public PanelParametre()
+    private PanelConfigurationConstructeur panelConfigurationConstructeur;
+
+    public PanelParametreConstructeur( PanelConfigurationConstructeur panelConfigurationConstructeur )
     {
-        super();
+        super( null );
+        this.setPanelMembres( new PanelParametresConstructeur(this) );
+
+        this.panelConfigurationConstructeur = panelConfigurationConstructeur;
 
         this.btnTitreMembre = new BtnTitreParametre();
 
@@ -30,10 +35,7 @@ public class PanelParametre extends PanelMembre
     {
         if (e.getSource() == this.btnAddMembre)
         {
-            PanelConfigurationParametre panel =
-                new PanelConfigurationParametre();
-
-            this.addComposant(panel);
+            ( ( PanelParametresConstructeur ) super.panelMembres ).addPanelConfigurationParametre();
 
             this.setAttributsVisible( true );
         }
@@ -44,7 +46,7 @@ public class PanelParametre extends PanelMembre
     }
 
     @Override
-    protected void setAttributsVisible(boolean estVisible)
+    public void setAttributsVisible(boolean estVisible)
     {
         this.estActif = estVisible;
 
@@ -53,9 +55,7 @@ public class PanelParametre extends PanelMembre
             if (this.spMembres.getParent() != this)
                 this.add(this.spMembres, 1);
 
-            this.setMinimumSize(new Dimension(0, 150));
-            this.setPreferredSize(new Dimension(getPreferredSize().width, 150));
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
+            super.setHauteur(150);
 
             this.btnTitreMembre.setIconFlecheBas();
         }
@@ -63,9 +63,7 @@ public class PanelParametre extends PanelMembre
         {
             this.remove(this.spMembres);
 
-            this.setMinimumSize(new Dimension(0, 70));
-            this.setPreferredSize(new Dimension(getPreferredSize().width, 70));
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+            super.setHauteur(70);
 
             this.btnTitreMembre.setIconFlecheGauche();
         }
@@ -74,5 +72,15 @@ public class PanelParametre extends PanelMembre
 
         this.revalidate();
         this.repaint();
+    }
+
+    public void setNomParametreConstructeur( int idxParametre, String nomParametre )
+    {
+        this.panelConfigurationConstructeur.setNomParametreConstructeur( idxParametre, nomParametre );
+    }
+
+    public void setTypeParametreConstructeur( int idxParametre, String nomParametre )
+    {
+        this.panelConfigurationConstructeur.setTypeParametreConstructeur( idxParametre, nomParametre );
     }
 }

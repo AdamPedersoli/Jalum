@@ -9,104 +9,123 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import src.ihm.StyleOutils;
+import src.ihm.configuration.membre.btnMembre.BtnConstructeur;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
 import src.ihm.configuration.membre.panelMembre.PanelMembre;
 
 public class PanelMembres extends JPanel
 {
-    private List<JComponent> lstComposants;
+	protected PanelMembre		panelMembre;
+	protected List<JComponent>	lstComposants;
 
-    public PanelMembres(PanelMembre panelMembre)
-    {
-        this.lstComposants = new ArrayList<>();
+	public PanelMembres(PanelMembre panelMembre)
+	{
+		this.panelMembre = panelMembre;
+		this.lstComposants = new ArrayList<>();
 
-        StyleOutils.setBackground(this, null);
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-    }
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+	}
 
-    public int getTaille()
-    {
-        return this.lstComposants.size();
-    }
 
-    public int getTailleBtnMembre()
-    {
-        int taille = 0;
+	public int getTaille()
+	{
+		return this.lstComposants.size();
+	}
 
-        for (JComponent composant : this.lstComposants)
-            if (composant instanceof BtnMembre)
-                taille++;
 
-        return taille;
-    }
+	public int getTailleBtnMembre()
+	{
+		int taille = 0;
 
-    public JComponent getComposant(int indice)
-    {
-        return this.lstComposants.get(indice);
-    }
+		for ( JComponent composant : this.lstComposants )
+			if ( composant instanceof BtnMembre )
+				taille++;
 
-    public BtnMembre getBtnMembre(int indice)
-    {
-        int cpt = 0;
+		return taille;
+	}
 
-        for (JComponent composant : this.lstComposants)
-            if (composant instanceof BtnMembre btnMembre)
-            {
-                if (cpt == indice)
-                    return btnMembre;
 
-                cpt++;
-            }
+	public JComponent getComposant( int indice )
+	{
+		return this.lstComposants.get( indice );
+	}
 
-        return null;
-    }
 
-    public void addComposant(JComponent composant)
-    {
-        this.lstComposants.add(composant);
+	public BtnMembre getBtnMembre( int indice )
+	{
+		int cpt = 0;
 
-        if (composant instanceof BtnMembre btnMembre)
-            btnMembre.setPanelMembres(this);
+		for ( JComponent composant : this.lstComposants )
+			if ( composant instanceof BtnMembre btnMembre )
+			{
+				if ( cpt == indice )
+					return btnMembre;
 
-        composant.setBorder(BorderFactory.createEmptyBorder(2, 0, 2, 0));
+				cpt++;
+			}
 
-        this.add(composant);
+		return null;
+	}
 
-        this.revalidate();
-        this.repaint();
-    }
 
-    public void setActivBtn(JButton btn)
-    {
-        for (JComponent composant : this.lstComposants)
-            if (composant instanceof BtnMembre btnMembre)
-                btnMembre.btnActif(
-                    btnMembre.getBtn() == btn && btnMembre.getActif()
-                );
-    }
+	public void addComposant( JComponent composant )
+	{
+		this.lstComposants.add( composant );
 
-    public void setPanelConfigurationAttributVisible(
-        BtnMembre btnMembre,
-        PanelConfigurationMembre panelConfigurationAttribut,
-        boolean estVisible)
-    {
-        int indice = this.lstComposants.indexOf(btnMembre);
+		if ( composant instanceof BtnMembre btnMembre )
+			btnMembre.setPanelMembres( this );
 
-        if (indice == -1)
-            return;
+		if ( composant instanceof BtnConstructeur btnConstructeur )
+			btnConstructeur.setPanelMembres( this );
 
-        if (estVisible)
-        {
-            if (panelConfigurationAttribut.getParent() != this)
-                this.add(panelConfigurationAttribut, indice + 1);
-        }
-        else
-            this.remove(panelConfigurationAttribut);
+		composant.setBorder( BorderFactory.createEmptyBorder( 2, 0, 2, 0 ) );
 
-        this.revalidate();
-        this.repaint();
-    }
+		this.add( composant );
 
-    
+		this.revalidate();
+		this.repaint();
+	}
+
+
+	public void setActivBtn( JButton btn )
+	{
+		for ( JComponent composant : this.lstComposants )
+			if ( composant instanceof BtnMembre btnMembre )
+				btnMembre.btnActif( btnMembre.getBtn() == btn && btnMembre.getActif() );
+	}
+
+
+	public void setPanelConfigurationAttributVisible( BtnMembre btnMembre, PanelConfigurationMembre panelConfigurationAttribut, boolean estVisible )
+	{
+		int indice = this.lstComposants.indexOf( btnMembre );
+
+		if ( indice == -1 )
+			return;
+
+		if ( estVisible )
+		{
+			if ( panelConfigurationAttribut.getParent() != this )
+				this.add( panelConfigurationAttribut, indice + 1 );
+		}
+		else
+			this.remove( panelConfigurationAttribut );
+
+		this.revalidate();
+		this.repaint();
+	}
+
+
+	public void setPanelMembre()
+	{
+		this.panelMembre.setAttributsVisible( true );
+	}
+
+
+	protected int getIdxMembre( PanelMembres panelMembres )
+	{
+		return lstComposants.indexOf( panelMembres );
+	}
+
 }

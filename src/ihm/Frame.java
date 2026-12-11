@@ -53,15 +53,15 @@ public class Frame extends JFrame
 		this.add( this.panelVision, BorderLayout.CENTER );
 		this.add( panelInformation, BorderLayout.WEST );
 
-    /*-------------------------------*/
-    // Positionnement des composants //
-    /*-------------------------------*/
-    this.add( panelMenuBar, BorderLayout.NORTH );
-    this.add( panelConfiguration, BorderLayout.EAST );
-    this.add( new JScrollPane( this.panelVision ), BorderLayout.CENTER );
-    this.add( panelInformation, BorderLayout.WEST );
+		/*-------------------------------*/
+		// Positionnement des composants //
+		/*-------------------------------*/
+		this.add( panelMenuBar, BorderLayout.NORTH );
+		this.add( panelConfiguration, BorderLayout.EAST );
+		this.add( new JScrollPane( this.panelVision ), BorderLayout.CENTER );
+		this.add( panelInformation, BorderLayout.WEST );
 
-    this.setVisible( true );
+		this.setVisible( true );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 	}
 
@@ -78,24 +78,6 @@ public class Frame extends JFrame
 	}
 
 
-	public void setNomClasse( PanelConfiguration panelConfig, String nomClasse )
-	{
-		ctrl.setNomClasse( this.getIdxClasse( panelConfig ), nomClasse );
-	}
-
-
-	public void setDeclarationClasse( PanelConfiguration panelConfig, String nomDeclaration )
-	{
-		ctrl.setDeclarationClasse( this.getIdxClasse( panelConfig ), nomDeclaration );
-	}
-
-
-	public void setVisibiliteClasse( PanelConfiguration panelConfig, char visibilite )
-	{
-		ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
-	}
-
-
 	public void viderVision()
 	{
 		this.panelVision.vider();
@@ -106,5 +88,170 @@ public class Frame extends JFrame
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
 		this.panelVision.addClasse( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+	}
+
+	// -------------------------------- //
+	// Modification de la classe Classe //
+	// -------------------------------- //
+
+
+	public void setNomClasse( PanelConfiguration panelConfig, String nomClasse )
+	{
+		this.ctrl.setNomClasse( this.getIdxClasse( panelConfig ), nomClasse );
+	}
+
+
+	public void setDeclarationClasse( PanelConfiguration panelConfig, String nomDeclaration )
+	{
+		this.ctrl.setDeclarationClasse( this.getIdxClasse( panelConfig ), nomDeclaration );
+	}
+
+
+	public void setVisibiliteClasse( PanelConfiguration panelConfig, char visibilite )
+	{
+		this.ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
+	}
+
+	// -------------------------------------- //
+	// Modification de la classe Constructeur //
+	// -------------------------------------- //
+
+
+	public void addConstructeur( PanelConfiguration panelConfig )
+	{
+		this.ctrl.addConstructeur( this.getIdxClasse( panelConfig ) );
+	}
+
+
+	public void setVisibiliteConstructeur( PanelConfiguration panelConfig, int idxConstructeur, char visibilite )
+	{
+		this.ctrl.setVisibiliteConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, visibilite );
+	}
+
+	// ----------------------------------- //
+	// Modification de la classe Parametre //
+
+
+	public void setNomParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String nomParametre )
+	{
+		this.ctrl.setNomParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, nomParametre );
+	}
+
+
+	public void setTypeParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String typeParametre )
+	{
+		this.ctrl.setTypeParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, typeParametre );
+	}
+
+	// --------------------------------- //
+	// Modification de la classe Methode //
+	// --------------------------------- //
+
+
+	public void addMethode( PanelConfiguration panelConfig )
+	{
+		this.ctrl.addMethode( this.getIdxClasse( panelConfig ) );
+	}
+
+
+	public void setNomMethode( PanelConfiguration panelConfig, int idxMethode, String nomMethode )
+	{
+		this.ctrl.setNomMethode( this.getIdxClasse( panelConfig ), idxMethode, nomMethode );
+	}
+
+
+	public void setVisibiliteMethode( PanelConfiguration panelConfig, int idxMethode, char visibilite )
+	{
+		this.ctrl.setVisibiliteMethode( this.getIdxClasse( panelConfig ), idxMethode, visibilite );
+	}
+
+
+	public void setEstAbstraiteMethode( PanelConfiguration panelConfig, int idxMethode, boolean estAbstraite )
+	{
+		this.ctrl.setEstAbstraiteMethode( this.getIdxClasse( panelConfig ), idxMethode, estAbstraite );
+	}
+
+
+	public void setEstStatiqueMethode( PanelConfiguration panelConfig, int idxMethode, boolean estStatique )
+	{
+		this.ctrl.setEstStatiqueMethode( this.getIdxClasse( panelConfig ), idxMethode, estStatique );
+	}
+
+
+	public void setEstConstanteMethode( PanelConfiguration panelConfig, int idxMethode, boolean estConstante )
+	{
+		this.ctrl.setEstConstanteMethode( this.getIdxClasse( panelConfig ), idxMethode, estConstante );
+	}
+
+
+	public void setEstSyncroMethode( PanelConfiguration panelConfig, int idxMethode, boolean estSyncro )
+	{
+		this.ctrl.setEstSyncroMethode( this.getIdxClasse( panelConfig ), idxMethode, estSyncro );
+	}
+
+
+	public void setTypeRetourMethode( PanelConfiguration panelConfig, int idxMethode, String typeRetour )
+	{
+		this.ctrl.setTypeRetourMethode( this.getIdxClasse( panelConfig ), idxMethode, typeRetour );
+	}
+
+	// ----------------------------------- //
+	// Modification de la classe Parametre //
+
+
+	public void setNomParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String nomParametre )
+	{
+		this.ctrl.setNomParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, nomParametre );
+	}
+
+
+	public void setTypeParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String typeParametre )
+	{
+		this.ctrl.setTypeParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, typeParametre );
+	}
+
+	// ---------------------------------- //
+	// Modification de la classe Attribut //
+	// ---------------------------------- //
+
+
+	public void addAttribut( PanelConfiguration panelConfiguration )
+	{
+		this.ctrl.addAttribut( this.getIdxClasse( panelConfiguration ) );
+	}
+
+
+	public void setNomAttribut( PanelConfiguration panelConfig, int idxAttribut, String nomAttribut )
+	{
+		this.ctrl.setNomAttribut( this.getIdxClasse( panelConfig ), idxAttribut, nomAttribut );
+	}
+
+
+	public void setTypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String typeAttribut )
+	{
+		this.ctrl.setTypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, typeAttribut );
+	}
+
+
+	public void setEstStatiqueAttribut( PanelConfiguration panelConfig, int idxAttribut, boolean estStatique )
+	{
+		this.ctrl.setEstStatiqueAttribut( this.getIdxClasse( panelConfig ), idxAttribut, estStatique );
+	}
+
+
+	public void setVisibiliteAttribut( PanelConfiguration panelConfig, int idxAttribut, char visibilite )
+	{
+		this.ctrl.setVisibiliteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, visibilite );
+	}
+
+
+	// --------------------------------------- //
+	// Modification de la classe ConstanteEnum //
+	// --------------------------------------- //
+
+
+	public void setNomParametreConstanteEnum( PanelConfiguration panelConfig, int idxParametre, String nomParametre )
+	{
+		this.ctrl.setNomParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxParametre, nomParametre );
 	}
 }

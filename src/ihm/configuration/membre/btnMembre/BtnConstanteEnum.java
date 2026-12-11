@@ -1,0 +1,24 @@
+package src.ihm.configuration.membre.btnMembre;
+
+import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationConstanteEnum;
+import src.ihm.configuration.membre.panelMembres.PanelConstantesEnum;
+
+public class BtnConstanteEnum extends BtnMembre
+{
+	public BtnConstanteEnum()
+	{
+		super();
+
+		super.panelConfigurationMembre = new PanelConfigurationConstanteEnum( this );
+	}
+
+	// ----------------------------------- //
+	// Modification de la classe Parametre //
+	// ----------------------------------- //
+
+
+	public void setNomParametreConstanteEnum( int idxParametre, String nomParametre )
+	{
+		((PanelConstantesEnum) super.panelMembres).setNomParametreConstanteEnum( idxParametre, nomParametre );
+	}
+}

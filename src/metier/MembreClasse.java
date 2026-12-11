@@ -39,9 +39,20 @@ public abstract class MembreClasse
 		this.visibilite = Visibilite.getConstante( visibilite );
 	}
 
+
 	// ---------------------------------- //
 	// Modification de la classe Varaible //
 	// ---------------------------------- //
+	public void setNomParametre( int idxVariable, String nomVariable )
+	{
+		this.lstVariables.get( idxVariable ).setNom( nomVariable );
+	}
+
+
+	public void setTypeParametre( int idxVariable, String typeVariable )
+	{
+		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
+	}
 
 
 	public void addVariable()
@@ -58,7 +69,7 @@ public abstract class MembreClasse
 
 	public void setTypeVariable( int idxVariable, String typeVariable )
 	{
-		this.lstVariables.get( idxVariable ).setVariable( typeVariable );
+		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
 	}
 
 	// ------------------------------ //

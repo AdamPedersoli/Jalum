@@ -149,6 +149,24 @@ public class Classe
 	}
 
 
+	public void addParametreConstructeur( int idxConstructeur )
+	{
+		this.lstConstructeur.get( idxConstructeur ).addVariable();
+	}
+
+
+	public void setNomParametreConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
+	{
+		this.lstConstructeur.get( idxConstructeur ).setNomParametre( idxVariable, nomVariable );
+	}
+
+
+	public void setTypeParametreConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
+	{
+		this.lstConstructeur.get( idxConstructeur ).setTypeParametre( idxVariable, typeVariable );
+	}
+
+
 	public void setDeclaration( String declaration )
 	{
 		this.declaration = Declaration.getConstante( declaration );
@@ -181,9 +199,6 @@ public class Classe
 
 	// ------------------------------ //
 	// Accesseurs de la classe Classe //
-	// ------------------------------ //
-
-
 	public int getPosX()
 	{
 		return this.posX;
@@ -297,7 +312,7 @@ public class Classe
 	}
 
 	// ---------------------------------- //
-	// Modification de la classe Varaible //
+	// Modification de la classe Parametre //
 
 
 	public void addVariableConstructeur( int idxConstructeur )
@@ -315,6 +330,18 @@ public class Classe
 	public void setTypeVariableConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
 	{
 		this.lstConstructeur.get( idxConstructeur ).setTypeVariable( idxVariable, typeVariable );
+	}
+
+
+	public void setNomParametreMethode( int idxMethode, int idxVariable, String nomVariable )
+	{
+		this.lstMethodes.get( idxMethode ).setNomParametre( idxVariable, nomVariable );
+	}
+
+
+	public void setTypeParametreMethode( int idxMethode, int idxVariable, String typeVariable )
+	{
+		this.lstMethodes.get( idxMethode ).setTypeParametre( idxVariable, typeVariable );
 	}
 
 	// --------------------------------- //
@@ -451,4 +478,11 @@ public class Classe
 	{
 		this.lstConstantesEnum.get( idxConstante ).setType( idxType, type );
 	}
+
+
+	public void setNomParametreConstanteEnum( int idxConstante, String nomConstante )
+	{
+		this.lstConstantesEnum.get( idxConstante ).setNom( nomConstante );
+	}
+
 }

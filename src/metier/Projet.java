@@ -120,6 +120,24 @@ public class Projet
 	}
 
 
+	public void addParametreConstructeur( int idxClasse, int idxConstructeur )
+	{
+		this.getClasse( idxClasse ).addParametreConstructeur( idxConstructeur );
+	}
+
+
+	public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	{
+		this.getClasse( idxClasse ).setNomParametreConstructeur( idxConstructeur, idxVariable, nomVariable );
+	}
+
+
+	public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	{
+		this.getClasse( idxClasse ).setTypeParametreConstructeur( idxConstructeur, idxVariable, typeVariable );
+	}
+
+
 	public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
 	{
 		this.getClasse( idxClasse ).setNomConstructeur( idxConstructeur, nomConstructeur );
@@ -193,9 +211,9 @@ public class Projet
 	}
 
 
-	public void setEstSyncroMethode( int idxClasse, int idxMethode, boolean estSynchro )
+	public void setEstSyncroMethode( int idxClasse, int idxMethode, boolean estSyncro )
 	{
-		this.getClasse( idxClasse ).setEstSyncroMethode( idxMethode, estSynchro );
+		this.getClasse( idxClasse ).setEstSyncroMethode( idxMethode, estSyncro );
 	}
 
 
@@ -203,6 +221,28 @@ public class Projet
 	{
 		this.getClasse( idxClasse ).setTypeRetourMethode( idxMethode, typeRetour );
 	}
+
+	// ---------------------------------- //
+	// Modification de la classe Parametre //
+
+
+	public void addParametreMethode( int idxClasse, int idxMethode )
+	{
+		this.getClasse( idxClasse ).addVariableMethode( idxMethode );
+	}
+
+
+	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+	{
+		this.getClasse( idxClasse ).setNomParametreMethode( idxMethode, idxVariable, nomVariable );
+	}
+
+
+	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+	{
+		this.getClasse( idxClasse ).setTypeParametreMethode( idxMethode, idxVariable, typeVariable );
+	}
+
 
 	// ---------------------------------- //
 	// Modification de la classe Variable //
@@ -285,5 +325,11 @@ public class Projet
 	public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
 	{
 		this.getClasse( idxClasse ).setTypeConstanteEnum( idxConstante, idxType, type );
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	{
+		this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, nomConstante );
 	}
 }

@@ -11,7 +11,7 @@ import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
-import src.metier.Variable;
+import src.metier.Parametre;
 
 public class PanelClasseMethode extends JPanel
 {
@@ -24,7 +24,7 @@ public class PanelClasseMethode extends JPanel
         this.setLayout( new GridLayout( 0, 1 ) );
     }
 
-    public void addMethode( String visibilite, String nom, List<Variable> lstParametres, String typeRetour, boolean estStatic ,boolean estAbstraite )
+    public void addMethode( String visibilite, String nom, List<Parametre> lstParametres, String typeRetour, boolean estStatic ,boolean estAbstraite )
     {
         JLabel lblMethode;
         String txt = "";
@@ -34,7 +34,7 @@ public class PanelClasseMethode extends JPanel
         /*-------------------------*/
         txt += visibilite + " " + nom + "( ";
 
-        for ( Variable variable : lstParametres )
+        for ( Parametre variable : lstParametres )
             txt += variable.getNom() + " : " + variable.getType() + " ,";
         txt = txt.substring( 0, txt.length() );
 

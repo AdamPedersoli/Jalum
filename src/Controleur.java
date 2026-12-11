@@ -129,21 +129,21 @@ public class Controleur
 	// Modification de la classe Varaible //
 
 
-	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+	public void addParametreConstructeur( int idxClasse, int idxConstructeur )
 	{
-		this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
+		this.projet.addParametreConstructeur( idxClasse, idxConstructeur );
 	}
 
 
-	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String nomParametre )
 	{
-		this.projet.setNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable, nomVariable );
+		this.projet.setNomParametreConstructeur( idxClasse, idxConstructeur, idxParametre, nomParametre );
 	}
 
 
-	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String typeParametre )
 	{
-		this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
+		this.projet.setTypeParametreConstructeur( idxClasse, idxConstructeur, idxParametre, typeParametre );
 	}
 
 	// --------------------------------- //
@@ -197,6 +197,51 @@ public class Controleur
 	{
 		this.projet.setTypeRetourMethode( idxClasse, idxMethode, typeRetour );
 	}
+
+
+	// ----------------------------------- //
+	// Modification de la classe Parametre //
+
+
+	public void addParametreMethode( int idxClasse, int idxMethode )
+	{
+		this.projet.addParametreMethode( idxClasse, idxMethode );
+	}
+
+
+	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxParametre, String nomParametre )
+	{
+		this.projet.setNomParametreMethode( idxClasse, idxMethode, idxParametre, nomParametre );
+	}
+
+
+	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxParametre, String typeParametre )
+	{
+		this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxParametre, typeParametre );
+	}
+
+
+	// ---------------------------------- //
+	// Modification de la classe Varaible //
+
+
+	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+	{
+		this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
+	}
+
+
+	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	{
+		this.projet.setNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable, nomVariable );
+	}
+
+
+	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	{
+		this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
+	}
+
 
 	// ---------------------------------- //
 	// Modification de la classe Variable //
@@ -279,6 +324,12 @@ public class Controleur
 	public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
 	{
 		this.projet.setTypeConstanteEnum( idxClasse, idxConstante, idxType, type );
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	{
+		this.projet.setNomParametreConstanteEnum( idxClasse, idxConstante, nomConstante );
 	}
 
 
