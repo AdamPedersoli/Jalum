@@ -84,11 +84,6 @@ public class Controleur
         this.projet.addConstructeur( idxClasse );
     }
 
-    public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
-    {
-        this.projet.setNomConstructeur( idxClasse, idxConstructeur, nomConstructeur );
-    }
-
     public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
     {
         this.projet.setVisibiliteConstructeur( idxClasse, idxConstructeur, visibilite );
@@ -97,19 +92,19 @@ public class Controleur
     // ---------------------------------- //
     // Modification de la classe Varaible //
 
-    public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+    public void addParametreConstructeur( int idxClasse, int idxConstructeur )
     {
-       this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
+       this.projet.addParametreConstructeur( idxClasse, idxConstructeur );
     }
 
-    public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+    public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String nomParametre )
     {
-        this.projet.setNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable, nomVariable );
+        this.projet.setNomParametreConstructeur( idxClasse, idxConstructeur, idxParametre, nomParametre );
     }
 
-    public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+    public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String typeParametre )
     {
-        this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
+        this.projet.setTypeParametreConstructeur( idxClasse, idxConstructeur, idxParametre, typeParametre );
     }
 
 	// --------------------------------- //
@@ -156,22 +151,22 @@ public class Controleur
         this.projet.setTypeRetourMethode( idxClasse, idxMethode, typeRetour );
     }
 
-    // ---------------------------------- //
-    // Modification de la classe Variable //
+    // ----------------------------------- //
+    // Modification de la classe Parametre //
 
-    public void addVariableMethode( int idxClasse, int idxMethode )
+    public void addParametreMethode( int idxClasse, int idxMethode )
     {
-        this.projet.addVariableMethode( idxClasse, idxMethode );
+        this.projet.addParametreMethode( idxClasse, idxMethode );
     }
 
-    public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+    public void setNomParametreMethode( int idxClasse, int idxMethode, int idxParametre, String nomParametre )
     {
-        this.projet.setNomParametreMethode( idxClasse, idxMethode, idxVariable, nomVariable );
+        this.projet.setNomParametreMethode( idxClasse, idxMethode, idxParametre, nomParametre );
     }
 
-    public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+    public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxParametre, String typeParametre )
     {
-        this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxVariable, typeVariable );
+        this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxParametre, typeParametre );
     }
 
     // ---------------------------------- //
@@ -212,19 +207,9 @@ public class Controleur
         this.projet.addConstanteEnum( idxClasse );
     }
 
-    public void setNomConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+    public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
     {
-        this.projet.setNomConstanteEnum( idxClasse, idxConstante, nomConstante );
-    }
-
-    public void addTypeConstanteEnum( int idxClasse, int idxConstante, String type )
-    {
-        this.projet.addTypeConstanteEnum( idxClasse, idxConstante, type );
-    }
-
-    public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
-    {
-        this.projet.setTypeConstanteEnum( idxClasse, idxConstante, idxType, type );
+        this.projet.setNomParametreConstanteEnum( idxClasse, idxConstante, nomConstante );
     }
 
 	public static void main( String[] args )

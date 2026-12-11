@@ -112,21 +112,22 @@ public class BtnMembre extends JPanel implements ActionListener
 
 	public void btnActif(boolean estActif)
 	{
+		this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationMembre, estActif);
 		if (estActif)
 			{
 				this.btn.setBackground(new Color(238, 242, 255));
 				this.setCouleurBordure(new Color(199, 209, 255));
 				this.lblIconFleche.setIconFlecheBas();
-				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationMembre, estActif);
-			} else
+			} 
+			else
 			{
 				this.btn.setBackground(new Color(245, 245, 245));
 				this.setCouleurBordure(new Color(245, 245, 245));
 				this.lblIconFleche.setIconFlecheGauche();
-				this.panelMembres.setPanelConfigurationAttributVisible(this, this.panelConfigurationMembre, estActif);
 				this.estActif = estActif;
 			}
 
+		this.panelMembres.setPanelMembre();
 	}
 
 	protected void paintComponent(Graphics g)

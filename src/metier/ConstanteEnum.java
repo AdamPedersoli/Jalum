@@ -26,20 +26,6 @@ public class ConstanteEnum
         this.nom = nom;
     }
 
-    public void addType( String nomVariable )
-    {
-        if ( nomVariable == null )
-            return;
-        this.lstNomVariable.add( nomVariable );
-    }
-
-    public void setType( int idxType, String type )
-    {
-        if ( type == null )
-            return;
-        this.lstNomVariable.set( idxType, type );
-    }
-
     public String toString()
     {
         String lstNomVariable = "";

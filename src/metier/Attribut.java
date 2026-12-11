@@ -53,7 +53,7 @@ public class Attribut
 
 	public void setType( String type )
 	{
-		this.variable.setVariable( type );
+		this.variable.setParametre(type);
 	}
 
 	public String toString()

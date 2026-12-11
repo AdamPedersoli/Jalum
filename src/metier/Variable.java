@@ -16,7 +16,7 @@ public class Variable
         this.nom = nom;
     }
     
-    public void setVariable( String variable )
+    public void setParametre( String variable )
     {
         if ( variable == null )
             return;

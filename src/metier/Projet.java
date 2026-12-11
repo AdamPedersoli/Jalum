@@ -106,19 +106,19 @@ public class Projet
     // ---------------------------------- //
     // Modification de la classe Varaible //
 
-    public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+    public void addParametreConstructeur( int idxClasse, int idxConstructeur )
     {
-       this.getClasse( idxClasse ).addVariableConstructeur( idxConstructeur );
+       this.getClasse( idxClasse ).addParametreConstructeur( idxConstructeur );
     }
 
-    public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+    public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
     {
-        this.getClasse( idxClasse ).setNomVariableConstructeur(idxConstructeur, idxVariable, nomVariable);
+        this.getClasse( idxClasse ).setNomParametreConstructeur(idxConstructeur, idxVariable, nomVariable);
     }
 
-    public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+    public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
     {
-        this.getClasse( idxClasse ).setTypeVariableConstructeur( idxConstructeur, idxVariable, typeVariable );
+        this.getClasse( idxClasse ).setTypeParametreConstructeur( idxConstructeur, idxVariable, typeVariable );
     }
 
     // --------------------------------- //
@@ -166,9 +166,9 @@ public class Projet
     }
 
     // ---------------------------------- //
-    // Modification de la classe Variable //
+    // Modification de la classe Parametre //
 
-    public void addVariableMethode( int idxClasse, int idxMethode )
+    public void addParametreMethode( int idxClasse, int idxMethode )
     {
         this.getClasse( idxClasse ).addVariableMethode( idxMethode );
     }
@@ -221,18 +221,8 @@ public class Projet
         this.getClasse( idxClasse ).addConstanteEnum();
     }
 
-    public void setNomConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+    public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
     {
-        this.getClasse( idxClasse ).setNomConstanteEnum( idxConstante, nomConstante );
-    }
-
-    public void addTypeConstanteEnum( int idxClasse, int idxConstante, String type )
-    {
-        this.getClasse( idxClasse ).addTypeConstanteEnum( idxConstante, type );
-    }
-
-    public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
-    {
-        this.getClasse( idxClasse ).setTypeConstanteEnum( idxConstante, idxType, type );
+        this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, nomConstante );
     }
 }

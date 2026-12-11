@@ -1,7 +1,6 @@
 
 package src.ihm.configuration.membre.panelMembre;
 
-import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
@@ -47,7 +46,7 @@ public class PanelParametreMethode extends PanelMembre
     }
 
     @Override
-    protected void setAttributsVisible(boolean estVisible)
+    public void setAttributsVisible(boolean estVisible)
     {
         this.estActif = estVisible;
 
@@ -56,9 +55,7 @@ public class PanelParametreMethode extends PanelMembre
             if (this.spMembres.getParent() != this)
                 this.add(this.spMembres, 1);
 
-            this.setMinimumSize(new Dimension(0, 150));
-            this.setPreferredSize(new Dimension(getPreferredSize().width, 150));
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
+            super.setHauteur(150);
 
             this.btnTitreMembre.setIconFlecheBas();
         }
@@ -66,9 +63,7 @@ public class PanelParametreMethode extends PanelMembre
         {
             this.remove(this.spMembres);
 
-            this.setMinimumSize(new Dimension(0, 70));
-            this.setPreferredSize(new Dimension(getPreferredSize().width, 70));
-            this.setMaximumSize(new Dimension(Integer.MAX_VALUE, 70));
+            super.setHauteur(70);
 
             this.btnTitreMembre.setIconFlecheGauche();
         }
@@ -81,7 +76,6 @@ public class PanelParametreMethode extends PanelMembre
 
     public void setNomParametreMethode( int idxParametre, String nomParametre )
     {
-        //idxClasse, idxMethode, idxParametre
         this.panelConfigurationMethode.setNomParametreMethode( idxParametre, nomParametre );
     }
 

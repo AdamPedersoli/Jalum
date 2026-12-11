@@ -2,26 +2,34 @@ package src.ihm.configuration;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.util.ArrayList;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import src.ihm.Frame;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.panelMembre.PanelAttribut;
+import src.ihm.configuration.membre.panelMembre.PanelConstanteEnum;
+import src.ihm.configuration.membre.panelMembre.PanelConstructeur;
+import src.ihm.configuration.membre.panelMembre.PanelMembre;
 import src.ihm.configuration.membre.panelMembre.PanelMethode;
 
 public class PanelConfiguration extends JPanel
 {
-	private Frame				frame;
+	private Frame                  frame;
 
-	private PanelTitre			panelTitre;
-	private PanelPresentation	panelPresentation;
-	private PanelInfo			panelInfo;
-	private PanelAttribut		panelAttribut;
-	private PanelMethode		panelMethode;
+	private PanelTitre             panelTitre;
+	private PanelPresentation      panelPresentation;
+	private PanelInfo              panelInfo;
+
+	private ArrayList<PanelMembre> lstPanelMembre;
+
+	private PanelAttribut          panelAttribut;
+	private PanelMethode           panelMethode;
 
 	public PanelConfiguration(Frame frame)
 	{
 		this.frame = frame;
+		this.lstPanelMembre = new ArrayList<PanelMembre>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -34,14 +42,18 @@ public class PanelConfiguration extends JPanel
 		this.panelTitre = new PanelTitre();
 		this.panelPresentation = new PanelPresentation();
 		this.panelInfo = new PanelInfo( this );
-		this.panelAttribut = new PanelAttribut( this );
-		this.panelMethode = new PanelMethode( this );
+
+		this.lstPanelMembre.add( new PanelAttribut( this ) );
+		this.lstPanelMembre.add( new PanelMethode ( this ) );
+		this.lstPanelMembre.add( new PanelConstructeur( this ) );
+		this.lstPanelMembre.add( new PanelConstanteEnum( this ) );
 
 		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
 		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
 		StyleOutils.addStyleBorder( this.panelInfo, 0, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelAttribut, 0, 1, 1, 1 );
-		StyleOutils.addStyleBorder( this.panelMethode, 0, 1, 1, 1 );
+
+		for ( PanelMembre panelMembre : this.lstPanelMembre )
+			StyleOutils.addStyleBorder( panelMembre, 0, 1, 1, 1 );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -49,8 +61,16 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelTitre );
 		this.add( this.panelPresentation );
 		this.add( this.panelInfo );
-		this.add( this.panelAttribut );
-		this.add( this.panelMethode );
+
+		for ( PanelMembre panelMembre : this.lstPanelMembre )
+			this.add( panelMembre );
+	}
+
+	public void closePanelMembre( PanelMembre panelMembreActif )
+	{
+		for ( PanelMembre panelMembre : lstPanelMembre )
+			if ( panelMembre != panelMembreActif )
+				panelMembre.setAttributsVisible( false );
 	}
 
 	// -------------------------------- //
@@ -71,6 +91,33 @@ public class PanelConfiguration extends JPanel
 	{
 		this.frame.setVisibiliteClasse( this, visibilite );
 	}
+
+    // -------------------------------------- //
+    // Modification de la classe Constructeur //
+    // -------------------------------------- //
+
+	public void addConstructeur()
+	{
+		this.frame.addConstructeur( this );
+	}
+
+	public void setVisibiliteConstructeur( int idxConstructeur, char visibilite )
+	{
+		this.frame.setVisibiliteConstructeur( this, idxConstructeur, visibilite );
+	}
+
+    // ----------------------------------- //
+    // Modification de la classe Parametre //
+
+    public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
+    {
+        this.frame.setNomParametreConstructeur( this, idxConstructeur, idxParametre, nomParametre );
+    }
+
+    public void setTypeParametreConstructeur( int idxConstructeur, int idxParametre, String typeParametre )
+    {
+        this.frame.setTypeParametreConstructeur( this, idxConstructeur, idxParametre, typeParametre );
+    }
 
 	// --------------------------------- //
     // Modification de la classe Methode //
@@ -116,8 +163,8 @@ public class PanelConfiguration extends JPanel
         this.frame.setTypeRetourMethode( this, idxMethode, typeRetour );
     }
 
-    // ---------------------------------- //
-    // Modification de la classe Variable //
+    // ----------------------------------- //
+    // Modification de la classe Parametre //
 
     public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
     {
@@ -157,4 +204,13 @@ public class PanelConfiguration extends JPanel
 	{
 		this.frame.setVisibiliteAttribut( this, idxAttribut, visibilite );
 	}
+
+    // --------------------------------------- //
+    // Modification de la classe ConstanteEnum //
+    // --------------------------------------- //
+
+	public void setNomParametreConstanteEnum( int idxParametre, String nomParametre )
+    {
+        this.frame.setNomParametreConstanteEnum( this, idxParametre, nomParametre );
+    }
 }

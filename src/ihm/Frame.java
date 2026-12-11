@@ -96,6 +96,33 @@ public class Frame extends JFrame
         this.ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
     }
 
+    // -------------------------------------- //
+    // Modification de la classe Constructeur //
+    // -------------------------------------- //
+
+    public void addConstructeur( PanelConfiguration panelConfig )
+    {
+        this.ctrl.addConstructeur( this.getIdxClasse( panelConfig ) );
+    }
+
+	public void setVisibiliteConstructeur( PanelConfiguration panelConfig, int idxConstructeur, char visibilite )
+	{
+		this.ctrl.setVisibiliteConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, visibilite );
+	}
+
+    // ----------------------------------- //
+    // Modification de la classe Parametre //
+
+    public void setNomParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String nomParametre )
+    {
+        this.ctrl.setNomParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, nomParametre );
+    }
+
+    public void setTypeParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String typeParametre )
+    {
+        this.ctrl.setTypeParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, typeParametre );
+    }
+
 	// --------------------------------- //
     // Modification de la classe Methode //
     // --------------------------------- //
@@ -140,8 +167,8 @@ public class Frame extends JFrame
         this.ctrl.setTypeRetourMethode( this.getIdxClasse( panelConfig ), idxMethode, typeRetour );
     }
 
-    // ---------------------------------- //
-    // Modification de la classe Variable //
+    // ----------------------------------- //
+    // Modification de la classe Parametre //
 
     public void setNomParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String nomParametre )
     {
@@ -181,4 +208,13 @@ public class Frame extends JFrame
 	{
         this.ctrl.setVisibiliteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, visibilite );
 	}
+
+    // --------------------------------------- //
+    // Modification de la classe ConstanteEnum //
+    // --------------------------------------- //
+
+	public void setNomParametreConstanteEnum( PanelConfiguration panelConfig, int idxParametre, String nomParametre )
+    {
+        this.ctrl.setNomParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxParametre, nomParametre );
+    }
 }

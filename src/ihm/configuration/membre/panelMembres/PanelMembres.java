@@ -9,6 +9,7 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 import src.ihm.StyleOutils;
+import src.ihm.configuration.membre.btnMembre.BtnConstructeur;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMembre;
 import src.ihm.configuration.membre.panelMembre.PanelMembre;
@@ -68,8 +69,11 @@ public class PanelMembres extends JPanel
     {
         this.lstComposants.add(composant);
 
-        if (composant instanceof BtnMembre btnMembre)
+        if (composant instanceof BtnMembre btnMembre )
             btnMembre.setPanelMembres(this);
+    
+        if (composant instanceof BtnConstructeur btnConstructeur )
+            btnConstructeur.setPanelMembres(this);
 
         composant.setBorder(BorderFactory.createEmptyBorder(2, 0, 2, 0));
 
@@ -108,6 +112,11 @@ public class PanelMembres extends JPanel
 
         this.revalidate();
         this.repaint();
+    }
+
+    public void setPanelMembre()
+    {
+        this.panelMembre.setAttributsVisible( true );
     }
 
     protected int getIdxMembre( PanelMembres panelMembres )

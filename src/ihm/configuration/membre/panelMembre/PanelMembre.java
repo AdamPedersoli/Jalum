@@ -60,7 +60,7 @@ public class PanelMembre extends JPanel implements ActionListener
             this.btnTitreMembre.setTxtNb(this.panelMembres.getTailleBtnMembre());
     }
 
-    private void setHauteur(int hauteur)
+    protected void setHauteur(int hauteur)
     {
         this.setMinimumSize(new Dimension(Integer.MAX_VALUE, hauteur));
         this.setMaximumSize(new Dimension(Integer.MAX_VALUE, hauteur));
@@ -72,7 +72,7 @@ public class PanelMembre extends JPanel implements ActionListener
             this.setAttributsVisible(!this.estActif);
     }
 
-    protected void setAttributsVisible(boolean estVisible)
+    public void setAttributsVisible(boolean estVisible)
     {
         this.estActif = estVisible;
 
@@ -85,6 +85,8 @@ public class PanelMembre extends JPanel implements ActionListener
 
             if (this.btnTitreMembre != null)
                 this.btnTitreMembre.setIconFlecheBas();
+
+            this.panelConfiguration.closePanelMembre( this );
         }
         else
         {

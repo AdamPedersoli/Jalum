@@ -45,14 +45,14 @@ public abstract class MembreClasse
         this.lstVariables.add( new Variable() );
     }
 
-    public void setNomVariable( int idxVariable, String nomVariable )
+    public void setNomParametre( int idxVariable, String nomVariable )
     {
         this.lstVariables.get(idxVariable).setNom(nomVariable);
     }
 
-    public void setTypeVariable( int idxVariable, String typeVariable )
+    public void setTypeParametre( int idxVariable, String typeVariable )
     {
-        this.lstVariables.get(idxVariable).setVariable(typeVariable);
+        this.lstVariables.get(idxVariable).setParametre(typeVariable);
     }
 
     public String toString()

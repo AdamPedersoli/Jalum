@@ -187,19 +187,19 @@ public class Classe
     // ---------------------------------- //
     // Modification de la classe Varaible //
 
-    public void addVariableConstructeur(int idxConstructeur)
+    public void addParametreConstructeur(int idxConstructeur)
     {
         this.lstConstructeur.get(idxConstructeur).addVariable();
     }
 
-    public void setNomVariableConstructeur(int idxConstructeur, int idxVariable, String nomVariable)
+    public void setNomParametreConstructeur(int idxConstructeur, int idxVariable, String nomVariable)
     {
-        this.lstConstructeur.get(idxConstructeur).setNomVariable(idxVariable, nomVariable);
+        this.lstConstructeur.get(idxConstructeur).setNomParametre(idxVariable, nomVariable);
     }
 
-    public void setTypeVariableConstructeur(int idxConstructeur, int idxVariable, String typeVariable)
+    public void setTypeParametreConstructeur(int idxConstructeur, int idxVariable, String typeVariable)
     {
-        this.lstConstructeur.get(idxConstructeur).setTypeVariable(idxVariable, typeVariable);
+        this.lstConstructeur.get(idxConstructeur).setTypeParametre(idxVariable, typeVariable);
     }
 
     // --------------------------------- //
@@ -247,7 +247,7 @@ public class Classe
     }
 
     // ---------------------------------- //
-    // Modification de la classe Variable //
+    // Modification de la classe Parametre //
 
     public void addVariableMethode(int idxMethode)
     {
@@ -256,12 +256,12 @@ public class Classe
 
     public void setNomParametreMethode(int idxMethode, int idxVariable, String nomVariable)
     {
-        this.lstMethodes.get(idxMethode).setNomVariable(idxVariable, nomVariable);
+        this.lstMethodes.get(idxMethode).setNomParametre(idxVariable, nomVariable);
     }
 
     public void setTypeParametreMethode(int idxMethode, int idxVariable, String typeVariable)
     {
-        this.lstMethodes.get(idxMethode).setTypeVariable(idxVariable, typeVariable);
+        this.lstMethodes.get(idxMethode).setTypeParametre(idxVariable, typeVariable);
     }
 
     // ---------------------------------- //
@@ -302,18 +302,9 @@ public class Classe
         this.addConstanteEnum(new ConstanteEnum());
     }
 
-    public void setNomConstanteEnum(int idxConstante, String nomConstante)
+    public void setNomParametreConstanteEnum(int idxConstante, String nomConstante)
     {
         this.lstConstantesEnum.get(idxConstante).setNom(nomConstante);
     }
 
-    public void addTypeConstanteEnum(int idxConstante, String type)
-    {
-        this.lstConstantesEnum.get(idxConstante).addType(type);
-    }
-
-    public void setTypeConstanteEnum(int idxConstante, int idxType, String type)
-    {
-        this.lstConstantesEnum.get(idxConstante).setType(idxType, type);
-    }
 }
