@@ -41,25 +41,25 @@ public class Classe
 	public Classe setClasse( int posX, int posY, boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite,
 		Declaration declaration, String nom )
 	{
-		this.posX = posX;
-		this.posY = posY;
+		this.posX				= posX;
+		this.posY				= posY;
 
-		this.estAbstraite = estAbstraite;
-		this.estStatique = estStatique;
-		this.estConstante = estConstante;
+		this.estAbstraite		= estAbstraite;
+		this.estStatique		= estStatique;
+		this.estConstante		= estConstante;
 
-		this.visibilite = visibilite;
-		this.declaration = declaration;
-		this.nom = nom;
+		this.visibilite			= visibilite;
+		this.declaration		= declaration;
+		this.nom				= nom;
 
-		this.lstHeritages = new ArrayList<Classe>();
-		this.lstImplementations = new ArrayList<Classe>();
-		this.lstImbrications = new ArrayList<Classe>();
+		this.lstHeritages		= new ArrayList<Classe>();
+		this.lstImplementations	= new ArrayList<Classe>();
+		this.lstImbrications	= new ArrayList<Classe>();
 
-		this.lstConstructeur = new ArrayList<Constructeur>();
-		this.lstAttributs = new ArrayList<Attribut>();
-		this.lstMethodes = new ArrayList<Methode>();
-		this.lstConstantesEnum = new ArrayList<ConstanteEnum>();
+		this.lstConstructeur	= new ArrayList<Constructeur>();
+		this.lstAttributs		= new ArrayList<Attribut>();
+		this.lstMethodes		= new ArrayList<Methode>();
+		this.lstConstantesEnum	= new ArrayList<ConstanteEnum>();
 
 		return this;
 	}
@@ -119,8 +119,7 @@ public class Classe
 
 	public void addConstanteEnum( ConstanteEnum constanteEnum )
 	{
-		if ( constanteEnum == null || this.declaration == null || !this.declaration.equals( Declaration.ENUMERATION )
-			|| this.lstConstantesEnum.contains( constanteEnum ) )
+		if ( constanteEnum == null || this.lstConstantesEnum.contains( constanteEnum ) )
 			return;
 		this.lstConstantesEnum.add( constanteEnum );
 	}
@@ -480,9 +479,15 @@ public class Classe
 	}
 
 
-	public void setNomParametreConstanteEnum( int idxConstante, String nomConstante )
+	public void addParametreConstanteEnum( int idxConstante )
 	{
-		this.lstConstantesEnum.get( idxConstante ).setNom( nomConstante );
+		this.lstConstantesEnum.get( idxConstante ).addParametre();
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.lstConstantesEnum.get( idxConstante ).setNomParametre( idxParametre, nomParametre );
 	}
 
 }

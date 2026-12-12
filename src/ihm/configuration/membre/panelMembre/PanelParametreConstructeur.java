@@ -1,7 +1,7 @@
-
 package src.ihm.configuration.membre.panelMembre;
 
 import java.awt.event.ActionEvent;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationConstructeur;
@@ -11,73 +11,76 @@ public class PanelParametreConstructeur extends PanelMembre
 {
     private PanelConfigurationConstructeur panelConfigurationConstructeur;
 
-    public PanelParametreConstructeur( PanelConfigurationConstructeur panelConfigurationConstructeur )
+    public PanelParametreConstructeur(PanelConfigurationConstructeur panelConfigurationConstructeur)
     {
         super( null );
-        this.setPanelMembres( new PanelParametresConstructeur(this) );
+        this.setPanelMembres( new PanelParametresConstructeur( this ) );
 
         this.panelConfigurationConstructeur = panelConfigurationConstructeur;
 
-        this.btnTitreMembre = new BtnTitreParametre();
+        this.btnTitreMembre                 = new BtnTitreParametre();
 
-        StyleOutils.removeStyleBtn(this.btnTitreMembre);
-        this.btnAddMembre.setText("+ Ajouter un paramètre");
+        StyleOutils.removeStyleBtn( this.btnTitreMembre );
+        this.btnAddMembre.setText( "+ Ajouter un paramètre" );
 
-        this.add(this.btnTitreMembre, 0);
+        this.add( this.btnTitreMembre, 0 );
 
-        this.btnTitreMembre.addActionListener(this);
+        this.btnTitreMembre.addActionListener( this );
 
-        this.setAttributsVisible(false);
+        this.setAttributsVisible( false );
     }
 
+
     @Override
-    public void actionPerformed(ActionEvent e)
+    public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.btnAddMembre)
+        if ( e.getSource() == this.btnAddMembre )
         {
-            ( ( PanelParametresConstructeur ) super.panelMembres ).addPanelConfigurationParametre();
+            ((PanelParametresConstructeur) super.panelMembres).addPanelConfigurationParametre();
+            this.panelConfigurationConstructeur.addParametreConstructeur();
 
             this.setAttributsVisible( true );
-        }
-        else if (e.getSource() == this.btnTitreMembre)
+        } else if ( e.getSource() == this.btnTitreMembre )
         {
-            this.setAttributsVisible(!this.estActif);
+            this.setAttributsVisible( !this.estActif );
         }
     }
 
+
     @Override
-    public void setAttributsVisible(boolean estVisible)
+    public void setAttributsVisible( boolean estVisible )
     {
         this.estActif = estVisible;
 
-        if (estVisible)
+        if ( estVisible )
         {
-            if (this.spMembres.getParent() != this)
-                this.add(this.spMembres, 1);
+            if ( this.spMembres.getParent() != this )
+                this.add( this.spMembres, 1 );
 
-            super.setHauteur(150);
+            super.setHauteur( 150 );
 
             this.btnTitreMembre.setIconFlecheBas();
-        }
-        else
+        } else
         {
-            this.remove(this.spMembres);
+            this.remove( this.spMembres );
 
-            super.setHauteur(70);
+            super.setHauteur( 70 );
 
             this.btnTitreMembre.setIconFlecheGauche();
         }
 
-        this.setAlignmentX(CENTER_ALIGNMENT);
+        this.setAlignmentX( CENTER_ALIGNMENT );
 
         this.revalidate();
         this.repaint();
     }
 
+
     public void setNomParametreConstructeur( int idxParametre, String nomParametre )
     {
         this.panelConfigurationConstructeur.setNomParametreConstructeur( idxParametre, nomParametre );
     }
+
 
     public void setTypeParametreConstructeur( int idxParametre, String nomParametre )
     {

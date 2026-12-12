@@ -2,6 +2,7 @@ package src.ihm.configuration.membre.panelMembre;
 
 import java.awt.Component;
 import java.awt.event.ActionEvent;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.configuration.membre.btnMembre.BtnMethode;
@@ -95,6 +96,12 @@ public class PanelMethode extends PanelMembre
 	// ----------------------------------- //
 	// Modification de la classe Parametre //
 	// ----------------------------------- //
+
+
+	public void addParametreMethode( int idxMethode )
+	{
+		this.panelConfiguration.addParametreMethode( idxMethode );
+	}
 
 
 	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )

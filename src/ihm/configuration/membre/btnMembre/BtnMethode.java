@@ -15,43 +15,43 @@ public class BtnMethode extends BtnMembre
 
 	public void setNomMethode( String nomMethode )
 	{
-		((PanelMethodes) super.panelMembres).setNomMethode( nomMethode );
+		((PanelMethodes) super.panelMembres).setNomMethode( this, nomMethode );
 	}
 
 
 	public void setVisibiliteMethode( char visibilite )
 	{
-		((PanelMethodes) super.panelMembres).setVisibiliteMethode( visibilite );
+		((PanelMethodes) super.panelMembres).setVisibiliteMethode( this, visibilite );
 	}
 
 
 	public void setEstAbstraiteMethode( boolean estAbstraite )
 	{
-		((PanelMethodes) super.panelMembres).setEstAbstraiteMethode( estAbstraite );
+		((PanelMethodes) super.panelMembres).setEstAbstraiteMethode( this, estAbstraite );
 	}
 
 
 	public void setEstStatiqueMethode( boolean estStatique )
 	{
-		((PanelMethodes) super.panelMembres).setEstStatiqueMethode( estStatique );
+		((PanelMethodes) super.panelMembres).setEstStatiqueMethode( this, estStatique );
 	}
 
 
 	public void setEstConstanteMethode( boolean estConstante )
 	{
-		((PanelMethodes) super.panelMembres).setEstConstanteMethode( estConstante );
+		((PanelMethodes) super.panelMembres).setEstConstanteMethode( this, estConstante );
 	}
 
 
 	public void setEstSyncroMethode( boolean estSyncro )
 	{
-		((PanelMethodes) super.panelMembres).setEstSyncroMethode( estSyncro );
+		((PanelMethodes) super.panelMembres).setEstSyncroMethode( this, estSyncro );
 	}
 
 
 	public void setTypeRetourMethode( String typeRetour )
 	{
-		((PanelMethodes) super.panelMembres).setTypeRetourMethode( typeRetour );
+		((PanelMethodes) super.panelMembres).setTypeRetourMethode( this, typeRetour );
 	}
 
 	// ----------------------------------- //
@@ -59,14 +59,20 @@ public class BtnMethode extends BtnMembre
 	// ----------------------------------- //
 
 
+	public void addParametreMethode()
+	{
+		((PanelMethodes) super.panelMembres).addParametreMethode( this );
+	}
+
+
 	public void setNomParametreMethode( int idxParametre, String nomParametre )
 	{
-		((PanelMethodes) super.panelMembres).setNomParametreMethode( idxParametre, nomParametre );
+		((PanelMethodes) super.panelMembres).setNomParametreMethode( this, idxParametre, nomParametre );
 	}
 
 
 	public void setTypeParametreMethode( int idxParametre, String typeParametre )
 	{
-		((PanelMethodes) super.panelMembres).setTypeParametreMethode( idxParametre, typeParametre );
+		((PanelMethodes) super.panelMembres).setTypeParametreMethode( this, idxParametre, typeParametre );
 	}
 }

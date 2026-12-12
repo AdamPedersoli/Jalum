@@ -3,17 +3,22 @@ package src.xml;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.jdom2.DocType;
 import org.jdom2.Document;
 import org.jdom2.Element;
-import org.jdom2.JDOMException;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 
-import src.metier.*;
+import src.metier.Attribut;
+import src.metier.Classe;
+import src.metier.Constante;
+import src.metier.ConstanteEnum;
+import src.metier.Constructeur;
+import src.metier.Methode;
+import src.metier.Projet;
+import src.metier.Variable;
 
 public class EcritureXML
 {
@@ -31,8 +36,8 @@ public class EcritureXML
 
 	public boolean ecrireFichier( Projet projet, File path )
 	{
-		Element racine = new Element( "projet" );
-		Document doc = new Document( racine );
+		Element		racine	= new Element( "projet" );
+		Document	doc		= new Document( racine );
 		doc.setDocType( new DocType( "projet", "Code.dtd" ) );
 
 		this.ecrireClasses( racine, projet );
@@ -41,8 +46,7 @@ public class EcritureXML
 		{
 			this.xlo.output( doc, fos );
 			return true;
-		}
-		catch (IOException e)
+		} catch (IOException e)
 		{
 			e.printStackTrace();
 			return false;
@@ -220,8 +224,7 @@ public class EcritureXML
 		if ( methode.estAbstraite() )
 		{
 			elemMethode.setAttribute( "abstraite", "true" );
-		}
-		else
+		} else
 		{
 			if ( methode.estStatique() )
 			{

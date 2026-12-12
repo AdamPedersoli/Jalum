@@ -3,8 +3,10 @@ package src.ihm.configuration;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.util.ArrayList;
+
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
+
 import src.ihm.Frame;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.panelMembre.PanelAttribut;
@@ -28,8 +30,8 @@ public class PanelConfiguration extends JPanel
 
 	public PanelConfiguration(Frame frame)
 	{
-		this.frame = frame;
-		this.lstPanelMembre = new ArrayList<PanelMembre>();
+		this.frame			= frame;
+		this.lstPanelMembre	= new ArrayList<PanelMembre>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -39,11 +41,9 @@ public class PanelConfiguration extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelTitre = new PanelTitre();
-		this.panelPresentation = new PanelPresentation();
-		this.panelInfo = new PanelInfo( this );
-		this.panelAttribut = new PanelAttribut( this );
-		this.panelMethode = new PanelMethode( this );
+		this.panelTitre			= new PanelTitre();
+		this.panelPresentation	= new PanelPresentation();
+		this.panelInfo			= new PanelInfo( this );
 
 		this.lstPanelMembre.add( new PanelAttribut( this ) );
 		this.lstPanelMembre.add( new PanelMethode( this ) );
@@ -96,7 +96,6 @@ public class PanelConfiguration extends JPanel
 
 	public void setVisibiliteDeclaration( char visibilite )
 	{
-		frame.setVisibiliteClasse( this, visibilite );
 		this.frame.setVisibiliteClasse( this, visibilite );
 	}
 
@@ -118,6 +117,12 @@ public class PanelConfiguration extends JPanel
 
 	// ----------------------------------- //
 	// Modification de la classe Parametre //
+
+
+	public void addParametreConstructeur( int idxConstructeur )
+	{
+		this.frame.addParametreConstructeur( this, idxConstructeur );
+	}
 
 
 	public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
@@ -187,6 +192,12 @@ public class PanelConfiguration extends JPanel
 	// Modification de la classe Parametre //
 
 
+	public void addParametreMethode( int idxMethode )
+	{
+		this.frame.addParametreMethode( this, idxMethode );
+	}
+
+
 	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
 	{
 		this.frame.setNomParametreMethode( this, idxMethode, idxParametre, nomParametre );
@@ -237,8 +248,26 @@ public class PanelConfiguration extends JPanel
 	// --------------------------------------- //
 
 
-	public void setNomParametreConstanteEnum( int idxParametre, String nomParametre )
+	public void addConstanteEnum()
 	{
-		this.frame.setNomParametreConstanteEnum( this, idxParametre, nomParametre );
+		this.frame.addConstanteEnum( this );
+	}
+
+
+	public void setNomConstanteEnum( int idxConstante, String nomConstante )
+	{
+		this.frame.setNomConstanteEnum( this, idxConstante, nomConstante );
+	}
+
+
+	public void addParametreConstanteEnum( int idxConstante )
+	{
+		this.frame.addParametreConstanteEnum( this, idxConstante );
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.frame.setNomParametreConstanteEnum( this, idxConstante, idxParametre, nomParametre );
 	}
 }

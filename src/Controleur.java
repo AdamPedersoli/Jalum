@@ -1,7 +1,9 @@
 package src;
 
 import java.io.File;
+
 import src.ihm.Frame;
+import src.metier.Classe;
 import src.metier.Projet;
 import src.xml.EcritureXML;
 import src.xml.LectureXML;
@@ -15,9 +17,11 @@ public class Controleur
 
 	public Controleur()
 	{
-		this.frame = new Frame( this );
-		this.lectureXML = new LectureXML();
-		this.ecritureXML = new EcritureXML();
+		this.frame			= new Frame( this );
+		this.lectureXML		= new LectureXML();
+		this.ecritureXML	= new EcritureXML();
+		this.projet			= new Projet( null );
+		this.projet.addClasse( new Classe() );
 	}
 
 
@@ -31,13 +35,26 @@ public class Controleur
 	}
 
 
-	public void ecrireFichier() // Rajouter un arg File path pour Sauvegarder sous et le mettre a null pour Sauvegarder classique
+	public void enregistrer()
 	{
-		File path = this.projet.getPath(); // Mettre sous une condition if si l'arg File est null
+		if ( this.projet == null || this.projet.getPath() == null )
+			return;
 
-		if ( path.isFile() && path.getName().toLowerCase().endsWith( ".xml" ) )
+		this.enregistrerSous( this.projet.getPath() );
+	}
+
+
+	public void enregistrerSous( File path )
+	{
+		if ( this.projet == null || path == null )
+			return;
+
+		if ( !path.getName().toLowerCase().endsWith( ".xml" ) )
+			path = new File( path.getAbsolutePath() + ".xml" );
+
+		if ( this.ecritureXML.ecrireFichier( this.projet, path ) )
 		{
-			this.ecritureXML.ecrireFichier( this.projet, path );
+			this.projet.setPath( path );
 		}
 	}
 
@@ -327,9 +344,15 @@ public class Controleur
 	}
 
 
-	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	public void addParametreConstanteEnum( int idxClasse, int idxConstante )
 	{
-		this.projet.setNomParametreConstanteEnum( idxClasse, idxConstante, nomConstante );
+		this.projet.addParametreConstanteEnum( idxClasse, idxConstante );
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.projet.setNomParametreConstanteEnum( idxClasse, idxConstante, idxParametre, nomParametre );
 	}
 
 

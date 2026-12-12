@@ -2,12 +2,15 @@ package src.ihm.configuration.membre.panelConfiguration;
 
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
-import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import javax.swing.BoxLayout;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
@@ -63,17 +66,16 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 		JPanel panelCheckBox = new JPanel( new GridLayout( 2, 2 ) );
 		StyleOutils.setBackground( panelCheckBox, null );
 
-		this.panelCbAbstraite = new PanelCheckbox( "Abstraite" );
-		this.panelCbStatique = new PanelCheckbox( "Statique" );
-		this.panelCbConstante = new PanelCheckbox( "Constante" );
-		this.panelCbSyncro = new PanelCheckbox( "Syncronisé" );
+		this.panelCbAbstraite	= new PanelCheckbox( "Abstraite" );
+		this.panelCbStatique	= new PanelCheckbox( "Statique" );
+		this.panelCbConstante	= new PanelCheckbox( "Constante" );
+		this.panelCbSyncro		= new PanelCheckbox( "Syncronisé" );
 
 		////////////////////////////////
 
 		PanelParametreMethode panelParametre = new PanelParametreMethode( this );
 
 		////////////////////////////////
-
 
 		panelNom.add( lblNom, BorderLayout.WEST );
 		panelNom.add( this.txtNom, BorderLayout.EAST );
@@ -90,6 +92,13 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 		this.add( panelVisibilite );
 		this.add( panelCheckBox );
 		this.add( panelParametre );
+
+		this.txtNom.addActionListener( this );
+		this.cmbVisibilite.addActionListener( this );
+		this.panelCbAbstraite.getCb().addActionListener( this );
+		this.panelCbStatique.getCb().addActionListener( this );
+		this.panelCbConstante.getCb().addActionListener( this );
+		this.panelCbSyncro.getCb().addActionListener( this );
 	}
 
 
@@ -100,7 +109,7 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 		if ( e.getSource() == this.cmbVisibilite )
 			this.btnMethode.setVisibiliteMethode( ((PanelChoixVisibilite) cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
 		if ( e.getSource() == this.panelCbAbstraite.getCb() )
-			this.btnMethode.setEstStatiqueMethode( this.panelCbAbstraite.getCb().isSelected() );
+			this.btnMethode.setEstAbstraiteMethode( this.panelCbAbstraite.getCb().isSelected() );
 		if ( e.getSource() == this.panelCbStatique.getCb() )
 			this.btnMethode.setEstStatiqueMethode( this.panelCbStatique.getCb().isSelected() );
 		if ( e.getSource() == this.panelCbConstante.getCb() )
@@ -112,6 +121,12 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 	// ----------------------------------- //
 	// Modification de la classe Parametre //
 	// ----------------------------------- //
+
+
+	public void addParametreMethode()
+	{
+		this.btnMethode.addParametreMethode();
+	}
 
 
 	public void setNomParametreMethode( int idxParametre, String nomParametre )

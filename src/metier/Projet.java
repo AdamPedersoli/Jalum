@@ -1,8 +1,8 @@
 package src.metier;
 
-import java.util.List;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Projet
 {
@@ -12,8 +12,8 @@ public class Projet
 
 	public Projet(File path)
 	{
-		this.lstClasse = new ArrayList<Classe>();
-		this.path = path;
+		this.lstClasse	= new ArrayList<Classe>();
+		this.path		= path;
 	}
 
 
@@ -31,6 +31,12 @@ public class Projet
 	}
 
 
+	public void setPath( File path )
+	{
+		this.path = path;
+	}
+
+
 	public String getNom()
 	{
 		return this.nom;
@@ -45,10 +51,7 @@ public class Projet
 
 	private Classe getClasse( int idxClasse )
 	{
-		for ( Classe c : this.lstClasse )
-			if ( c.getNom().equals( idxClasse ) )
-				return c;
-		return null;
+		return this.lstClasse.get( idxClasse );
 	}
 
 
@@ -56,6 +59,7 @@ public class Projet
 	{
 		return this.path;
 	}
+
 
 	// -------------------------------- //
 	// Modification de la classe Classe //
@@ -328,8 +332,15 @@ public class Projet
 	}
 
 
-	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	public void addParametreConstanteEnum( int idxClasse, int idxConstante )
 	{
-		this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, nomConstante );
+		this.getClasse( idxClasse ).addParametreConstanteEnum( idxConstante );
 	}
+
+
+	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, idxParametre, nomParametre );
+	}
+
 }

@@ -19,6 +19,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextField;
 import javax.swing.ListCellRenderer;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
 import src.ihm.configuration.choix.PanelChoix;
@@ -197,5 +198,22 @@ public class StyleOutils
 				g2.dispose();
 			}
 		};
+	}
+
+
+	public static void setTextFR()
+	{
+		UIManager.put( "FileChooser.openButtonText", "Ouvrir" );
+		UIManager.put( "FileChooser.directoryOpenButtonText", "Ouvrir" );
+		UIManager.put( "FileChooser.cancelButtonText", "Annuler" );
+		UIManager.put( "FileChooser.saveButtonText", "Enregistrer" );
+		UIManager.put( "FileChooser.lookInLabelText", "Rechercher dans :" );
+		UIManager.put( "FileChooser.fileNameLabelText", "Nom du fichier :" );
+		UIManager.put( "FileChooser.filesOfTypeLabelText", "Type de fichiers :" );
+		UIManager.put( "FileChooser.upFolderToolTipText", "Dossier parent" );
+		UIManager.put( "FileChooser.homeFolderToolTipText", "Dossier personnel" );
+		UIManager.put( "FileChooser.newFolderToolTipText", "Nouveau dossier" );
+		UIManager.put( "FileChooser.listViewButtonToolTipText", "Liste" );
+		UIManager.put( "FileChooser.detailsViewButtonToolTipText", "Détails" );
 	}
 }

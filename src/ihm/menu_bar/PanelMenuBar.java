@@ -36,10 +36,6 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 
-		this.add( this.btnImporter );
-		this.add( this.btnEnregistrer );
-		this.add( this.btnEnregistrerSous );
-
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
@@ -61,28 +57,8 @@ public class PanelMenuBar extends JPanel implements ActionListener
 	{
 		if ( e.getSource() == this.btnImporter )
 		{
-			UIManager.put( "FileChooser.openButtonText", "Ouvrir" );
-			UIManager.put( "FileChooser.cancelButtonText", "Annuler" );
-			UIManager.put( "FileChooser.saveButtonText", "Enregistrer" );
-			UIManager.put( "FileChooser.lookInLabelText", "Rechercher dans :" );
-			UIManager.put( "FileChooser.fileNameLabelText", "Nom du fichier :" );
-			UIManager.put( "FileChooser.filesOfTypeLabelText", "Type de fichiers :" );
-			UIManager.put( "FileChooser.upFolderToolTipText", "Dossier parent" );
-			UIManager.put( "FileChooser.homeFolderToolTipText", "Dossier personnel" );
-			UIManager.put( "FileChooser.newFolderToolTipText", "Nouveau dossier" );
-			UIManager.put( "FileChooser.listViewButtonToolTipText", "Liste" );
-			UIManager.put( "FileChooser.detailsViewButtonToolTipText", "Détails" );
 
-
-			JFileChooser selecteur = new JFileChooser();
-
-
-			FileNameExtensionFilter filtre = new FileNameExtensionFilter( "Fichiers XML (*.xml)", "xml" );
-
-
-			selecteur.setFileFilter( filtre );
-			selecteur.setAcceptAllFileFilterUsed( false );
-			selecteur.setDialogTitle( "Importer un fichier XML" );
+			JFileChooser selecteur = createJFileChooser( "Importer un fichier XML" );
 
 
 			int resultat = selecteur.showOpenDialog( this );
@@ -94,12 +70,32 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		}
 		if ( e.getSource() == this.btnEnregistrer )
 		{
-
+			this.frame.enregistrer();
 		}
 		if ( e.getSource() == this.btnEnregistrerSous )
 		{
+			JFileChooser selecteur = createJFileChooser( "Enregistrer sous" );
+			int resultat = selecteur.showSaveDialog( this );
 
-
+			if ( resultat == JFileChooser.APPROVE_OPTION )
+				this.frame.enregistrerSous( selecteur.getSelectedFile() );
 		}
+	}
+
+
+	public JFileChooser createJFileChooser( String dialogTitle )
+	{
+		StyleOutils.setTextFR();
+
+		JFileChooser selecteur = new JFileChooser();
+
+		FileNameExtensionFilter filtre = new FileNameExtensionFilter( "Fichiers XML (*.xml)", "xml" );
+
+
+		selecteur.setFileFilter( filtre );
+		selecteur.setAcceptAllFileFilterUsed( false );
+		selecteur.setDialogTitle( dialogTitle );
+
+		return selecteur;
 	}
 }

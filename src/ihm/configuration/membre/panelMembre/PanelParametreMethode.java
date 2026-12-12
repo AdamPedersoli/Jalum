@@ -1,7 +1,7 @@
-
 package src.ihm.configuration.membre.panelMembre;
 
 import java.awt.event.ActionEvent;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMethode;
@@ -16,9 +16,9 @@ public class PanelParametreMethode extends PanelMembre
 		super( null );
 		this.setPanelMembres( new PanelParametresMethode( this ) );
 
-		this.panelConfigurationMethode = panelConfigurationMethode;
+		this.panelConfigurationMethode	= panelConfigurationMethode;
 
-		this.btnTitreMembre = new BtnTitreParametre();
+		this.btnTitreMembre				= new BtnTitreParametre();
 
 		StyleOutils.removeStyleBtn( this.btnTitreMembre );
 		this.btnAddMembre.setText( "+ Ajouter un paramètre" );
@@ -37,10 +37,10 @@ public class PanelParametreMethode extends PanelMembre
 		if ( e.getSource() == this.btnAddMembre )
 		{
 			((PanelParametresMethode) super.panelMembres).addPanelConfigurationParametre();
+			this.panelConfigurationMethode.addParametreMethode();
 
 			this.setAttributsVisible( true );
-		}
-		else if ( e.getSource() == this.btnTitreMembre )
+		} else if ( e.getSource() == this.btnTitreMembre )
 		{
 			this.setAttributsVisible( !this.estActif );
 		}
@@ -60,8 +60,7 @@ public class PanelParametreMethode extends PanelMembre
 			super.setHauteur( 150 );
 
 			this.btnTitreMembre.setIconFlecheBas();
-		}
-		else
+		} else
 		{
 			this.remove( this.spMembres );
 

@@ -1,13 +1,14 @@
-
 package src.ihm.configuration.membre.panelMembres;
 
 import java.util.ArrayList;
 import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnMembre.BtnConstructeur;
 import src.ihm.configuration.membre.btnMembre.BtnMembre;
@@ -21,8 +22,8 @@ public class PanelMembres extends JPanel
 
 	public PanelMembres(PanelMembre panelMembre)
 	{
-		this.panelMembre = panelMembre;
-		this.lstComposants = new ArrayList<>();
+		this.panelMembre	= panelMembre;
+		this.lstComposants	= new ArrayList<>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -108,8 +109,7 @@ public class PanelMembres extends JPanel
 		{
 			if ( panelConfigurationAttribut.getParent() != this )
 				this.add( panelConfigurationAttribut, indice + 1 );
-		}
-		else
+		} else
 			this.remove( panelConfigurationAttribut );
 
 		this.revalidate();
@@ -123,9 +123,9 @@ public class PanelMembres extends JPanel
 	}
 
 
-	protected int getIdxMembre( PanelMembres panelMembres )
+	protected int getIdxMembre( BtnMembre btnMembre )
 	{
-		return lstComposants.indexOf( panelMembres );
+		return this.lstComposants.indexOf( btnMembre );
 	}
 
 }
