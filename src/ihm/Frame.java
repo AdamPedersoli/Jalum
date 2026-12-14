@@ -37,6 +37,7 @@ public class Frame extends JFrame
 		PanelMenuBar		panelMenuBar;
 		PanelConfiguration	panelConfiguration;
 		PanelInformation	panelInformation;
+		JScrollPane			scrollPane;
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -48,12 +49,16 @@ public class Frame extends JFrame
 		panelInformation	= new PanelInformation( this );
 		this.panelVision	= new PanelVision( this );
 
+		scrollPane			= new JScrollPane(this.panelVision);
+		scrollPane.setBorder(null);
+
+
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
 		this.add( panelMenuBar, BorderLayout.NORTH );
 		this.add( panelConfiguration, BorderLayout.EAST );
-		this.add( new JScrollPane( this.panelVision ), BorderLayout.CENTER );
+		this.add( scrollPane, BorderLayout.CENTER );
 		this.add( panelInformation, BorderLayout.WEST );
 
 		this.setVisible( true );
