@@ -6,6 +6,8 @@ import java.awt.event.MouseWheelEvent;
 
 public class GSouris extends MouseAdapter
 {
+    private static final int SEUIL_CLIC = 3;
+
     private PanelVision panel;
 
     private Bloc blocDeplace;
@@ -13,6 +15,10 @@ public class GSouris extends MouseAdapter
     private int  decalageY;
     private int  derniereX;   
     private int  derniereY;
+    private int  departX;
+    private int  departY;
+    private boolean pointsPresse;
+    private boolean clicPoints;
 
     public GSouris( PanelVision panel )
     {
@@ -23,11 +29,15 @@ public class GSouris extends MouseAdapter
     {
         this.derniereX = e.getXOnScreen();
         this.derniereY = e.getYOnScreen();
+        this.departX   = e.getXOnScreen();
+        this.departY   = e.getYOnScreen();
+        this.clicPoints = false;
 
         int x = this.panel.getZoomX( e );
         int y = this.panel.getZoomY( e );
 
-        this.blocDeplace = this.panel.blocEn( x, y );
+        this.blocDeplace  = this.panel.blocEn( x, y );
+        this.pointsPresse = this.blocDeplace != null && this.blocDeplace.estSurPoints( x, y );
 
         if ( this.blocDeplace != null )
         {
@@ -38,7 +48,17 @@ public class GSouris extends MouseAdapter
 
     public void mouseReleased( MouseEvent e )
     {
-        this.blocDeplace = null;
+        if ( this.blocDeplace != null && this.pointsPresse
+          && Math.abs( e.getXOnScreen() - this.departX ) <= SEUIL_CLIC
+          && Math.abs( e.getYOnScreen() - this.departY ) <= SEUIL_CLIC )
+        {
+            this.clicPoints = this.blocDeplace.basculer( this.panel.getZoomX( e ),
+                                                         this.panel.getZoomY( e ) );
+            this.panel.majTaille();
+        }
+
+        this.pointsPresse = false;
+        this.blocDeplace  = null;
     }
 
     public void mouseDragged( MouseEvent e )
@@ -61,6 +81,12 @@ public class GSouris extends MouseAdapter
 
     public void mouseClicked( MouseEvent e )
     {
+        if ( this.clicPoints )
+        {
+            this.clicPoints = false;
+            return;
+        }
+
         this.panel.selectionner( this.panel.blocEn( this.panel.getZoomX( e ),
                                                     this.panel.getZoomY( e ) ) );
     }

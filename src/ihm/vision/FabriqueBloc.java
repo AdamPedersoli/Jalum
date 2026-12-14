@@ -1,10 +1,12 @@
 package src.ihm.vision;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -15,6 +17,10 @@ import java.util.HashMap;
 
 import src.ihm.StyleOutils;
 import static src.ihm.vision.ConstantesVision.*;
+
+import src.metier.Methode;
+import src.metier.Attribut;
+
 public final class FabriqueBloc
 {
     private FabriqueBloc() { }
@@ -88,7 +94,7 @@ public final class FabriqueBloc
         return panelCompartiment;
     }
 
-    /** Ligne d'attribut (soulignée si statique). */
+ 
     public static JLabel creerAttribut( char visibilite, String nom, String type, boolean estStatique )
     {
         String txt = visibilite + " " + nom + " : " + type;
@@ -102,5 +108,50 @@ public final class FabriqueBloc
         }
 
         return lbl;
+    }
+
+    public static JLabel creerMethode( char visibilite, String nom, String type, boolean estStatique )
+    {
+        String txt = visibilite + " " + nom + " : " + type;
+        JLabel lbl = new JLabel( txt );
+
+        if ( estStatique )
+        {
+            HashMap<TextAttribute, Object> attributs = new HashMap<TextAttribute, Object>();
+            attributs.put( TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON );
+            lbl.setFont( lbl.getFont().deriveFont( attributs ) );
+        }
+
+        return lbl;
+    }
+
+    public static JLabel creerLibelle( String txt )
+    {
+        return new JLabel( txt );
+    }
+
+    public static JLabel creerPoints( boolean estStructure, String txt )
+    {
+        JLabel lblPoints = new JLabel( txt );
+
+        lblPoints.setForeground( estStructure ? COULEUR_TRAIT : COULEUR_POINTS );
+        lblPoints.setVerticalAlignment( JLabel.TOP );
+        lblPoints.setBorder( BorderFactory.createEmptyBorder( 0, 6, 0, 0 ) );
+
+        return lblPoints;
+    }
+
+    public static JPanel creerLigne( JLabel lblContenu, JLabel lblPoints )
+    {
+        JPanel panelLigne = new JPanel( new BorderLayout() );
+
+        panelLigne.setOpaque( false );
+        panelLigne.setAlignmentX( Component.LEFT_ALIGNMENT );
+
+        if ( lblContenu != null )
+            panelLigne.add( lblContenu, BorderLayout.CENTER );
+        panelLigne.add( lblPoints, BorderLayout.EAST );
+
+        return panelLigne;
     }
 }

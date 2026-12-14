@@ -1,5 +1,6 @@
 package src.ihm.vision;
 
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
@@ -13,6 +14,7 @@ import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
+import src.ihm.StyleOutils;
 import src.ihm.Frame;
 import static src.ihm.vision.ConstantesVision.*;
 
@@ -32,6 +34,7 @@ public class PanelVision extends JPanel
         this.setBackground( Color.decode( "#F7F8FA" ) );
         this.setOpaque( true );
         this.setLayout( null );
+        StyleOutils.addStyleBorder(this, 1, 0, 1, 0);
 
         GSouris gSouris = new GSouris( this );
         this.addMouseListener( gSouris );
@@ -43,22 +46,22 @@ public class PanelVision extends JPanel
 
     private void genererExemple()
     {
-        JPanel panelBloc     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete   = FabriqueBloc.creerEnTete( null, "Voiture", false );
-        JPanel panelAttribut = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes = FabriqueBloc.creerCompartiment();
+        JPanel panelEnTete = FabriqueBloc.creerEnTete( null, "Voiture", false );
 
-        panelAttribut.add( FabriqueBloc.creerAttribut( '+', "NB_ROUES", "int"   , true  ) );
-        panelAttribut.add( FabriqueBloc.creerAttribut( '-', "marque"  , "String", false ) );
-        panelAttribut.add( FabriqueBloc.creerAttribut( '-', "année"   , "int"   , false ) );
-        panelAttribut.add( FabriqueBloc.creerAttribut( '-', "modèle"  , "String", false ) );
+        List<JLabel> lstAttributs = new ArrayList<JLabel>();
+        List<JLabel> lstMethodes  = new ArrayList<JLabel>();
 
-        panelBloc.add( panelEnTete );
-        panelBloc.add( panelAttribut );
-        panelBloc.add( panelMethodes );
-        this.add( panelBloc );
+        lstAttributs.add( FabriqueBloc.creerAttribut( '+', "NB_ROUES", "int"   , true  ) );
+        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "marque"  , "String", false ) );
+        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "année"   , "int"   , false ) );
+        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "modèle"  , "String", false ) );
 
-        Bloc bloc = new Bloc( panelBloc );
+        lstMethodes.add( FabriqueBloc.creerMethode( '+', "demarrer()", "void"  , false ) );
+        lstMethodes.add( FabriqueBloc.creerMethode( '+', "getMarque()", "String", false ) );
+
+        Bloc bloc = new Bloc( panelEnTete, lstAttributs, lstMethodes );
+        this.add( bloc.getPanel() );
+
         bloc.setPosition( MARGE, MARGE );
         this.lstBlocs.add( bloc );
 
@@ -115,10 +118,6 @@ public class PanelVision extends JPanel
         return (JViewport) SwingUtilities.getAncestorOfClass( JViewport.class, this );
     }
 
-    /*---------------------------------------------------------*/
-    /* Méthodes utilisées par GSouris                          */
-    /*---------------------------------------------------------*/
-
     public int getZoomX( MouseEvent e )
     {
         return (int) ( e.getX() / this.zoom );
@@ -144,11 +143,7 @@ public class PanelVision extends JPanel
         this.repaint();
     }
 
-    /**
-     * Taille de la zone = contenu * zoom + une zone libre de la taille de la fenêtre
-     * à droite et en bas. Cette marge laisse de la place pour recaler la vue
-     * quand on zoome (sinon le viewport ne peut pas défiler assez loin).
-     */
+   
     public void majTaille()
     {
         int maxX = 0;
@@ -176,7 +171,6 @@ public class PanelVision extends JPanel
         this.repaint();
     }
 
-    /** Zoom centré sur la souris (sourisX / sourisY : coordonnées dans ce panel). */
     public void zoomer( int crans, int sourisX, int sourisY )
     {
         double nouveau = this.zoom * Math.pow( 1 + ZOOM_PAS, -crans );
@@ -184,11 +178,9 @@ public class PanelVision extends JPanel
 
         if ( nouveau == this.zoom ) return;
 
-        // point sous la souris dans le repère du modèle (avant le changement de zoom)
         double mx = sourisX / this.zoom;
         double my = sourisY / this.zoom;
 
-        // position de la souris dans la zone visible
         JViewport vp = this.getViewport();
         int sx = 0;
         int sy = 0;
@@ -207,22 +199,25 @@ public class PanelVision extends JPanel
             final int nx = Math.max( 0, (int) ( mx * this.zoom ) - sx );
             final int ny = Math.max( 0, (int) ( my * this.zoom ) - sy );
 
-            // la nouvelle taille doit être validée avant de décaler la vue
-            SwingUtilities.invokeLater( () -> {
-                vp.validate();
-                vp.setViewPosition( new Point( nx, ny ) );
+            SwingUtilities.invokeLater( new Runnable()
+            {
+                public void run()
+                {
+                    vp.validate();
+                    vp.setViewPosition( new Point( nx, ny ) );
+                }
             } );
         }
     }
 
-    /** Déplace la vue (glisser sur le fond), dx / dy en pixels écran. */
     public void deplacerVue( int dx, int dy )
     {
         JViewport vp = this.getViewport();
         if ( vp == null ) return;
 
         Point p = vp.getViewPosition();
-        p.translate( -dx, -dy );
+        p.x -= dx;
+        p.y -= dy;
 
         p.x = Math.max( 0, Math.min( p.x, this.getWidth()  - vp.getWidth()  ) );
         p.y = Math.max( 0, Math.min( p.y, this.getHeight() - vp.getHeight() ) );

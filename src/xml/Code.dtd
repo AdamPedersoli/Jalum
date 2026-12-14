@@ -1,70 +1,60 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<!-- DTD du projet Jalum : description d'un diagramme de classes UML -->
 
-<!-- ============================================================ -->
-<!--  DTD du projet Jalum : description d'un projet Java (classes) -->
-<!-- ============================================================ -->
-
-<!-- Un projet : un nom et au moins une classe -->
 <!ELEMENT projet (nomProjet, classe+)>
 <!ELEMENT nomProjet (#PCDATA)>
 
-<!-- Une classe, une interface ou une enumeration -->
-<!ELEMENT classe (position, visibilite, declaration, nomClasse,
+<!ELEMENT classe (position, nomClasse,
                   heritages?, implementations?, constantesEnum?,
-                  attributs?, constructeurs?, methodes?)>
+                  attributs?, constructeurs?, methodes?,
+                  proprietes?, stereotypes?)>
 <!ATTLIST classe
-    abstraite (true | false) "false"
-    statique (true | false) "false"
-    constante (true | false) "false"
-    final (true | false) "false">
+    visibilite CDATA #REQUIRED>
 
-<!-- Position de la classe dans la vue (en pixels) -->
 <!ELEMENT position (x, y)>
 <!ELEMENT x (#PCDATA)>
 <!ELEMENT y (#PCDATA)>
 
-<!ELEMENT visibilite (#PCDATA)>   <!-- public | private | protected | package -->
-<!ELEMENT declaration (#PCDATA)>   <!-- classe | interface | enum -->
 <!ELEMENT nomClasse (#PCDATA)>
 
-<!-- Heritage et implementations (noms de classes) -->
+<!-- Plusieurs propriétés et stéréotypes sont possibles -->
+<!ELEMENT proprietes (propriete+)>
+<!ELEMENT propriete (#PCDATA)>
+<!ELEMENT stereotypes (stereotype+)>
+<!ELEMENT stereotype (#PCDATA)>
+
 <!ELEMENT heritages (heritage+)>
 <!ELEMENT heritage (#PCDATA)>
 <!ELEMENT implementations (implementation+)>
 <!ELEMENT implementation (#PCDATA)>
 
-<!-- Constantes d'une enumeration -->
 <!ELEMENT constantesEnum (constanteEnum+)>
 <!ELEMENT constanteEnum (nomConstanteEnum, valeursConstanteEnum?)>
 <!ELEMENT nomConstanteEnum (#PCDATA)>
 <!ELEMENT valeursConstanteEnum (valeurConstanteEnum+)>
 <!ELEMENT valeurConstanteEnum (#PCDATA)>
 
-<!-- Attributs (valeurConstanteEnum = valeur d'une constante) -->
 <!ELEMENT attributs (attribut+)>
-<!ELEMENT attribut (visibilite, type, nomAttribut, valeurConstanteEnum?)>
+<!ELEMENT attribut (type, nomAttribut, valeurConstanteEnum?, proprietes?, stereotypes?)>
 <!ATTLIST attribut
-    statique (true | false) "false"
-    constante (true | false) "false">
+    visibilite CDATA #REQUIRED
+    portee (instance | classe) #REQUIRED
+    multiplicite CDATA #IMPLIED>
 <!ELEMENT type (#PCDATA)>
 <!ELEMENT nomAttribut (#PCDATA)>
 
-<!-- Constructeurs -->
 <!ELEMENT constructeurs (constructeur+)>
-<!ELEMENT constructeur (visibilite, parametres?)>
+<!ELEMENT constructeur (parametres?)>
+<!ATTLIST constructeur
+    visibilite CDATA #REQUIRED>
 
-<!-- Methodes -->
 <!ELEMENT methodes (methode+)>
-<!ELEMENT methode (visibilite, typeRetour, nomMethode, parametres?)>
+<!ELEMENT methode (typeRetour, nomMethode, parametres?, proprietes?, stereotypes?)>
 <!ATTLIST methode
-    abstraite (true | false) "false"
-    statique (true | false) "false"
-    constante (true | false) "false"
-    synchronise (true | false) "false">
+    visibilite CDATA #REQUIRED
+    portee (instance | classe) #REQUIRED>
 <!ELEMENT typeRetour (#PCDATA)>
 <!ELEMENT nomMethode (#PCDATA)>
 
-<!-- Parametres (constructeurs et methodes) -->
 <!ELEMENT parametres (parametre+)>
 <!ELEMENT parametre (type, nomParametre)>
 <!ELEMENT nomParametre (#PCDATA)>
