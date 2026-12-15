@@ -69,50 +69,35 @@ public class PanelVision extends JPanel
         bloc.setPosition( MARGE, MARGE );
         this.lstBlocs.add( bloc );
 
-        JPanel panelBloc2     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete2   = FabriqueBloc.creerEnTete( null, "Vehicule", true );
-        JPanel panelAttribut2 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes2 = FabriqueBloc.creerCompartiment();
+        // Vehicule
+        List<JLabel> lstAttributs2 = new ArrayList<JLabel>();
+        List<JLabel> lstMethodes2  = new ArrayList<JLabel>();
 
-        panelAttribut2.add( FabriqueBloc.creerAttribut( '#', "vitesse", "double", false ) );
-        panelAttribut2.add( FabriqueBloc.creerAttribut( '#', "poids"  , "int"   , false ) );
+        lstAttributs2.add( FabriqueBloc.creerAttribut( '#', "vitesse", "double", false ) );
+        lstAttributs2.add( FabriqueBloc.creerAttribut( '#', "poids"  , "int"   , false ) );
 
-        panelBloc2.add( panelEnTete2 );
-        panelBloc2.add( panelAttribut2 );
-        panelBloc2.add( panelMethodes2 );
-        this.add( panelBloc2 );
-
-        Bloc bloc2 = new Bloc( panelBloc2 );
+        Bloc bloc2 = new Bloc( FabriqueBloc.creerEnTete( null, "Vehicule", true ), lstAttributs2, lstMethodes2 );
+        this.add( bloc2.getPanel() );
         bloc2.setPosition( MARGE + bloc.getLargeur() + 150, MARGE );
         this.lstBlocs.add( bloc2 );
 
-                JPanel panelBloc3     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete3   = FabriqueBloc.creerEnTete( "interface", "Roulable", false );
-        JPanel panelAttribut3 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes3 = FabriqueBloc.creerCompartiment();
+        // Roulable (interface, compartiments vides)
+        List<JLabel> lstAttributs3 = new ArrayList<JLabel>();
+        List<JLabel> lstMethodes3  = new ArrayList<JLabel>();
 
-        panelBloc3.add( panelEnTete3 );
-        panelBloc3.add( panelAttribut3 );
-        panelBloc3.add( panelMethodes3 );
-        this.add( panelBloc3 );
-
-        Bloc bloc3 = new Bloc( panelBloc3 );
+        Bloc bloc3 = new Bloc( FabriqueBloc.creerEnTete( "interface", "Roulable", false ), lstAttributs3, lstMethodes3 );
+        this.add( bloc3.getPanel() );
         bloc3.setPosition( MARGE, MARGE + bloc.getHauteur() + 150 );
         this.lstBlocs.add( bloc3 );
 
-                JPanel panelBloc4     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete4   = FabriqueBloc.creerEnTete( null, "Moteur", false );
-        JPanel panelAttribut4 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes4 = FabriqueBloc.creerCompartiment();
+        // Moteur
+        List<JLabel> lstAttributs4 = new ArrayList<JLabel>();
+        List<JLabel> lstMethodes4  = new ArrayList<JLabel>();
 
-        panelAttribut4.add( FabriqueBloc.creerAttribut( '-', "puissance", "int", false ) );
+        lstAttributs4.add( FabriqueBloc.creerAttribut( '-', "puissance", "int", false ) );
 
-        panelBloc4.add( panelEnTete4 );
-        panelBloc4.add( panelAttribut4 );
-        panelBloc4.add( panelMethodes4 );
-        this.add( panelBloc4 );
-
-        Bloc bloc4 = new Bloc( panelBloc4 );
+        Bloc bloc4 = new Bloc( FabriqueBloc.creerEnTete( null, "Moteur", false ), lstAttributs4, lstMethodes4 );
+        this.add( bloc4.getPanel() );
         bloc4.setPosition( MARGE + bloc.getLargeur() + 150, MARGE + bloc.getHauteur() + 150 );
         this.lstBlocs.add( bloc4 );
 

@@ -8,17 +8,8 @@ import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.List;
 
-import static src.ihm.vision.ConstantesVision.*;
-
 public class Bloc
 {
-    private static final int COMP_ATTRIBS   = 1;
-    private static final int COMP_METHODES  = 2;
-    private static final int ATTRIBUT       = 3;
-    private static final int METHODE        = 4;
-    private static final int REAFF_ATTRIBS  = 5;
-    private static final int REAFF_METHODES = 6;
-
     private String       nom;
     private String       stereotype;
     private boolean      estAbstraite;
@@ -27,14 +18,9 @@ public class Bloc
     private List<String> lstConstructeurs;
     private List<String> lstMethodes;
 
-    private JPanel        enTete;
-    private List<JLabel>  lstLblAttributs;
-    private List<JLabel>  lstLblMethodes;
-    private List<Boolean> lstAttributMasque;
-    private List<Boolean> lstMethodeMasque;
-    private boolean       attributsMasques;
-    private boolean       methodesMasques;
-    private List<Zone>    lstZones;
+    private JPanel             enTete;
+    private List<Compartiment> lstCompartiments;
+    private List<Zone>         lstZones;
 
     private JPanel panel;
     private int    x;
@@ -51,20 +37,22 @@ public class Bloc
         this.hauteur = this.panel.getPreferredSize().height;
     }
 
-    public Bloc( JPanel enTete, List<JLabel> lstLblAttributs, List<JLabel> lstLblMethodes )
+    public Bloc( JPanel enTete, List<List<JLabel>> lstGroupes )
     {
         this.initEtat();
 
-        this.enTete          = enTete;
-        this.lstLblAttributs = lstLblAttributs;
-        this.lstLblMethodes  = lstLblMethodes;
+        this.enTete = enTete;
+        this.panel  = FabriqueBloc.creerPanelBloc();
 
-        for ( int i = 0; i < this.lstLblAttributs.size(); i++ ) this.lstAttributMasque.add( false );
-        for ( int i = 0; i < this.lstLblMethodes.size();  i++ ) this.lstMethodeMasque.add( false );
-
-        this.panel = FabriqueBloc.creerPanelBloc();
+        for ( List<JLabel> lstLbl : lstGroupes )
+            this.lstCompartiments.add( new Compartiment( lstLbl ) );
 
         this.reconstruire();
+    }
+
+    public Bloc( JPanel enTete, List<JLabel> lstLblAttributs, List<JLabel> lstLblMethodes )
+    {
+        this( enTete, Bloc.groupes( lstLblAttributs, lstLblMethodes ) );
     }
 
     public Bloc( String       nom,
@@ -90,11 +78,19 @@ public class Bloc
 
     private void initEtat()
     {
-        this.lstLblAttributs   = new ArrayList<JLabel>();
-        this.lstLblMethodes    = new ArrayList<JLabel>();
-        this.lstAttributMasque = new ArrayList<Boolean>();
-        this.lstMethodeMasque  = new ArrayList<Boolean>();
-        this.lstZones          = new ArrayList<Zone>();
+        this.lstCompartiments = new ArrayList<Compartiment>();
+        this.lstZones         = new ArrayList<Zone>();
+    }
+
+    @SafeVarargs
+    private static List<List<JLabel>> groupes( List<JLabel>... lstLbl )
+    {
+        List<List<JLabel>> lstGroupes = new ArrayList<List<JLabel>>();
+
+        for ( List<JLabel> l : lstLbl )
+            lstGroupes.add( l );
+
+        return lstGroupes;
     }
 
     private static List<JLabel> creerLibelles( List<String> lstPremiere, List<String> lstSeconde )
@@ -107,6 +103,12 @@ public class Bloc
             for ( String s : lstSeconde )  lstLbl.add( FabriqueBloc.creerLibelle( s ) );
 
         return lstLbl;
+    }
+
+    public void ajouterCompartiment( List<JLabel> lstLbl )
+    {
+        this.lstCompartiments.add( new Compartiment( lstLbl ) );
+        this.rafraichir();
     }
 
     public JPanel getPanel()    { return this.panel;   }
@@ -140,26 +142,16 @@ public class Bloc
         if ( zone == null )
             return false;
 
-        switch ( zone.type )
-        {
-            case COMP_ATTRIBS   : this.attributsMasques = !this.attributsMasques;     break;
-            case COMP_METHODES  : this.methodesMasques  = !this.methodesMasques;      break;
-            case ATTRIBUT       : this.lstAttributMasque.set( zone.indice, true );    break;
-            case METHODE        : this.lstMethodeMasque .set( zone.indice, true );    break;
-            case REAFF_ATTRIBS  : this.reafficherTout( this.lstAttributMasque );      break;
-            case REAFF_METHODES : this.reafficherTout( this.lstMethodeMasque );       break;
-        }
-
-        this.reconstruire();
-        this.setPosition( this.x, this.y );
+        zone.executer();
+        this.rafraichir();
 
         return true;
     }
 
-    private void reafficherTout( List<Boolean> lstMasque )
+    private void rafraichir()
     {
-        for ( int i = 0; i < lstMasque.size(); i++ )
-            lstMasque.set( i, false );
+        this.reconstruire();
+        this.setPosition( this.x, this.y );
     }
 
     private Zone zoneEn( int px, int py )
@@ -172,8 +164,9 @@ public class Bloc
 
         for ( Zone zone : this.lstZones )
         {
-            Rectangle r = SwingUtilities.convertRectangle( zone.points.getParent(),
-                                                           zone.points.getBounds(),
+            JLabel points = zone.getPoints();
+            Rectangle r = SwingUtilities.convertRectangle( points.getParent(),
+                                                           points.getBounds(),
                                                            this.panel );
             if ( r.contains( lx, ly ) )
                 return zone;
@@ -188,76 +181,11 @@ public class Bloc
         this.panel.removeAll();
 
         this.panel.add( this.enTete );
-        this.panel.add( this.creerCompartiment( COMP_ATTRIBS ) );
-        this.panel.add( this.creerCompartiment( COMP_METHODES ) );
+
+        for ( Compartiment comp : this.lstCompartiments )
+            this.panel.add( comp.construire( this.lstZones ) );
 
         this.largeur = this.panel.getPreferredSize().width;
         this.hauteur = this.panel.getPreferredSize().height;
-    }
-
-    private JPanel creerCompartiment( int type )
-    {
-        boolean       estAttributs = type == COMP_ATTRIBS;
-        List<JLabel>  lstLbl       = estAttributs ? this.lstLblAttributs   : this.lstLblMethodes;
-        List<Boolean> lstMasque    = estAttributs ? this.lstAttributMasque : this.lstMethodeMasque;
-        boolean       estMasque    = estAttributs ? this.attributsMasques  : this.methodesMasques;
-        int           typeLigne    = estAttributs ? ATTRIBUT               : METHODE;
-
-        JPanel panelCompartiment = FabriqueBloc.creerCompartiment();
-
-        if ( lstLbl.isEmpty() )
-            return panelCompartiment;
-
-        JLabel lblPointsCompartiment = FabriqueBloc.creerPoints( true, estMasque ? TXT_COCHE : TXT_NON_COCHE );
-        this.lstZones.add( new Zone( lblPointsCompartiment, type, -1 ) );
-        panelCompartiment.add( FabriqueBloc.creerLigne( null, lblPointsCompartiment ) );
-
-        if ( estMasque )
-        {
-            // compartiment caché : "..." pour le réafficher (même action que le bouton ☒)
-            JLabel lblPointsReaffComp = FabriqueBloc.creerPoints( false, TXT_REAFFICHER );
-            this.lstZones.add( new Zone( lblPointsReaffComp, type, -1 ) );
-            panelCompartiment.add( FabriqueBloc.creerLigne( null, lblPointsReaffComp ) );
-
-            return panelCompartiment;
-        }
-
-        boolean aMasque = false;
-
-        for ( int i = 0; i < lstLbl.size(); i++ )
-        {
-            if ( lstMasque.get( i ) )
-            {
-                aMasque = true;
-                continue;
-            }
-
-            JLabel lblPoints = FabriqueBloc.creerPoints( false, TXT_NON_COCHE );
-            this.lstZones.add( new Zone( lblPoints, typeLigne, i ) );
-            panelCompartiment.add( FabriqueBloc.creerLigne( lstLbl.get( i ), lblPoints ) );
-        }
-
-        if ( aMasque )
-        {
-            JLabel lblPointsReaff = FabriqueBloc.creerPoints( false, TXT_REAFFICHER );
-            this.lstZones.add( new Zone( lblPointsReaff, estAttributs ? REAFF_ATTRIBS : REAFF_METHODES, -1 ) );
-            panelCompartiment.add( FabriqueBloc.creerLigne( null, lblPointsReaff ) );
-        }
-
-        return panelCompartiment;
-    }
-
-    private static class Zone
-    {
-        private JLabel points;
-        private int    type;
-        private int    indice;
-
-        private Zone( JLabel points, int type, int indice )
-        {
-            this.points = points;
-            this.type   = type;
-            this.indice = indice;
-        }
     }
 }
