@@ -15,15 +15,13 @@ import src.ihm.configuration.btnFleche.BtnFleche;
 
 public class PanelChampTags extends JPanel implements ActionListener
 {
-	private String		type;
 	private GestionTag	gestionTag;
 	private JTextField	txtSaisie;
 	private BtnFleche	btnFleche;
 	private PanelTags	panelListeTags;
 
-	public PanelChampTags(String type, String libelle, GestionTag gestionTag, Dimension dimChamp)
+	public PanelChampTags(String libelle, GestionTag gestionTag, Dimension dimChamp)
 	{
-		this.type = type;
 		this.gestionTag = gestionTag;
 
 		StyleOutils.setBackground( this, null );
@@ -41,7 +39,7 @@ public class PanelChampTags extends JPanel implements ActionListener
 		this.txtSaisie = StyleOutils.getTxt();
 		StyleOutils.addSyleTxt( this.txtSaisie );
 
-		this.panelListeTags = new PanelTags( type, gestionTag );
+		this.panelListeTags = new PanelTags( gestionTag );
 		this.btnFleche = new BtnFleche( this.panelListeTags );
 
 		panelSaisie.setPreferredSize( dimChamp );
@@ -66,7 +64,7 @@ public class PanelChampTags extends JPanel implements ActionListener
 			String txt = this.txtSaisie.getText().trim();
 			if ( !txt.isEmpty() && !this.panelListeTags.contientTag( txt ) )
 			{
-				this.gestionTag.addTag( this.type, txt );
+				this.gestionTag.addTag( txt );
 				this.panelListeTags.ajouterTag( txt );
 				this.btnFleche.setActif( true );
 			}

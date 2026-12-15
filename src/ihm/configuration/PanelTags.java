@@ -1,75 +1,73 @@
 package src.ihm.configuration;
 
-import java.awt.Color;
-import java.awt.FlowLayout;
 import java.util.ArrayList;
+import java.util.List;
 
+import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
 import src.ihm.StyleOutils;
 
 public class PanelTags extends JPanel
 {
-	private String				type;
-	private GestionTag			gestionTag;
-	private ArrayList<PanelTag>	lstTags;
+	private GestionTag		gestionTag;
+	private List<PanelTag>	lstTags;
 
-	public PanelTags(String type, GestionTag gestionTag)
+	public PanelTags(GestionTag gestionTag)
 	{
-		this.type = type;
 		this.gestionTag = gestionTag;
 		this.lstTags = new ArrayList<PanelTag>();
 
-		this.setLayout( new FlowLayout( FlowLayout.LEFT, 5, 5 ) );
-		StyleOutils.setBackground( this, Color.WHITE );
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
 	}
 
 
-	public void ajouterTag( String texte )
+	public boolean contientTag( String txt )
 	{
-		PanelTag panelTag = new PanelTag( this, texte );
+		for ( PanelTag panel : this.lstTags )
+			if ( panel.getTag().equalsIgnoreCase( txt ) )
+				return true;
+		return false;
+	}
+
+
+	public void ajouterTag( String tag )
+	{
+		PanelTag panelTag = new PanelTag( this, tag );
+
 		this.lstTags.add( panelTag );
 		this.add( panelTag );
 
 		this.revalidate();
+		if ( this.getParent() != null )
+			this.getParent().revalidate();
 		this.repaint();
+
+		if ( tag.isEmpty() )
+			panelTag.focuser();
 	}
 
 
-	public void modifierTag( PanelTag panelTag, String nouveauTexte )
+	public void setTag( PanelTag panel, String tag )
 	{
-		int idx = this.lstTags.indexOf( panelTag );
+		int idx = this.lstTags.indexOf( panel );
 		if ( idx != -1 )
-			this.gestionTag.setTag( this.type, idx, nouveauTexte );
+			this.gestionTag.setTag( idx, tag );
 	}
 
 
-	public void supprimerTag( PanelTag panelTag )
+	public void supprimerTag( PanelTag panel )
 	{
-		if ( this.lstTags.remove( panelTag ) )
-		{
-			this.gestionTag.removeTag( this.type, panelTag.getTexte() );
-			this.remove( panelTag );
+		if ( !panel.getTag().isEmpty() )
+			this.gestionTag.removeTag( panel.getTag() );
 
-			if ( this.getParent() != null )
-			{
-				this.getParent().revalidate();
-				this.getParent().repaint();
-			}
-			else
-			{
-				this.revalidate();
-				this.repaint();
-			}
-		}
-	}
+		this.lstTags.remove( panel );
+		this.remove( panel );
 
-
-	public boolean contientTag( String texte )
-	{
-		for ( PanelTag p : this.lstTags )
-			if ( p.getTexte().equalsIgnoreCase( texte ) )
-				return true;
-		return false;
+		this.revalidate();
+		if ( this.getParent() != null )
+			this.getParent().revalidate();
+		this.repaint();
 	}
 }

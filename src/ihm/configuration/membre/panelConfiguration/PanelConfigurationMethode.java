@@ -19,7 +19,7 @@ import src.ihm.configuration.membre.btnMembre.BtnMethode;
 import src.ihm.configuration.membre.panelMembre.PanelParametreMethode;
 import src.metier.Visibilite;
 
-public class PanelConfigurationMethode extends PanelConfigurationMembre implements ActionListener, GestionTag
+public class PanelConfigurationMethode extends PanelConfigurationMembre implements ActionListener
 {
 	private BtnMethode				btnMethode;
 
@@ -34,9 +34,13 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 		StyleOutils.setBackground( this, null );
 
 		JPanel panelNom = new JPanel( new BorderLayout() );
+
 		StyleOutils.setBackground( panelNom, null );
+
 		JLabel lblNom = new JLabel( "Nom" );
+
 		this.txtNom = StyleOutils.getTxt();
+
 		StyleOutils.addSyleTxt( this.txtNom );
 
 		////////////////////////////////
@@ -56,8 +60,51 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 
 		///////////////////////////////////
 
-		PanelChampTags panelStereotypes = new PanelChampTags( "stereotype", "Stéréotype", this, this.txtNom.getPreferredSize() );
-		PanelChampTags panelProprietes = new PanelChampTags( "propriete", "Propriété", this, this.txtNom.getPreferredSize() );
+		PanelChampTags panelStereotypes = new PanelChampTags( "Stéréotype", new GestionTag()
+		{
+			@Override
+			public void addTag( String tag )
+			{
+				btnMethode.addStereotypeMethode( tag );
+			}
+
+
+			@Override
+			public void setTag( int idxTag, String tag )
+			{
+				btnMethode.setStereotypeMethode( idxTag, tag );
+			}
+
+
+			@Override
+			public void removeTag( String tag )
+			{
+				btnMethode.removeStereotypeMethode( tag );
+			}
+		}, this.txtNom.getPreferredSize() );
+
+		PanelChampTags panelProprietes = new PanelChampTags( "Propriété", new GestionTag()
+		{
+			@Override
+			public void addTag( String tag )
+			{
+				btnMethode.addProprieteMethode( tag );
+			}
+
+
+			@Override
+			public void setTag( int idxTag, String tag )
+			{
+				btnMethode.setProprieteMethode( idxTag, tag );
+			}
+
+
+			@Override
+			public void removeTag( String tag )
+			{
+				btnMethode.removeProprieteMethode( tag );
+			}
+		}, this.txtNom.getPreferredSize() );
 
 		////////////////////////////////
 
@@ -82,43 +129,12 @@ public class PanelConfigurationMethode extends PanelConfigurationMembre implemen
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.txtNom )
 			this.btnMethode.setNomMethode( this.txtNom.getText() );
 		if ( e.getSource() == this.cmbVisibilite )
 			this.btnMethode.setVisibiliteMethode( ((PanelChoixVisibilite) cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
-	}
-
-
-	@Override
-	public void addTag( String type, String tag )
-	{
-		if ( type.equals( "stereotype" ) )
-			this.btnMethode.addStereotypeMethode( tag );
-		else
-			this.btnMethode.addProprieteMethode( tag );
-	}
-
-
-	@Override
-	public void setTag( String type, int idxTag, String tag )
-	{
-		if ( type.equals( "stereotype" ) )
-			this.btnMethode.setStereotypeMethode( idxTag, tag );
-		else
-			this.btnMethode.setProprieteMethode( idxTag, tag );
-	}
-
-
-	@Override
-	public void removeTag( String type, String tag )
-	{
-		if ( type.equals( "stereotype" ) )
-			this.btnMethode.removeStereotypeMethode( tag );
-		else
-			this.btnMethode.removeProprieteMethode( tag );
 	}
 
 	// ----------------------------------- //

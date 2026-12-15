@@ -2,11 +2,11 @@ package src.ihm.configuration;
 
 public interface GestionTag
 {
-	public void addTag( String type, String tag );
+	void addTag( String tag );
 
 
-	public void setTag( String type, int idxTag, String tag );
+	void setTag( int idxTag, String tag );
 
 
-	public void removeTag( String type, String tag );
+	void removeTag( String tag );
 }

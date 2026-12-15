@@ -1,8 +1,6 @@
 package src.ihm.configuration;
 
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -15,58 +13,75 @@ import src.ihm.StyleOutils;
 public class PanelTag extends JPanel implements ActionListener
 {
 	private PanelTags		panelTags;
-	private JTextField		txtValeur;
+	private JTextField		txtTag;
 	private BtnSupprimer	btnSupprimer;
-	private String			texteActuel;
+	private String			tag;
 
-	public PanelTag(PanelTags panelTags, String texte)
+	public PanelTag(PanelTags panelTags, String tag)
 	{
 		this.panelTags = panelTags;
-		this.texteActuel = texte;
+		this.tag = tag;
 
-		this.setLayout( new FlowLayout( FlowLayout.LEFT, 4, 2 ) );
-		StyleOutils.setBackground( this, new Color( 235, 238, 245 ) );
-		this.setBorder( BorderFactory.createLineBorder( new Color( 180, 190, 210 ), 1, true ) );
+		this.setLayout( new BorderLayout() );
+		this.setBorder( BorderFactory.createEmptyBorder( 5, 0, 0, 0 ) );
+		StyleOutils.setBackground( this, null );
 
-		this.txtValeur = new JTextField( texte );
-		this.txtValeur.setBorder( null );
-		this.txtValeur.setOpaque( false );
-		this.txtValeur.setPreferredSize( new Dimension( Math.max( 40, texte.length() * 8 ), 20 ) );
+		/*-------------------------*/
+		// Creation des composants //
+		/*-------------------------*/
+		JPanel panelLigne = new JPanel( new BorderLayout( 5, 0 ) );
+		StyleOutils.setBackground( panelLigne, null );
+
+		this.txtTag = StyleOutils.getTxt();
+		StyleOutils.addSyleTxt( this.txtTag );
+		this.txtTag.setText( tag );
 
 		this.btnSupprimer = new BtnSupprimer();
 
-		this.add( this.txtValeur );
-		this.add( this.btnSupprimer );
+		/*-------------------------------*/
+		// Positionnement des composants //
+		/*-------------------------------*/
+		panelLigne.setPreferredSize( this.txtTag.getPreferredSize() );
 
-		this.txtValeur.addActionListener( this );
+		panelLigne.add( this.txtTag, BorderLayout.CENTER );
+		panelLigne.add( this.btnSupprimer, BorderLayout.EAST );
+
+		this.add( panelLigne, BorderLayout.EAST );
+
+		/*---------------------------*/
+		// Activation des composants //
+		/*---------------------------*/
+		this.txtTag.addActionListener( this );
 		this.btnSupprimer.addActionListener( this );
 	}
 
 
-	public String getTexte()
+	public String getTag()
 	{
-		return this.texteActuel;
+		return this.tag;
+	}
+
+
+	public void focuser()
+	{
+		this.txtTag.requestFocusInWindow();
 	}
 
 
 	@Override
 	public void actionPerformed( ActionEvent e )
 	{
-		if ( e.getSource() == this.btnSupprimer )
+		if ( e.getSource() == this.txtTag )
 		{
-			this.panelTags.supprimerTag( this );
-		}
-		else if ( e.getSource() == this.txtValeur )
-		{
-			String nouveauTexte = this.txtValeur.getText().trim();
-			if ( !nouveauTexte.isEmpty() && !nouveauTexte.equals( this.texteActuel ) )
+			String nouveau = this.txtTag.getText().trim();
+			if ( !nouveau.isEmpty() && !nouveau.equals( this.tag ) )
 			{
-				this.texteActuel = nouveauTexte;
-				this.txtValeur.setPreferredSize( new Dimension( Math.max( 40, nouveauTexte.length() * 8 ), 20 ) );
-				this.panelTags.modifierTag( this, nouveauTexte );
-				this.revalidate();
-				this.repaint();
+				this.tag = nouveau;
+				this.panelTags.setTag( this, this.tag );
 			}
 		}
+
+		if ( e.getSource() == this.btnSupprimer )
+			this.panelTags.supprimerTag( this );
 	}
 }
