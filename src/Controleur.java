@@ -1,8 +1,10 @@
 package src;
 
 import java.io.File;
+
 import src.ihm.Frame;
 import src.metier.Portee;
+import src.metier.Classe;
 import src.metier.Projet;
 import src.metier.Visibilite;
 import src.xml.EcritureXML;
@@ -17,9 +19,11 @@ public class Controleur
 
 	public Controleur()
 	{
-		this.frame = new Frame( this );
-		this.lectureXML = new LectureXML();
-		this.ecritureXML = new EcritureXML();
+		this.frame			= new Frame( this );
+		this.lectureXML		= new LectureXML();
+		this.ecritureXML	= new EcritureXML();
+		this.projet			= new Projet( null );
+		this.projet.addClasse( new Classe() );
 	}
 
 	public void scannerFichier( File path )
@@ -81,7 +85,6 @@ public class Controleur
 		return this.projet.getPosXClasse( idxClasse );
 	}
 
-
 	public void setPosYClasse( int idxClasse, int posY )
 	{
 		this.projet.setPosYClasse( idxClasse, posY );
@@ -91,7 +94,6 @@ public class Controleur
 	{
 		return this.projet.getPosYClasse( idxClasse );
 	}
-
 
 	public void setNomClasse( int idxClasse, String nom )
 	{
@@ -103,7 +105,6 @@ public class Controleur
 		return this.projet.getNomClasse( idxClasse );
 	}
 
-
 	public void setVisibiliteClasse( int idxClasse, char visibilite )
 	{
 		this.projet.setVisibiliteClasse( idxClasse, visibilite );
@@ -114,12 +115,10 @@ public class Controleur
 		return this.projet.getVisibiliteClasse( idxClasse );
 	}
 
-
 	public void addProprieteClasse( int idxClasse, String propriete )
 	{
 		this.projet.addProprieteClasse( idxClasse, propriete );
 	}
-
 
 	public void setProprieteClasse( int idxClasse, int idxPropriete, String propriete )
 	{
@@ -131,18 +130,15 @@ public class Controleur
 		return this.projet.getProprietesClasse( idxClasse, idxPropriete );
 	}
 
-
 	public void removeProprieteClasse( int idxClasse, String propriete )
 	{
 		this.projet.removeProprieteClasse( idxClasse, propriete );
 	}
 
-
 	public void addStereotypeClasse( int idxClasse, String stereotype )
 	{
 		this.projet.addStereotypeClasse( idxClasse, stereotype );
 	}
-
 
 	public void setStereotypeClasse( int idxClasse, int idxStereotype, String stereotype )
 	{
@@ -154,7 +150,6 @@ public class Controleur
 		return this.projet.getStereotypesClasse( idxClasse, idxStereotype );
 	}
 
-
 	public void removeStereotypeClasse( int idxClasse, String stereotype )
 	{
 		this.projet.removeStereotypeClasse( idxClasse, stereotype );
@@ -164,12 +159,10 @@ public class Controleur
 	// Modification de la classe Constructeur //
 	// -------------------------------------- //
 
-
 	public void addConstructeur( int idxClasse )
 	{
 		this.projet.addConstructeur( idxClasse );
 	}
-
 
 	public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
 	{
@@ -180,7 +173,6 @@ public class Controleur
 	{
 		return this.projet.getNomConstructeur( idxClasse, idxConstructeur );
 	}
-
 
 	public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
 	{
@@ -195,12 +187,10 @@ public class Controleur
 	// ---------------------------------- //
 	// Modification de la classe Varaible //
 
-
 	public void addParametreConstructeur( int idxClasse, int idxConstructeur )
 	{
 		this.projet.addParametreConstructeur( idxClasse, idxConstructeur );
 	}
-
 
 	public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String nomParametre )
 	{
@@ -211,7 +201,6 @@ public class Controleur
 	{
 		return this.projet.getNomParametreConstructeur( idxClasse, idxConstructeur, idxParametre );
 	}
-
 
 	public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String typeParametre )
 	{
@@ -227,12 +216,10 @@ public class Controleur
 	// Modification de la classe Methode //
 	// --------------------------------- //
 
-
 	public void addMethode( int idxClasse )
 	{
 		this.projet.addMethode( idxClasse );
 	}
-
 
 	public void setNomMethode( int idxClasse, int idxMethode, String nomMethode )
 	{
@@ -244,7 +231,6 @@ public class Controleur
 		return this.projet.getNomMethode( idxClasse, idxMethode );
 	}
 
-
 	public void setVisibiliteMethode( int idxClasse, int idxMethode, char visibilite )
 	{
 		this.projet.setVisibiliteMethode( idxClasse, idxMethode, visibilite );
@@ -254,7 +240,6 @@ public class Controleur
 	{
 		return this.projet.getVisibiliteMethode( idxClasse, idxMethode );
 	}
-
 
 	public void setPorteeMethode( int idxClasse, int idxMethode, Portee portee )
 	{
@@ -266,12 +251,10 @@ public class Controleur
 		return this.projet.getPorteeMethode( idxClasse, idxMethode );
 	}
 
-
 	public void addProprieteMethode( int idxClasse, int idxMethode, String propriete )
 	{
 		this.projet.addProprieteMethode( idxClasse, idxMethode, propriete );
 	}
-
 
 	public void setProprieteMethode( int idxClasse, int idxMethode, int idxPropriete, String propriete )
 	{
@@ -283,18 +266,15 @@ public class Controleur
 		return this.projet.getProprietesMethode( idxClasse, idxMethode, idxPropriete );
 	}
 
-
 	public void removeProprieteMethode( int idxClasse, int idxMethode, String propriete )
 	{
 		this.projet.removeProprieteMethode( idxClasse, idxMethode, propriete );
 	}
 
-
 	public void addStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
 	{
 		this.projet.addStereotypeMethode( idxClasse, idxMethode, stereotype );
 	}
-
 
 	public void setStereotypeMethode( int idxClasse, int idxMethode, int idxStereotype, String stereotype )
 	{
@@ -306,12 +286,10 @@ public class Controleur
 		return this.projet.getStereotypesMethode( idxClasse, idxMethode, idxStereotype );
 	}
 
-
 	public void removeStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
 	{
 		this.projet.removeStereotypeMethode( idxClasse, idxMethode, stereotype );
 	}
-
 
 	public void setTypeRetourMethode( int idxClasse, int idxMethode, String typeRetour )
 	{
@@ -323,16 +301,13 @@ public class Controleur
 		return this.projet.getTypeRetourMethode( idxClasse, idxMethode );
 	}
 
-
 	// ----------------------------------- //
 	// Modification de la classe Parametre //
-
 
 	public void addParametreMethode( int idxClasse, int idxMethode )
 	{
 		this.projet.addParametreMethode( idxClasse, idxMethode );
 	}
-
 
 	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxParametre, String nomParametre )
 	{
@@ -344,7 +319,6 @@ public class Controleur
 		return this.projet.getNomParametreMethode( idxClasse, idxMethode, idxParametre );
 	}
 
-
 	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxParametre, String typeParametre )
 	{
 		this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxParametre, typeParametre );
@@ -355,16 +329,13 @@ public class Controleur
 		return this.projet.getTypeParametreMethode( idxClasse, idxMethode, idxParametre );
 	}
 
-
 	// ---------------------------------- //
 	// Modification de la classe Varaible //
-
 
 	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
 	{
 		this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
 	}
-
 
 	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
 	{
@@ -376,7 +347,6 @@ public class Controleur
 		return this.projet.getNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable );
 	}
 
-
 	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
 	{
 		this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
@@ -387,16 +357,13 @@ public class Controleur
 		return this.projet.getTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable );
 	}
 
-
 	// ---------------------------------- //
 	// Modification de la classe Variable //
-
 
 	public void addVariableMethode( int idxClasse, int idxMethode )
 	{
 		this.projet.addVariableMethode( idxClasse, idxMethode );
 	}
-
 
 	public void setNomVariableMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
 	{
@@ -407,7 +374,6 @@ public class Controleur
 	{
 		return this.projet.getNomVariableMethode( idxClasse, idxMethode, idxVariable );
 	}
-
 
 	public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
 	{
@@ -423,12 +389,10 @@ public class Controleur
 	// Modification de la classe Attribut //
 	// ---------------------------------- //
 
-
 	public void addAttribut( int idxClasse )
 	{
 		this.projet.addAttribut( idxClasse );
 	}
-
 
 	public void setVisibiliteAttribut( int idxClasse, int idxAttribut, char visibilite )
 	{
@@ -440,7 +404,6 @@ public class Controleur
 		return this.projet.getVisibiliteAttribut( idxClasse, idxAttribut );
 	}
 
-
 	public void setPorteeAttribut( int idxClasse, int idxAttribut, Portee portee )
 	{
 		this.projet.setPorteeAttribut( idxClasse, idxAttribut, portee );
@@ -451,7 +414,6 @@ public class Controleur
 		return this.projet.getPorteeAttribut( idxClasse, idxAttribut );
 	}
 
-
 	public void setMultipliciteAttribut( int idxClasse, int idxAttribut, String multiplicite )
 	{
 		this.projet.setMultipliciteAttribut( idxClasse, idxAttribut, multiplicite );
@@ -461,7 +423,6 @@ public class Controleur
 	{
 		return this.projet.getMultipliciteAttribut( idxClasse, idxAttribut );
 	}
-
 
 	public void setNomAttribut( int idxClasse, int idxAttribut, String nomAttribut )
 	{

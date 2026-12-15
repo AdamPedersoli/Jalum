@@ -42,9 +42,9 @@ public class Frame extends JFrame
 		this.setBackground( Color.WHITE );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 
-		PanelMenuBar panelMenuBar;
-		PanelConfiguration panelConfiguration;
-		PanelInformation panelInformation;
+		PanelMenuBar		panelMenuBar;
+		PanelConfiguration	panelConfiguration;
+		PanelInformation	panelInformation;
 
 		for ( int cpt = 0 ; cpt < this.getSizeClasse() ; cpt++ )
 			this.lstPanelConfiguration.add( new PanelConfiguration( this ) );
@@ -52,18 +52,12 @@ public class Frame extends JFrame
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		panelMenuBar = new PanelMenuBar( this );
-		panelConfiguration = new PanelConfiguration( this );
-		panelInformation = new PanelInformation( this );
-		this.panelVision = new PanelVision( this );
+		panelMenuBar		= new PanelMenuBar( this );
+		panelConfiguration	= new PanelConfiguration( this );
+		this.lstPanelConfiguration.add( panelConfiguration );
 
-		/*-------------------------------*/
-		// Positionnement des composants //
-		/*-------------------------------*/
-		this.add( panelMenuBar, BorderLayout.NORTH );
-		this.add( panelConfiguration, BorderLayout.EAST );
-		this.add( this.panelVision, BorderLayout.CENTER );
-		this.add( panelInformation, BorderLayout.WEST );
+		panelInformation	= new PanelInformation( this );
+		this.panelVision	= new PanelVision( this );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -237,6 +231,18 @@ public class Frame extends JFrame
         flux.write(texte.getBytes(StandardCharsets.US_ASCII));
     }
 
+	public void enregistrer()
+	{
+		this.ctrl.enregistrer();
+	}
+
+
+	public void enregistrerSous( File path )
+	{
+		this.ctrl.enregistrerSous( path );
+	}
+
+
 	private int getIdxClasse( PanelConfiguration panelConfig )
 	{
 		return lstPanelConfiguration.indexOf( panelConfig );
@@ -309,6 +315,12 @@ public class Frame extends JFrame
 	// Modification de la classe Parametre //
 
 
+	public void addParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur )
+	{
+		this.ctrl.addParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur );
+	}
+
+
 	public void setNomParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String nomParametre )
 	{
 		this.ctrl.setNomParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, nomParametre );
@@ -376,6 +388,12 @@ public class Frame extends JFrame
 	// Modification de la classe Parametre //
 
 
+	public void addParametreMethode( PanelConfiguration panelConfig, int idxMethode )
+	{
+		this.ctrl.addParametreMethode( this.getIdxClasse( panelConfig ), idxMethode );
+	}
+
+
 	public void setNomParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String nomParametre )
 	{
 		this.ctrl.setNomParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, nomParametre );
@@ -427,8 +445,26 @@ public class Frame extends JFrame
 	// --------------------------------------- //
 
 
-	public void setNomParametreConstanteEnum( PanelConfiguration panelConfig, int idxParametre, String nomParametre )
+	public void addConstanteEnum( PanelConfiguration panelConfig )
 	{
-		this.ctrl.setNomParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxParametre, nomParametre );
+		this.ctrl.addConstanteEnum( this.getIdxClasse( panelConfig ) );
+	}
+
+
+	public void setNomConstanteEnum( PanelConfiguration panelConfig, int idxConstante, String nomConstante )
+	{
+		this.ctrl.setNomConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante, nomConstante );
+	}
+
+
+	public void addParametreConstanteEnum( PanelConfiguration panelConfig, int idxConstante )
+	{
+		this.ctrl.addParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante );
+	}
+
+
+	public void setNomParametreConstanteEnum( PanelConfiguration panelConfig, int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.ctrl.setNomParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante, idxParametre, nomParametre );
 	}
 }

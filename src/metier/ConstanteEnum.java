@@ -49,7 +49,21 @@ public class ConstanteEnum
 		this.lstNomVariable.set( idxType, type );
 	}
 
-	public String getType( int idxType )
+	public void addParametre()
+	{
+		this.lstNomVariable.add( "" );
+	}
+
+
+	public void setNomParametre( int idxParametre, String nomParametre )
+	{
+		if ( nomParametre == null )
+			return;
+		this.lstNomVariable.set( idxParametre, nomParametre );
+	}
+
+
+	public String getNom()
 	{
 		return this.lstNomVariable.get( idxType );
 	}

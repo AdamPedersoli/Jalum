@@ -40,6 +40,7 @@ public class Classe
 		this.posX				= posX;
 		this.posY				= posY;
 
+
 		this.proprietes			= proprietes ;
 		this.visibilite			= visibilite;
 		this.stereotypes		= stereotypes;
@@ -697,6 +698,7 @@ public class Classe
 	{
 		this.lstConstantesEnum.get( idxConstante ).setNomParametre( idxParametre, nomParametre );
 	}
+
 
 	public String getNomParametreConstanteEnum( int idxConstante, int idxParametre )
 	{

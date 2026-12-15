@@ -13,6 +13,7 @@ import org.jdom2.output.XMLOutputter;
 
 import src.metier.Attribut;
 import src.metier.Classe;
+import src.metier.Constante;
 import src.metier.ConstanteEnum;
 import src.metier.Constructeur;
 import src.metier.Methode;
@@ -82,6 +83,7 @@ public class EcritureXML
 			if ( !classe.getLstConstantesEnum().isEmpty() )
 			{
 				Element elemConstantesEnum = new Element( "constantesEnum" );
+
 				for ( ConstanteEnum constante : classe.getLstConstantesEnum() )
 					elemConstantesEnum.addContent( this.ecrireConstanteEnum( constante ) );
 
@@ -100,9 +102,9 @@ public class EcritureXML
 			if ( !classe.getLstConstructeur().isEmpty() )
 			{
 				Element elemConstructeur = new Element( "constructeurs" );
+
 				for ( Constructeur constructeur : classe.getLstConstructeur() )
 					elemConstructeur.addContent( this.ecrireConstructeur( constructeur ) );
-
 				elemClasse.addContent( elemConstructeur );
 			}
 
@@ -111,45 +113,39 @@ public class EcritureXML
 				Element elemMethodes = new Element( "methodes" );
 				for ( Methode methode : classe.getLstMethodes() )
 					elemMethodes.addContent( this.ecrireMethode( methode ) );
-
 				elemClasse.addContent( elemMethodes );
-			}
-
-			if ( classe.getProprietes() != null && !classe.getProprietes().isEmpty() )
-			{
-				Element elemProprietes = new Element( "proprietes" );
-				for ( String propriete : classe.getProprietes() )
-					elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-				elemClasse.addContent( elemProprietes );
-			}
-
-			if ( classe.getStereotypes() != null && !classe.getStereotypes().isEmpty() )
-			{
-				Element elemStereotypes = new Element( "stereotypes" );
-				for ( String stereotype : classe.getStereotypes() )
-					elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-				elemClasse.addContent( elemStereotypes );
 			}
 
 			racine.addContent( elemClasse );
 		}
+
 	}
 
 
 	private Element ecrireClasse( Classe classe )
 	{
+		if ( classe == null )
+		{
+			return null;
+		}
+
 		Element elemClasse = new Element( "classe" );
 
-		if ( classe.getVisibilite() != null )
-			elemClasse.setAttribute( "visibilite", String.valueOf( classe.getVisibilite().getVisibilite() ) );
+		if ( classe.estStatique() )
+			elemClasse.setAttribute( "statique", "true" );
+
+		if ( classe.estAbstraite() )
+			elemClasse.setAttribute( "abstraite", "true" );
+		else if ( classe.estConstante() )
+			elemClasse.setAttribute( "constante", "true" );
 
 		Element elemPosition = new Element( "position" );
 		elemPosition.addContent( new Element( "x" ).setText( String.valueOf( classe.getPosX() ) ) );
 		elemPosition.addContent( new Element( "y" ).setText( String.valueOf( classe.getPosY() ) ) );
-		elemClasse.addContent( elemPosition );
 
+		elemClasse.addContent( elemPosition );
+		elemClasse.addContent( new Element( "visibilite" ).setText( String.valueOf( classe.getVisibilite().getVisibilite() ) ) );
+		elemClasse.addContent( new Element( "declaration" ).setText( classe.getDeclaration().getDeclaration() ) );
 		elemClasse.addContent( new Element( "nomClasse" ).setText( classe.getNom() ) );
 
 		return elemClasse;
@@ -159,7 +155,9 @@ public class EcritureXML
 	private Element ecrireSoustypage( Classe classe, String type )
 	{
 		Element elemSoustypage = new Element( type );
+
 		elemSoustypage.setText( classe.getNom() );
+
 		return elemSoustypage;
 	}
 
@@ -185,40 +183,21 @@ public class EcritureXML
 	{
 		Element elemAttribut = new Element( "attribut" );
 
-		if ( attribut.getVisibilite() != null )
-			elemAttribut.setAttribute( "visibilite", String.valueOf( attribut.getVisibilite().getVisibilite() ) );
+		if ( attribut.estStatic() )
+			elemAttribut.setAttribute( "statique", "true" );
 
-		if ( attribut.getPortee() != null )
-			elemAttribut.setAttribute( "portee", attribut.getPortee().getPortee() );
+		elemAttribut.addContent( new Element( "visibilite" ).setText( String.valueOf( attribut.getVisibilite().getVisibilite() ) ) );
+		elemAttribut.addContent( new Element( "type" ).setText( attribut.getVariable().getType() ) );
+		elemAttribut.addContent( new Element( "nomAttribut" ).setText( attribut.getVariable().getNom() ) );
 
-		if ( attribut.getMultiplicite() != null && !attribut.getMultiplicite().isBlank() )
-			elemAttribut.setAttribute( "multiplicite", attribut.getMultiplicite() );
-
-		elemAttribut.addContent( new Element( "type" ).setText( attribut.getType() ) );
-		elemAttribut.addContent( new Element( "nomAttribut" ).setText( attribut.getNom() ) );
-
-		if ( attribut.getValeur() != null && !attribut.getValeur().isBlank() )
-			elemAttribut.addContent( new Element( "valeurConstanteEnum" ).setText( attribut.getValeur() ) );
-
-		if ( attribut.getProprietes() != null && !attribut.getProprietes().isEmpty() )
+		if ( attribut.getVariable() instanceof Constante constante )
 		{
-			Element elemProprietes = new Element( "proprietes" );
-			for ( String propriete : attribut.getProprietes() )
-				elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-			elemAttribut.addContent( elemProprietes );
-		}
-
-		if ( attribut.getStereotypes() != null && !attribut.getStereotypes().isEmpty() )
-		{
-			Element elemStereotypes = new Element( "stereotypes" );
-			for ( String stereotype : attribut.getStereotypes() )
-				elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-			elemAttribut.addContent( elemStereotypes );
+			elemAttribut.setAttribute( "constante", "true" );
+			elemAttribut.addContent( new Element( "valeurConstanteEnum" ).setText( constante.getValeur() ) );
 		}
 
 		return elemAttribut;
+
 	}
 
 
@@ -226,8 +205,7 @@ public class EcritureXML
 	{
 		Element elemConstructeur = new Element( "constructeur" );
 
-		if ( constructeur.getVisibilite() != null )
-			elemConstructeur.setAttribute( "visibilite", String.valueOf( constructeur.getVisibilite().getVisibilite() ) );
+		elemConstructeur.addContent( new Element( "visibilite" ).setText( String.valueOf( constructeur.getVisibilite().getVisibilite() ) ) );
 
 		if ( !constructeur.getLstVariables().isEmpty() )
 		{
@@ -243,37 +221,33 @@ public class EcritureXML
 	{
 		Element elemMethode = new Element( "methode" );
 
-		if ( methode.getVisibilite() != null )
-			elemMethode.setAttribute( "visibilite", String.valueOf( methode.getVisibilite().getVisibilite() ) );
+		if ( methode.estAbstraite() )
+		{
+			elemMethode.setAttribute( "abstraite", "true" );
+		} else
+		{
+			if ( methode.estStatique() )
+			{
+				elemMethode.setAttribute( "statique", "true" );
+			}
+			if ( methode.estSynchro() )
+			{
+				elemMethode.setAttribute( "synchronise", "true" );
+			}
+			if ( methode.estConstante() )
+			{
+				elemMethode.setAttribute( "constante", "true" );
+			}
+		}
 
-		if ( methode.getPortee() != null )
-			elemMethode.setAttribute( "portee", methode.getPortee().getPortee() );
-
+		elemMethode.addContent( new Element( "visibilite" ).setText( String.valueOf( methode.getVisibilite().getVisibilite() ) ) );
 		elemMethode.addContent( new Element( "typeRetour" ).setText( methode.getTypeRetour() ) );
 		elemMethode.addContent( new Element( "nomMethode" ).setText( methode.getNom() ) );
 
-		if ( methode.getLstVariables() != null && !methode.getLstVariables().isEmpty() )
+		if ( !methode.getLstVariables().isEmpty() )
 		{
 			Element elemParametres = this.ecrireParametres( methode.getLstVariables() );
 			elemMethode.addContent( elemParametres );
-		}
-
-		if ( methode.getProprietes() != null && !methode.getProprietes().isEmpty() )
-		{
-			Element elemProprietes = new Element( "proprietes" );
-			for ( String propriete : methode.getProprietes() )
-				elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-			elemMethode.addContent( elemProprietes );
-		}
-
-		if ( methode.getStereotypes() != null && !methode.getStereotypes().isEmpty() )
-		{
-			Element elemStereotypes = new Element( "stereotypes" );
-			for ( String stereotype : methode.getStereotypes() )
-				elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-			elemMethode.addContent( elemStereotypes );
 		}
 
 		return elemMethode;
@@ -292,6 +266,7 @@ public class EcritureXML
 			elemParamatre.addContent( new Element( "nomParametre" ).setText( variable.getNom() ) );
 
 			elemParamatres.addContent( elemParamatre );
+
 		}
 
 		return elemParamatres;

@@ -1,7 +1,7 @@
-
 package src.ihm.configuration.membre.panelMembre;
 
 import java.awt.event.ActionEvent;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.membre.btnTitre.BtnTitreParametre;
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationConstanteEnum;
@@ -11,68 +11,70 @@ public class PanelParametreConstanteEnum extends PanelMembre
 {
     private PanelConfigurationConstanteEnum panelConfigurationConstanteEnum;
 
-    public PanelParametreConstanteEnum( PanelConfigurationConstanteEnum panelConfigurationConstanteEnum )
+    public PanelParametreConstanteEnum(PanelConfigurationConstanteEnum panelConfigurationConstanteEnum)
     {
         super( null );
-        this.setPanelMembres( new PanelParametresConstanteEnum(this) );
+        this.setPanelMembres( new PanelParametresConstanteEnum( this ) );
 
         this.panelConfigurationConstanteEnum = panelConfigurationConstanteEnum;
 
-        this.btnTitreMembre = new BtnTitreParametre();
+        this.btnTitreMembre                  = new BtnTitreParametre();
 
-        StyleOutils.removeStyleBtn(this.btnTitreMembre);
-        this.btnAddMembre.setText("+ Ajouter un paramètre");
+        StyleOutils.removeStyleBtn( this.btnTitreMembre );
+        this.btnAddMembre.setText( "+ Ajouter un paramètre" );
 
-        this.add(this.btnTitreMembre, 0);
+        this.add( this.btnTitreMembre, 0 );
 
-        this.btnTitreMembre.addActionListener(this);
+        this.btnTitreMembre.addActionListener( this );
 
-        this.setAttributsVisible(false);
+        this.setAttributsVisible( false );
     }
 
+
     @Override
-    public void actionPerformed(ActionEvent e)
+    public void actionPerformed( ActionEvent e )
     {
-        if (e.getSource() == this.btnAddMembre)
+        if ( e.getSource() == this.btnAddMembre )
         {
-            ( ( PanelParametresConstanteEnum ) super.panelMembres ).addPanelConfigurationParametre();
+            ((PanelParametresConstanteEnum) super.panelMembres).addPanelConfigurationParametre();
+            this.panelConfigurationConstanteEnum.addParametreConstanteEnum();
 
             this.setAttributsVisible( true );
-        }
-        else if (e.getSource() == this.btnTitreMembre)
+        } else if ( e.getSource() == this.btnTitreMembre )
         {
-            this.setAttributsVisible(!this.estActif);
+            this.setAttributsVisible( !this.estActif );
         }
     }
 
+
     @Override
-    public void setAttributsVisible(boolean estVisible)
+    public void setAttributsVisible( boolean estVisible )
     {
         this.estActif = estVisible;
 
-        if (estVisible)
+        if ( estVisible )
         {
-            if (this.spMembres.getParent() != this)
-                this.add(this.spMembres, 1);
+            if ( this.spMembres.getParent() != this )
+                this.add( this.spMembres, 1 );
 
-            super.setHauteur(150);
+            super.setHauteur( 150 );
 
             this.btnTitreMembre.setIconFlecheBas();
-        }
-        else
+        } else
         {
-            this.remove(this.spMembres);
+            this.remove( this.spMembres );
 
-            super.setHauteur(70);
+            super.setHauteur( 70 );
 
             this.btnTitreMembre.setIconFlecheGauche();
         }
 
-        this.setAlignmentX(CENTER_ALIGNMENT);
+        this.setAlignmentX( CENTER_ALIGNMENT );
 
         this.revalidate();
         this.repaint();
     }
+
 
     public void setNomParametreConstanteEnum( int idxParametre, String nomParametre )
     {

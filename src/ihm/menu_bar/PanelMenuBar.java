@@ -41,18 +41,15 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 		this.btnExporter = new BtnMenuBar( "Enregistrer Sous" );
 
+
+		/*-------------------------------*/
+		// Positionnement des composants //
+		/*-------------------------------*/
 		this.add( this.btnImporter );
 		this.add( this.btnEnregistrer );
 		this.add( this.btnEnregistrerSous );
 		this.add( this.btnExporter );
 
-		/*-------------------------------*/
-		// Positionnement des composants //
-		/*-------------------------------*/
-		this.add( btnImporter );
-		this.add( btnEnregistrer );
-		this.add( btnEnregistrerSous );
-		this.add( btnExporter );
 
 
 		/*---------------------------*/
