@@ -1,13 +1,12 @@
 package src.ihm.vision;
 
-import javax.swing.BorderFactory;
-import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
 
+import java.awt.Rectangle;
+import java.util.ArrayList;
 import java.util.List;
-
-import static src.ihm.vision.ConstantesVision.*;
 
 public class Bloc
 {
@@ -19,6 +18,10 @@ public class Bloc
     private List<String> lstConstructeurs;
     private List<String> lstMethodes;
 
+    private JPanel             enTete;
+    private List<Compartiment> lstCompartiments;
+    private List<Zone>         lstZones;
+
     private JPanel panel;
     private int    x;
     private int    y;
@@ -27,9 +30,29 @@ public class Bloc
 
     public Bloc( JPanel panel )
     {
+        this.initEtat();
+
         this.panel   = panel;
         this.largeur = this.panel.getPreferredSize().width;
         this.hauteur = this.panel.getPreferredSize().height;
+    }
+
+    public Bloc( JPanel enTete, List<List<JLabel>> lstGroupes )
+    {
+        this.initEtat();
+
+        this.enTete = enTete;
+        this.panel  = FabriqueBloc.creerPanelBloc();
+
+        for ( List<JLabel> lstLbl : lstGroupes )
+            this.lstCompartiments.add( new Compartiment( lstLbl ) );
+
+        this.reconstruire();
+    }
+
+    public Bloc( JPanel enTete, List<JLabel> lstLblAttributs, List<JLabel> lstLblMethodes )
+    {
+        this( enTete, Bloc.groupes( lstLblAttributs, lstLblMethodes ) );
     }
 
     public Bloc( String       nom,
@@ -40,6 +63,10 @@ public class Bloc
                  List<String> lstConstructeurs,
                  List<String> lstMethodes )
     {
+        this( FabriqueBloc.creerEnTete( stereotype, nom, estAbstraite ),
+              Bloc.creerLibelles( lstConstantes,    lstAttributs ),
+              Bloc.creerLibelles( lstConstructeurs, lstMethodes  ) );
+
         this.nom              = nom;
         this.stereotype       = stereotype;
         this.estAbstraite     = estAbstraite;
@@ -47,25 +74,41 @@ public class Bloc
         this.lstAttributs     = lstAttributs;
         this.lstConstructeurs = lstConstructeurs;
         this.lstMethodes      = lstMethodes;
+    }
 
-        this.panel = new JPanel();
-        this.panel.setBorder( BorderFactory.createLineBorder( COULEUR_TRAIT ) );
-        this.panel.setBackground( COULEUR_BLOC );
-        this.panel.setLayout( new BoxLayout( this.panel, BoxLayout.Y_AXIS ) );
+    private void initEtat()
+    {
+        this.lstCompartiments = new ArrayList<Compartiment>();
+        this.lstZones         = new ArrayList<Zone>();
+    }
 
-        this.panel.add( new JLabel( nom ) );
+    @SafeVarargs
+    private static List<List<JLabel>> groupes( List<JLabel>... lstLbl )
+    {
+        List<List<JLabel>> lstGroupes = new ArrayList<List<JLabel>>();
 
-        if ( lstConstantes != null )
-            for ( String s : lstConstantes )    this.panel.add( new JLabel( s ) );
-        if ( lstAttributs != null )
-            for ( String s : lstAttributs )     this.panel.add( new JLabel( s ) );
-        if ( lstConstructeurs != null )
-            for ( String s : lstConstructeurs ) this.panel.add( new JLabel( s ) );
-        if ( lstMethodes != null )
-            for ( String s : lstMethodes )      this.panel.add( new JLabel( s ) );
+        for ( List<JLabel> l : lstLbl )
+            lstGroupes.add( l );
 
-        this.largeur = this.panel.getPreferredSize().width;
-        this.hauteur = this.panel.getPreferredSize().height;
+        return lstGroupes;
+    }
+
+    private static List<JLabel> creerLibelles( List<String> lstPremiere, List<String> lstSeconde )
+    {
+        List<JLabel> lstLbl = new ArrayList<JLabel>();
+
+        if ( lstPremiere != null )
+            for ( String s : lstPremiere ) lstLbl.add( FabriqueBloc.creerLibelle( s ) );
+        if ( lstSeconde != null )
+            for ( String s : lstSeconde )  lstLbl.add( FabriqueBloc.creerLibelle( s ) );
+
+        return lstLbl;
+    }
+
+    public void ajouterCompartiment( List<JLabel> lstLbl )
+    {
+        this.lstCompartiments.add( new Compartiment( lstLbl ) );
+        this.rafraichir();
     }
 
     public JPanel getPanel()    { return this.panel;   }
@@ -85,5 +128,64 @@ public class Bloc
     {
         return px >= this.x && px <= this.x + this.largeur
             && py >= this.y && py <= this.y + this.hauteur;
+    }
+
+    public boolean estSurPoints( int px, int py )
+    {
+        return this.zoneEn( px, py ) != null;
+    }
+
+    public boolean basculer( int px, int py )
+    {
+        Zone zone = this.zoneEn( px, py );
+
+        if ( zone == null )
+            return false;
+
+        zone.executer();
+        this.rafraichir();
+
+        return true;
+    }
+
+    private void rafraichir()
+    {
+        this.reconstruire();
+        this.setPosition( this.x, this.y );
+    }
+
+    private Zone zoneEn( int px, int py )
+    {
+        if ( this.lstZones.isEmpty() || this.panel.getWidth() <= 0 )
+            return null;
+
+        int lx = px - this.x;
+        int ly = py - this.y;
+
+        for ( Zone zone : this.lstZones )
+        {
+            JLabel points = zone.getPoints();
+            Rectangle r = SwingUtilities.convertRectangle( points.getParent(),
+                                                           points.getBounds(),
+                                                           this.panel );
+            if ( r.contains( lx, ly ) )
+                return zone;
+        }
+
+        return null;
+    }
+
+    private void reconstruire()
+    {
+        this.lstZones.clear();
+        this.panel.removeAll();
+
+        this.panel.add( this.enTete );
+
+        for ( Compartiment comp : this.lstCompartiments )
+            this.panel.add( comp.construire( this.lstZones ) );
+
+        this.largeur = this.panel.getPreferredSize().width;
+        this.hauteur = this.panel.getPreferredSize().height;
     }
 }

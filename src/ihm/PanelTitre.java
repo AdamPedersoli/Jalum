@@ -1,5 +1,7 @@
 package src.ihm;
 
+import java.awt.Dimension;
+
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -19,7 +21,11 @@ public class PanelTitre extends JPanel
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
+
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 50 ) );
+
 		this.add( lblTitre );
+
 	}
 
 

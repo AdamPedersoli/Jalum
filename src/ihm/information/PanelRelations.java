@@ -4,9 +4,10 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import javax.swing.JPanel;
 import src.ihm.PanelTitre;
-import src.ihm.Relation;
 import src.ihm.StyleOutils;
 import src.ihm.information.membre.panelMembre.PanelRelation;
+
+import src.ihm.Relation;
 
 public class PanelRelations extends JPanel
 {
@@ -49,8 +50,11 @@ public class PanelRelations extends JPanel
 		this.panelOccurence.setOccurenceText( nbOccurence );
 	}
 
+
 	public Relation getRelation()
 	{
 		return this.panelRelation.getRelation();
 	}
+
+
 }

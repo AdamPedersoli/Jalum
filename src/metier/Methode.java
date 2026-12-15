@@ -69,6 +69,19 @@ public class Methode extends MembreClasse
 		this.typeRetour = typeRetour;
 	}
 
+
+	public List<String> getProprietes()
+	{
+		return this.proprietes;
+	}
+
+
+	public List<String> getStereotypes()
+	{
+		return this.stereotypes;
+	}
+
+
 	public String getTypeRetour()
 	{
 		return this.typeRetour;
@@ -113,11 +126,14 @@ public class Methode extends MembreClasse
 		this.stereotypes.set( idxStereotype, stereotype );
 	}
 
+<<<<<<< HEAD
 	public String getStereotypes( int idx )
 	{
 		return this.stereotypes.get( idx );
 	}
 
+=======
+>>>>>>> main
 
 	public void removeStereotype( String stereotype )
 	{

@@ -1,6 +1,7 @@
 package src.ihm.configuration.membre.btnMembre;
 
 import src.ihm.configuration.membre.panelConfiguration.PanelConfigurationMethode;
+import src.ihm.configuration.membre.panelMembres.PanelAttributs;
 import src.ihm.configuration.membre.panelMembres.PanelMethodes;
 
 public class BtnMethode extends BtnMembre
@@ -25,33 +26,45 @@ public class BtnMethode extends BtnMembre
 	}
 
 
-	public void setEstAbstraiteMethode( boolean estAbstraite )
-	{
-		((PanelMethodes) super.panelMembres).setEstAbstraiteMethode( this, estAbstraite );
-	}
-
-
-	public void setEstStatiqueMethode( boolean estStatique )
-	{
-		((PanelMethodes) super.panelMembres).setEstStatiqueMethode( this, estStatique );
-	}
-
-
-	public void setEstConstanteMethode( boolean estConstante )
-	{
-		((PanelMethodes) super.panelMembres).setEstConstanteMethode( this, estConstante );
-	}
-
-
-	public void setEstSyncroMethode( boolean estSyncro )
-	{
-		((PanelMethodes) super.panelMembres).setEstSyncroMethode( this, estSyncro );
-	}
-
-
 	public void setTypeRetourMethode( String typeRetour )
 	{
 		((PanelMethodes) super.panelMembres).setTypeRetourMethode( this, typeRetour );
+	}
+
+
+	public void addProprieteMethode( String propriete )
+	{
+		((PanelMethodes) super.panelMembres).addProprieteMethode( this, propriete );
+	}
+
+
+	public void setProprieteMethode( int idxPropriete, String propriete )
+	{
+		((PanelMethodes) super.panelMembres).setProprieteMethode( this, idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteMethode( String propriete )
+	{
+		((PanelMethodes) super.panelMembres).removeProprieteMethode( this, propriete );
+	}
+
+
+	public void addStereotypeMethode( String stereotype )
+	{
+		((PanelMethodes) super.panelMembres).addStereotypeMethode( this, stereotype );
+	}
+
+
+	public void setStereotypeMethode( int idxStereotype, String stereotype )
+	{
+		((PanelMethodes) super.panelMembres).setStereotypeMethode( this, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeMethode( String stereotype )
+	{
+		((PanelMethodes) super.panelMembres).removeStereotypeMethode( this, stereotype );
 	}
 
 	// ----------------------------------- //

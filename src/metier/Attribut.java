@@ -23,6 +23,7 @@ public class Attribut
 	public Attribut(Portee portee, Visibilite visibilite, Variable variable)
 	{
 		this( portee, visibilite, variable, null, null, new ArrayList<String>(), new ArrayList<String>() );
+<<<<<<< HEAD
 	}
 
 
@@ -71,28 +72,51 @@ public class Attribut
 	public Portee getPortee()
 	{
 		return this.portee;
+=======
+>>>>>>> main
 	}
 
 
-	public void setVisibilite( Visibilite visibilite )
+	public Attribut(Portee portee, Visibilite visibilite, Variable variable, String multiplicite, String valeur, List<String> proprietes,
+		List<String> stereotypes)
 	{
-		if ( visibilite == null )
-			return;
-		this.visibilite = visibilite;
+		this.portee			= portee;
+		this.visibilite		= visibilite;
+		this.variable		= variable;
+
+		this.multiplicite	= multiplicite;
+		this.valeur			= valeur;
+		this.proprietes		= proprietes;
+		this.stereotypes	= stereotypes;
 	}
 
 
+<<<<<<< HEAD
 	public void setVisibilite( char visibilite )
 	{
 		this.setVisibilite( Visibilite.getConstante( visibilite ) );
 	}
 
+=======
+	// ---------- //
+	// Accesseurs //
+	// ---------- //
+
+
+	public Portee getPortee()
+	{
+		return this.portee;
+	}
+
+
+>>>>>>> main
 	public Visibilite getVisibilite()
 	{
 		return this.visibilite;
 	}
 
 
+<<<<<<< HEAD
 	public void setVariable( Variable variable )
 	{
 		if ( variable == null )
@@ -100,17 +124,22 @@ public class Attribut
 		this.variable = variable;
 	}
 
+=======
+>>>>>>> main
 	public Variable getVariable()
 	{
 		return this.variable;
 	}
 
 
+<<<<<<< HEAD
 	public void setNom( String nom )
 	{
 		this.variable.setNom( nom );
 	}
 
+=======
+>>>>>>> main
 	public String getNom()
 	{
 		return this.variable.getNom();
@@ -128,14 +157,97 @@ public class Attribut
 	}
 
 
+<<<<<<< HEAD
 	public void setMultiplicite( String multiplicite )
 	{
 		this.multiplicite = multiplicite;
 	}
 
+=======
+>>>>>>> main
 	public String getMultiplicite()
 	{
 		return this.multiplicite;
+	}
+
+
+<<<<<<< HEAD
+	public void setValeur( String valeur )
+	{
+		this.valeur = valeur;
+	}
+
+=======
+>>>>>>> main
+	public String getValeur()
+	{
+		return this.valeur;
+	}
+
+
+<<<<<<< HEAD
+=======
+	public List<String> getProprietes()
+	{
+		return this.proprietes;
+	}
+
+
+	public List<String> getStereotypes()
+	{
+		return this.stereotypes;
+	}
+
+
+	// ------------- //
+	// Modificateurs //
+	// ------------- //
+
+
+	public void setPortee( Portee portee )
+	{
+		if ( portee != null )
+			this.portee = portee;
+	}
+
+
+	public void setVisibilite( Visibilite visibilite )
+	{
+		if ( visibilite == null )
+			return;
+		this.visibilite = visibilite;
+	}
+
+
+	public void setVisibilite( char visibilite )
+	{
+		this.setVisibilite( Visibilite.getConstante( visibilite ) );
+	}
+
+
+	public void setVariable( Variable variable )
+	{
+		if ( variable == null )
+			return;
+		this.variable = variable;
+	}
+
+
+	public void setNom( String nom )
+	{
+		this.variable.setNom( nom );
+	}
+
+
+	public void setType( String type )
+	{
+		this.variable.setParametre( type );
+	}
+
+
+	public void setMultiplicite( String multiplicite )
+	{
+		this.multiplicite = multiplicite;
 	}
 
 
@@ -144,12 +256,8 @@ public class Attribut
 		this.valeur = valeur;
 	}
 
-	public String getValeur()
-	{
-		return this.valeur;
-	}
 
-
+>>>>>>> main
 	public void addPropriete( String propriete )
 	{
 		if ( propriete == null || propriete.isBlank() || this.proprietes.contains( propriete ) )
@@ -163,11 +271,14 @@ public class Attribut
 		this.proprietes.set( idxPropriete, propriete );
 	}
 
+<<<<<<< HEAD
 	public String getProprietes( int idx )
 	{
 		return this.proprietes.get( idx );
 	}
 
+=======
+>>>>>>> main
 
 	public void removePropriete( String propriete )
 	{
@@ -188,11 +299,14 @@ public class Attribut
 		this.stereotypes.set( idxStereotype, stereotype );
 	}
 
+<<<<<<< HEAD
 	public String getStereotypes( int idx )
 	{
 		return this.stereotypes.get( idx );
 	}
 
+=======
+>>>>>>> main
 
 	public void removeStereotype( String stereotype )
 	{

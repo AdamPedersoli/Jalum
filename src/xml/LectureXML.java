@@ -24,7 +24,6 @@ import src.metier.Visibilite;
 public class LectureXML
 {
 	private SAXBuilder		sxb;
-	private XMLOutputter	xlo;
 	private List<Projet>	lstProjets;
 
 	public LectureXML()
@@ -68,7 +67,7 @@ public class LectureXML
 
 			if ( elemClasse.getChild( "constantesEnum" ) != null )
 				for ( Element elemConstanteEnum : elemClasse.getChild( "constantesEnum" ).getChildren( "constanteEnum" ) )
-					classe.addConstanteEnum( (this.scannerConstanteEnum( elemConstanteEnum )) );
+					classe.addConstanteEnum( this.scannerConstanteEnum( elemConstanteEnum ) );
 
 			if ( elemClasse.getChild( "attributs" ) != null )
 				for ( Element elemAttribut : elemClasse.getChild( "attributs" ).getChildren( "attribut" ) )
@@ -152,7 +151,6 @@ public class LectureXML
 			c = new Classe();
 			c.setNom( nomImpl );
 			projet.addClasse( c );
-
 		}
 
 		classe.addImplementation( c );
@@ -202,7 +200,6 @@ public class LectureXML
 		ArrayList<Variable> lstVariables = new ArrayList<Variable>();
 		if ( elem.getChild( "parametres" ) != null )
 			lstVariables = this.scannerParametre( elem );
-
 
 		Visibilite visibilite = this.scannerVisibilite( elem );
 
@@ -276,6 +273,4 @@ public class LectureXML
 				return c;
 		return null;
 	}
-
-
 }
