@@ -4,11 +4,11 @@ import src.ihm.Relation;
 
 public class Liaison
 {
-    private Bloc blocSource;
-    private Bloc blocCible;
+    private Bloc     blocSource;
+    private Bloc     blocCible;
     private Relation type;
-    private String multSource;
-    private String multCible;
+    private String   multSource;
+    private String   multCible;
 
     public Liaison(Bloc blocSource, Bloc blocCible, Relation type, String multSource, String multCible)
     {
@@ -44,4 +44,3 @@ public class Liaison
         return this.multCible;
     }
 }
-

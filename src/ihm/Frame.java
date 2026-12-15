@@ -96,6 +96,11 @@ public class Frame extends JFrame
 		this.panelVision.vider();
 	}
 
+	public void changerChoixLiaisons()
+	{
+    	this.panelVision.changerChoixLiaisons();
+	}
+
 
 	public void addClasse( String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )

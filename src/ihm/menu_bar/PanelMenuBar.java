@@ -16,6 +16,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 	private BtnMenuBar	btnImporter;
 	private BtnMenuBar	btnEnregistrer;
 	private BtnMenuBar	btnEnregistrerSous;
+	private BtnMenuBar  btnLiaison;
 
 
 	public PanelMenuBar(Frame frame)
@@ -32,24 +33,27 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.btnImporter = new BtnMenuBar( "Importer" );
-		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
-		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
+		this.btnImporter 		= new BtnMenuBar("Importer" );
+		this.btnEnregistrer 	= new BtnMenuBar("Enregistrer" );
+		this.btnEnregistrerSous = new BtnMenuBar("Enregistrer Sous");
+		this.btnLiaison			= new BtnMenuBar("Choix Liaison");
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		this.add( btnImporter );
-		this.add( btnEnregistrer );
-		this.add( btnEnregistrerSous );
+		this.add(btnImporter);
+		this.add(btnEnregistrer);
+		this.add(btnEnregistrerSous);
+		this.add(btnLiaison);
 
 
 		/*---------------------------*/
 		// Activation des composants //
 		/*---------------------------*/
-		this.btnImporter.addActionListener( this );
-		this.btnEnregistrer.addActionListener( this );
-		this.btnEnregistrerSous.addActionListener( this );
+		this.btnImporter.addActionListener(this);
+		this.btnEnregistrer.addActionListener(this);
+		this.btnEnregistrerSous.addActionListener(this);
+		this.btnLiaison.addActionListener(this);
 	}
 
 
@@ -79,6 +83,10 @@ public class PanelMenuBar extends JPanel implements ActionListener
 
 			if ( resultat == JFileChooser.APPROVE_OPTION )
 				this.frame.enregistrerSous( selecteur.getSelectedFile() );
+		}
+		if ( e.getSource() == this.btnLiaison )
+		{
+			this.frame.changerChoixLiaisons();
 		}
 	}
 
