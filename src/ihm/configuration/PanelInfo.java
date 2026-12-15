@@ -1,14 +1,22 @@
 package src.ihm.configuration;
 
-import java.awt.*;
-import java.awt.event.*;
-import javax.swing.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BoxLayout;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
 import src.metier.Visibilite;
 
-public class PanelInfo extends JPanel implements ActionListener
+public class PanelInfo extends JPanel implements ActionListener, GestionTag
 {
 	private PanelConfiguration		panelConfiguration;
 
@@ -21,21 +29,21 @@ public class PanelInfo extends JPanel implements ActionListener
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
-		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 
-		/*-------------------------*/
-		// Creation des composants //
-		/*-------------------------*/
 		JPanel panelNom = new JPanel( new BorderLayout() );
 		StyleOutils.setBackground( panelNom, null );
+		panelNom.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+
 		JLabel lblNom = new JLabel( "Nom" );
 		this.txtNom = StyleOutils.getTxt();
-		StyleOutils.addSyleTxt( txtNom );
-		txtNom.setText( "Commande" );
-		panelNom.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+		StyleOutils.addSyleTxt( this.txtNom );
+
+		///////////////////////////////////
 
 		JPanel panelVisibilite = new JPanel( new BorderLayout() );
 		StyleOutils.setBackground( panelVisibilite, null );
+		panelVisibilite.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+
 		JLabel lblVisibilite = new JLabel( "Visibilité" );
 
 		this.cmbVisibilite = StyleOutils.getCombo();
@@ -45,57 +53,14 @@ public class PanelInfo extends JPanel implements ActionListener
 		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE ) );
 		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
 		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE ) );
-		panelVisibilite.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
 
-		PanelChampTags panelStereotypes = new PanelChampTags( "Stéréotype", new GestionTag()
-		{
-			@Override
-			public void addTag( String tag )
-			{
-				panelConfiguration.addStereotypeClasse( tag );
-			}
+		///////////////////////////////////
 
+		PanelChampTags panelStereotypes = new PanelChampTags( "stereotype", "Stéréotype", this, this.txtNom.getPreferredSize() );
+		PanelChampTags panelProprietes = new PanelChampTags( "propriete", "Propriété", this, this.txtNom.getPreferredSize() );
 
-			@Override
-			public void setTag( int idxTag, String tag )
-			{
-				panelConfiguration.setStereotypeClasse( idxTag, tag );
-			}
+		///////////////////////////////////
 
-
-			@Override
-			public void removeTag( String tag )
-			{
-				panelConfiguration.removeStereotypeClasse( tag );
-			}
-		}, this.txtNom.getPreferredSize() );
-
-		PanelChampTags panelProprietes = new PanelChampTags( "Propriété", new GestionTag()
-		{
-			@Override
-			public void addTag( String tag )
-			{
-				panelConfiguration.addProprieteClasse( tag );
-			}
-
-
-			@Override
-			public void setTag( int idxTag, String tag )
-			{
-				panelConfiguration.setProprieteClasse( idxTag, tag );
-			}
-
-
-			@Override
-			public void removeTag( String tag )
-			{
-				panelConfiguration.removeProprieteClasse( tag );
-			}
-		}, this.txtNom.getPreferredSize() );
-
-		/*-------------------------------*/
-		// Positionnement des composants //
-		/*-------------------------------*/
 		panelNom.add( lblNom, BorderLayout.WEST );
 		panelNom.add( this.txtNom, BorderLayout.EAST );
 
@@ -107,9 +72,6 @@ public class PanelInfo extends JPanel implements ActionListener
 		this.add( panelStereotypes );
 		this.add( panelProprietes );
 
-		/*---------------------------*/
-		// Activation des composants //
-		/*---------------------------*/
 		this.txtNom.addActionListener( this );
 		this.cmbVisibilite.addActionListener( this );
 	}
@@ -120,8 +82,37 @@ public class PanelInfo extends JPanel implements ActionListener
 	{
 		if ( e.getSource() == this.txtNom )
 			this.panelConfiguration.setNomClasse( this.txtNom.getText() );
-
 		if ( e.getSource() == this.cmbVisibilite )
-			this.panelConfiguration.setVisibiliteDeclaration( ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
+			this.panelConfiguration.setVisibiliteDeclaration( ((PanelChoixVisibilite) cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
+	}
+
+
+	@Override
+	public void addTag( String type, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.panelConfiguration.addStereotypeClasse( tag );
+		else
+			this.panelConfiguration.addProprieteClasse( tag );
+	}
+
+
+	@Override
+	public void setTag( String type, int idxTag, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.panelConfiguration.setStereotypeClasse( idxTag, tag );
+		else
+			this.panelConfiguration.setProprieteClasse( idxTag, tag );
+	}
+
+
+	@Override
+	public void removeTag( String type, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.panelConfiguration.removeStereotypeClasse( tag );
+		else
+			this.panelConfiguration.removeProprieteClasse( tag );
 	}
 }

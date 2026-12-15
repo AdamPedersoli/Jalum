@@ -18,7 +18,7 @@ import src.ihm.configuration.choix.PanelChoixVisibilite;
 import src.ihm.configuration.membre.btnMembre.BtnAttribut;
 import src.metier.Visibilite;
 
-public class PanelConfigurationAttribut extends PanelConfigurationMembre implements ActionListener
+public class PanelConfigurationAttribut extends PanelConfigurationMembre implements ActionListener, GestionTag
 {
 	private BtnAttribut				btnAttribut;
 
@@ -63,51 +63,8 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre impleme
 
 		///////////////////////////////////
 
-		PanelChampTags panelStereotypes = new PanelChampTags( "Stéréotype", new GestionTag()
-		{
-			@Override
-			public void addTag( String tag )
-			{
-				btnAttribut.addStereotypeAttribut( tag );
-			}
-
-
-			@Override
-			public void setTag( int idxTag, String tag )
-			{
-				btnAttribut.setStereotypeAttribut( idxTag, tag );
-			}
-
-
-			@Override
-			public void removeTag( String tag )
-			{
-				btnAttribut.removeStereotypeAttribut( tag );
-			}
-		}, this.txtNom.getPreferredSize() );
-
-		PanelChampTags panelProprietes = new PanelChampTags( "Propriété", new GestionTag()
-		{
-			@Override
-			public void addTag( String tag )
-			{
-				btnAttribut.addProprieteAttribut( tag );
-			}
-
-
-			@Override
-			public void setTag( int idxTag, String tag )
-			{
-				btnAttribut.setProprieteAttribut( idxTag, tag );
-			}
-
-
-			@Override
-			public void removeTag( String tag )
-			{
-				btnAttribut.removeProprieteAttribut( tag );
-			}
-		}, this.txtNom.getPreferredSize() );
+		PanelChampTags panelStereotypes = new PanelChampTags( "stereotype", "Stéréotype", this, this.txtNom.getPreferredSize() );
+		PanelChampTags panelProprietes = new PanelChampTags( "propriete", "Propriété", this, this.txtNom.getPreferredSize() );
 
 		///////////////////////////////////
 
@@ -132,6 +89,7 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre impleme
 	}
 
 
+	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.txtNom )
@@ -140,5 +98,35 @@ public class PanelConfigurationAttribut extends PanelConfigurationMembre impleme
 			this.btnAttribut.setTypeAttribut( this.txtType.getText() );
 		if ( e.getSource() == this.cmbVisibilite )
 			this.btnAttribut.setVisibiliteAttribut( ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
+	}
+
+
+	@Override
+	public void addTag( String type, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.btnAttribut.addStereotypeAttribut( tag );
+		else
+			this.btnAttribut.addProprieteAttribut( tag );
+	}
+
+
+	@Override
+	public void setTag( String type, int idxTag, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.btnAttribut.setStereotypeAttribut( idxTag, tag );
+		else
+			this.btnAttribut.setProprieteAttribut( idxTag, tag );
+	}
+
+
+	@Override
+	public void removeTag( String type, String tag )
+	{
+		if ( type.equals( "stereotype" ) )
+			this.btnAttribut.removeStereotypeAttribut( tag );
+		else
+			this.btnAttribut.removeProprieteAttribut( tag );
 	}
 }
