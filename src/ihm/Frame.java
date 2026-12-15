@@ -2,6 +2,8 @@ package src.ihm;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -10,7 +12,6 @@ import javax.swing.JFrame;
 import javax.swing.JScrollPane;
 
 import src.Controleur;
-import src.ihm.classe.BtnClasse;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
 import src.ihm.menu_bar.PanelMenuBar;
@@ -21,41 +22,41 @@ public class Frame extends JFrame
 	private Controleur					ctrl;
 	private PanelVision					panelVision;
 
-	private List<BtnClasse>				lstBtnClasse;
 	private List<PanelConfiguration>	lstPanelConfiguration;
 
 	public Frame(Controleur ctrl)
 	{
-		this.ctrl					= ctrl;
-		this.lstBtnClasse			= new ArrayList<BtnClasse>();
-		this.lstPanelConfiguration	= new ArrayList<PanelConfiguration>();
+		this.ctrl = ctrl;
+		this.lstPanelConfiguration = new ArrayList<PanelConfiguration>();
 
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
+		this.setMinimumSize( Toolkit.getDefaultToolkit().getScreenSize() );
 
-		PanelMenuBar		panelMenuBar;
-		PanelConfiguration	panelConfiguration;
-		PanelInformation	panelInformation;
-		JScrollPane			scrollPane;
+		PanelMenuBar panelMenuBar;
+		PanelConfiguration panelConfiguration;
+		PanelInformation panelInformation;
+		JScrollPane scrollPane;
 
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		panelMenuBar		= new PanelMenuBar( this );
-		panelConfiguration	= new PanelConfiguration( this );
+		panelMenuBar = new PanelMenuBar( this );
+		panelConfiguration = new PanelConfiguration( this );
 		this.lstPanelConfiguration.add( panelConfiguration );
 
-		panelInformation	= new PanelInformation( this );
-		this.panelVision	= new PanelVision( this );
+		panelInformation = new PanelInformation( this );
+		this.panelVision = new PanelVision( this );
 
-		scrollPane			= new JScrollPane(this.panelVision);
-		scrollPane.setBorder(null);
-
+		scrollPane = new JScrollPane( this.panelVision );
+		scrollPane.setBorder( null );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
+		panelConfiguration.setPreferredSize( new Dimension( 350, 0 ) );
+
 		this.add( panelMenuBar, BorderLayout.NORTH );
 		this.add( panelConfiguration, BorderLayout.EAST );
 		this.add( scrollPane, BorderLayout.CENTER );
@@ -113,15 +114,45 @@ public class Frame extends JFrame
 	}
 
 
-	public void setDeclarationClasse( PanelConfiguration panelConfig, String nomDeclaration )
-	{
-		this.ctrl.setDeclarationClasse( this.getIdxClasse( panelConfig ), nomDeclaration );
-	}
-
-
 	public void setVisibiliteClasse( PanelConfiguration panelConfig, char visibilite )
 	{
 		this.ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
+	}
+
+
+	public void addProprieteClasse( PanelConfiguration panelConfig, String propriete )
+	{
+		this.ctrl.addProprieteClasse( this.getIdxClasse( panelConfig ), propriete );
+	}
+
+
+	public void setProprieteClasse( PanelConfiguration panelConfig, int idxPropriete, String propriete )
+	{
+		this.ctrl.setProprieteClasse( this.getIdxClasse( panelConfig ), idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteClasse( PanelConfiguration panelConfig, String propriete )
+	{
+		this.ctrl.removeProprieteClasse( this.getIdxClasse( panelConfig ), propriete );
+	}
+
+
+	public void addStereotypeClasse( PanelConfiguration panelConfig, String stereotype )
+	{
+		this.ctrl.addStereotypeClasse( this.getIdxClasse( panelConfig ), stereotype );
+	}
+
+
+	public void setStereotypeClasse( PanelConfiguration panelConfig, int idxStereotype, String stereotype )
+	{
+		this.ctrl.setStereotypeClasse( this.getIdxClasse( panelConfig ), idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeClasse( PanelConfiguration panelConfig, String stereotype )
+	{
+		this.ctrl.removeStereotypeClasse( this.getIdxClasse( panelConfig ), stereotype );
 	}
 
 	// -------------------------------------- //
@@ -184,30 +215,6 @@ public class Frame extends JFrame
 	}
 
 
-	public void setEstAbstraiteMethode( PanelConfiguration panelConfig, int idxMethode, boolean estAbstraite )
-	{
-		this.ctrl.setEstAbstraiteMethode( this.getIdxClasse( panelConfig ), idxMethode, estAbstraite );
-	}
-
-
-	public void setEstStatiqueMethode( PanelConfiguration panelConfig, int idxMethode, boolean estStatique )
-	{
-		this.ctrl.setEstStatiqueMethode( this.getIdxClasse( panelConfig ), idxMethode, estStatique );
-	}
-
-
-	public void setEstConstanteMethode( PanelConfiguration panelConfig, int idxMethode, boolean estConstante )
-	{
-		this.ctrl.setEstConstanteMethode( this.getIdxClasse( panelConfig ), idxMethode, estConstante );
-	}
-
-
-	public void setEstSyncroMethode( PanelConfiguration panelConfig, int idxMethode, boolean estSyncro )
-	{
-		this.ctrl.setEstSyncroMethode( this.getIdxClasse( panelConfig ), idxMethode, estSyncro );
-	}
-
-
 	public void setTypeRetourMethode( PanelConfiguration panelConfig, int idxMethode, String typeRetour )
 	{
 		this.ctrl.setTypeRetourMethode( this.getIdxClasse( panelConfig ), idxMethode, typeRetour );
@@ -234,6 +241,42 @@ public class Frame extends JFrame
 		this.ctrl.setTypeParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, typeParametre );
 	}
 
+
+	public void addProprieteMethode( PanelConfiguration panelConfig, int idxMethode, String propriete )
+	{
+		this.ctrl.addProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, propriete );
+	}
+
+
+	public void setProprieteMethode( PanelConfiguration panelConfig, int idxMethode, int idxPropriete, String propriete )
+	{
+		this.ctrl.setProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteMethode( PanelConfiguration panelConfig, int idxMethode, String propriete )
+	{
+		this.ctrl.removeProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, propriete );
+	}
+
+
+	public void addStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, String stereotype )
+	{
+		this.ctrl.addStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, stereotype );
+	}
+
+
+	public void setStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, int idxStereotype, String stereotype )
+	{
+		this.ctrl.setStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, String stereotype )
+	{
+		this.ctrl.removeStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, stereotype );
+	}
+
 	// ---------------------------------- //
 	// Modification de la classe Attribut //
 	// ---------------------------------- //
@@ -257,15 +300,45 @@ public class Frame extends JFrame
 	}
 
 
-	public void setEstStatiqueAttribut( PanelConfiguration panelConfig, int idxAttribut, boolean estStatique )
-	{
-		this.ctrl.setEstStatiqueAttribut( this.getIdxClasse( panelConfig ), idxAttribut, estStatique );
-	}
-
-
 	public void setVisibiliteAttribut( PanelConfiguration panelConfig, int idxAttribut, char visibilite )
 	{
 		this.ctrl.setVisibiliteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, visibilite );
+	}
+
+
+	public void addProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, String propriete )
+	{
+		this.ctrl.addProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, propriete );
+	}
+
+
+	public void setProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, int idxPropriete, String propriete )
+	{
+		this.ctrl.setProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, String propriete )
+	{
+		this.ctrl.removeProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, propriete );
+	}
+
+
+	public void addStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String stereotype )
+	{
+		this.ctrl.addStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, stereotype );
+	}
+
+
+	public void setStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, int idxStereotype, String stereotype )
+	{
+		this.ctrl.setStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String stereotype )
+	{
+		this.ctrl.removeStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, stereotype );
 	}
 
 

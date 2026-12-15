@@ -1,26 +1,24 @@
 package src.xml;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import java.io.IOException;
-import java.io.File;
-
-import org.jdom2.input.SAXBuilder;
-import org.jdom2.JDOMException;
 import org.jdom2.Element;
+import org.jdom2.JDOMException;
+import org.jdom2.input.SAXBuilder;
 import org.jdom2.input.sax.XMLReaders;
 
+import src.metier.Attribut;
+import src.metier.Classe;
 import src.metier.ConstanteEnum;
 import src.metier.Constructeur;
-import src.metier.Declaration;
-import src.metier.Visibilite;
-import src.metier.Constante;
-import src.metier.Attribut;
-import src.metier.Variable;
 import src.metier.Methode;
-import src.metier.Classe;
+import src.metier.Portee;
 import src.metier.Projet;
+import src.metier.Variable;
+import src.metier.Visibilite;
 
 public class LectureXML
 {
@@ -92,31 +90,12 @@ public class LectureXML
 
 	private Visibilite scannerVisibilite( Element elem )
 	{
-		char txtVisibilite = elem.getAttributeValue( "visibilite" ).charAt( 0 );
-		for ( Visibilite v : Visibilite.values() )
-			if ( v.getVisibilite() == txtVisibilite )
-				return v;
-		return null;
-	}
+		String txtVisibilite = elem.getAttributeValue( "visibilite" );
 
+		if ( txtVisibilite == null || txtVisibilite.isBlank() )
+			return null;
 
-	private Declaration scannerDeclaration( Element elem )
-	{
-		String txtDeclaration = "classe";
-
-		if ( elem.getChild( "stereotypes" ) != null )
-			for ( Element elemStereotype : elem.getChild( "stereotypes" ).getChildren( "stereotype" ) )
-			{
-				if ( elemStereotype.getText().equals( "interface" ) )
-					txtDeclaration = "interface";
-				if ( elemStereotype.getText().equals( "enumeration" ) )
-					txtDeclaration = "enum";
-			}
-
-		for ( Declaration d : Declaration.values() )
-			if ( d.getDeclaration().equals( txtDeclaration ) )
-				return d;
-		return null;
+		return Visibilite.getConstante( txtVisibilite.charAt( 0 ) );
 	}
 
 
@@ -128,22 +107,19 @@ public class LectureXML
 		int posX = Integer.parseInt( elem.getChild( "position" ).getChildText( "x" ) );
 		int posY = Integer.parseInt( elem.getChild( "position" ).getChildText( "y" ) );
 
-		boolean estAbstraite = this.aPropriete( elem, "abstract" );
-		boolean estStatique = false;
-		boolean estConstante = this.aPropriete( elem, "leaf" );
-
 		Visibilite visibilite = this.scannerVisibilite( elem );
-		Declaration declaration = this.scannerDeclaration( elem );
 
 		String nomClasse = elem.getChildText( "nomClasse" );
+		List<String> lstProprietes = this.scannerProprietes( elem );
+		List<String> lstStereotypes = this.scannerStereotypes( elem );
 
 		Classe c = this.existeClasse( nomClasse, projet );
 		if ( c != null )
 		{
-			c.setClasse( posX, posY, estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse );
+			c.setClasse( posX, posY, lstProprietes, visibilite, lstStereotypes, nomClasse );
 			return c;
 		}
-		c = new Classe( posX, posY, estAbstraite, estStatique, estConstante, visibilite, declaration, nomClasse );
+		c = new Classe( posX, posY, lstProprietes, visibilite, lstStereotypes, nomClasse );
 		projet.addClasse( c );
 
 		return c;
@@ -195,12 +171,17 @@ public class LectureXML
 
 	private Attribut scannerAttribut( Element elem )
 	{
-		boolean estStatique = this.estStatique( elem );
-
+		Portee portee = this.scannerPortee( elem );
 		Visibilite visibilite = this.scannerVisibilite( elem );
 		Variable variable = this.scannerVariable( elem, "Attribut" );
 
-		return new Attribut( estStatique, visibilite, variable );
+		String multiplicite = elem.getAttributeValue( "multiplicite" );
+		String valeur = elem.getChildText( "valeurConstanteEnum" );
+
+		List<String> lstProprietes = this.scannerProprietes( elem );
+		List<String> lstStereotypes = this.scannerStereotypes( elem );
+
+		return new Attribut( portee, visibilite, variable, multiplicite, valeur, lstProprietes, lstStereotypes );
 	}
 
 
@@ -208,12 +189,6 @@ public class LectureXML
 	{
 		String type = elem.getChildText( "type" );
 		String nomAttribut = elem.getChildText( "nom" + nom );
-
-		if ( this.aPropriete( elem, "gelé" ) )
-		{
-			String valeur = elem.getChildText( "valeurConstanteEnum" );
-			return new Constante( type, nomAttribut, valeur );
-		}
 
 		return new Variable( type, nomAttribut );
 	}
@@ -233,21 +208,20 @@ public class LectureXML
 
 	private Methode scannerMethode( Element elem )
 	{
-		boolean estAbstraite = this.aPropriete( elem, "abstract" );
-		boolean estStatique = this.estStatique( elem );
-		boolean estConstante = this.aPropriete( elem, "leaf" );
-		boolean estSynchronise = this.aPropriete( elem, "synchronise" );
-
-		String typeRetour = elem.getChildText( "typeRetour" );
 		String nomMethode = elem.getChildText( "nomMethode" );
-
-		ArrayList<Variable> lstVariable = new ArrayList<Variable>();
+		ArrayList<Variable> lstVariables = new ArrayList<Variable>();
 		if ( elem.getChild( "parametres" ) != null )
-			lstVariable = this.scannerParametre( elem );
+			lstVariables = this.scannerParametre( elem );
 
 		Visibilite visibilite = this.scannerVisibilite( elem );
+		Portee portee = this.scannerPortee( elem );
 
-		return new Methode( estStatique, estAbstraite, estConstante, estSynchronise, typeRetour, nomMethode, lstVariable, visibilite );
+		List<String> lstProprietes = this.scannerProprietes( elem );
+		List<String> lstStereotypes = this.scannerStereotypes( elem );
+
+		String typeRetour = elem.getChildText( "typeRetour" );
+
+		return new Methode( nomMethode, lstVariables, visibilite, portee, lstProprietes, lstStereotypes, typeRetour );
 	}
 
 
@@ -260,27 +234,42 @@ public class LectureXML
 	}
 
 
+	private Portee scannerPortee( Element elem )
+	{
+		String txtPortee = elem.getAttributeValue( "portee" );
+
+		if ( txtPortee == null || txtPortee.isBlank() )
+			return null;
+
+		return Portee.getConstante( txtPortee );
+	}
+
+
+	private List<String> scannerProprietes( Element elem )
+	{
+		List<String> lstProprietes = new ArrayList<String>();
+		if ( elem.getChild( "proprietes" ) != null )
+			for ( Element elemPropriete : elem.getChild( "proprietes" ).getChildren( "propriete" ) )
+				lstProprietes.add( elemPropriete.getText() );
+		return lstProprietes;
+	}
+
+
+	private List<String> scannerStereotypes( Element elem )
+	{
+		List<String> lstStereotypes = new ArrayList<String>();
+		if ( elem.getChild( "stereotypes" ) != null )
+			for ( Element elemStereotype : elem.getChild( "stereotypes" ).getChildren( "stereotype" ) )
+				lstStereotypes.add( elemStereotype.getText() );
+		return lstStereotypes;
+	}
+
+
 	private Classe existeClasse( String nomClasse, Projet projet )
 	{
 		for ( Classe c : projet.getClasses() )
 			if ( c.getNom() != null && c.getNom().equals( nomClasse ) )
 				return c;
 		return null;
-	}
-
-
-	private boolean estStatique( Element elem )
-	{
-		return "classe".equals( elem.getAttributeValue( "portee" ) );
-	}
-
-
-	private boolean aPropriete( Element elem, String propriete )
-	{
-		if ( elem.getChild( "proprietes" ) != null )
-			for ( Element elemPropriete : elem.getChild( "proprietes" ).getChildren( "propriete" ) )
-				if ( elemPropriete.getText().equals( propriete ) )
-					return true;
-		return false;
 	}
 }

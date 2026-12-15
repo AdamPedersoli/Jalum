@@ -4,6 +4,7 @@ import java.io.File;
 
 import src.ihm.Frame;
 import src.metier.Classe;
+import src.metier.Portee;
 import src.metier.Projet;
 import src.xml.EcritureXML;
 import src.xml.LectureXML;
@@ -17,11 +18,10 @@ public class Controleur
 
 	public Controleur()
 	{
-		this.frame			= new Frame( this );
-		this.lectureXML		= new LectureXML();
-		this.ecritureXML	= new EcritureXML();
-		this.projet			= new Projet( null );
-		this.projet.addClasse( new Classe() );
+		this.frame = new Frame( this );
+		this.lectureXML = new LectureXML();
+		this.ecritureXML = new EcritureXML();
+		this.projet = new Projet( null );
 	}
 
 
@@ -87,13 +87,7 @@ public class Controleur
 
 	public void setNomClasse( int idxClasse, String nom )
 	{
-		this.projet.setidxClasse( idxClasse, nom );
-	}
-
-
-	public void setDeclarationClasse( int idxClasse, String declaration )
-	{
-		this.projet.setDeclarationClasse( idxClasse, declaration );
+		this.projet.setNomClasse( idxClasse, nom );
 	}
 
 
@@ -103,21 +97,39 @@ public class Controleur
 	}
 
 
-	public void setEstAbstraiteClasse( int idxClasse, boolean estAbstraite )
+	public void addProprieteClasse( int idxClasse, String propriete )
 	{
-		this.projet.setEstAbstraiteClasse( idxClasse, estAbstraite );
+		this.projet.addProprieteClasse( idxClasse, propriete );
 	}
 
 
-	public void setEstStatiqueClasse( int idxClasse, boolean estStatique )
+	public void setProprieteClasse( int idxClasse, int idxPropriete, String propriete )
 	{
-		this.projet.setEstStatiqueClasse( idxClasse, estStatique );
+		this.projet.setProprieteClasse( idxClasse, idxPropriete, propriete );
 	}
 
 
-	public void setEstConstanteClasse( int idxClasse, boolean estConstante )
+	public void removeProprieteClasse( int idxClasse, String propriete )
 	{
-		this.projet.setEstConstanteClasse( idxClasse, estConstante );
+		this.projet.removeProprieteClasse( idxClasse, propriete );
+	}
+
+
+	public void addStereotypeClasse( int idxClasse, String stereotype )
+	{
+		this.projet.addStereotypeClasse( idxClasse, stereotype );
+	}
+
+
+	public void setStereotypeClasse( int idxClasse, int idxStereotype, String stereotype )
+	{
+		this.projet.setStereotypeClasse( idxClasse, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeClasse( int idxClasse, String stereotype )
+	{
+		this.projet.removeStereotypeClasse( idxClasse, stereotype );
 	}
 
 	// -------------------------------------- //
@@ -186,27 +198,45 @@ public class Controleur
 	}
 
 
-	public void setEstAbstraiteMethode( int idxClasse, int idxMethode, boolean estAbstraite )
+	public void setPorteeMethode( int idxClasse, int idxMethode, Portee portee )
 	{
-		this.projet.setEstAbstraiteMethode( idxClasse, idxMethode, estAbstraite );
+		this.projet.setPorteeMethode( idxClasse, idxMethode, portee );
 	}
 
 
-	public void setEstStatiqueMethode( int idxClasse, int idxMethode, boolean estStatique )
+	public void addProprieteMethode( int idxClasse, int idxMethode, String propriete )
 	{
-		this.projet.setEstStatiqueMethode( idxClasse, idxMethode, estStatique );
+		this.projet.addProprieteMethode( idxClasse, idxMethode, propriete );
 	}
 
 
-	public void setEstConstanteMethode( int idxClasse, int idxMethode, boolean estConstante )
+	public void setProprieteMethode( int idxClasse, int idxMethode, int idxPropriete, String propriete )
 	{
-		this.projet.setEstConstanteMethode( idxClasse, idxMethode, estConstante );
+		this.projet.setProprieteMethode( idxClasse, idxMethode, idxPropriete, propriete );
 	}
 
 
-	public void setEstSyncroMethode( int idxClasse, int idxMethode, boolean estSynchro )
+	public void removeProprieteMethode( int idxClasse, int idxMethode, String propriete )
 	{
-		this.projet.setEstSyncroMethode( idxClasse, idxMethode, estSynchro );
+		this.projet.removeProprieteMethode( idxClasse, idxMethode, propriete );
+	}
+
+
+	public void addStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	{
+		this.projet.addStereotypeMethode( idxClasse, idxMethode, stereotype );
+	}
+
+
+	public void setStereotypeMethode( int idxClasse, int idxMethode, int idxStereotype, String stereotype )
+	{
+		this.projet.setStereotypeMethode( idxClasse, idxMethode, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	{
+		this.projet.removeStereotypeMethode( idxClasse, idxMethode, stereotype );
 	}
 
 
@@ -298,9 +328,15 @@ public class Controleur
 	}
 
 
-	public void setEstStatiqueAttribut( int idxClasse, int idxAttribut, boolean estStatique )
+	public void setPorteeAttribut( int idxClasse, int idxAttribut, Portee portee )
 	{
-		this.projet.setEstStatiqueAttribut( idxClasse, idxAttribut, estStatique );
+		this.projet.setPorteeAttribut( idxClasse, idxAttribut, portee );
+	}
+
+
+	public void setMultipliciteAttribut( int idxClasse, int idxAttribut, String multiplicite )
+	{
+		this.projet.setMultipliciteAttribut( idxClasse, idxAttribut, multiplicite );
 	}
 
 
@@ -313,6 +349,48 @@ public class Controleur
 	public void setTypeAttribut( int idxClasse, int idxAttribut, String typeAttribut )
 	{
 		this.projet.setTypeAttribut( idxClasse, idxAttribut, typeAttribut );
+	}
+
+
+	public void setValeurAttribut( int idxClasse, int idxAttribut, String valeur )
+	{
+		this.projet.setValeurAttribut( idxClasse, idxAttribut, valeur );
+	}
+
+
+	public void addProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	{
+		this.projet.addProprieteAttribut( idxClasse, idxAttribut, propriete );
+	}
+
+
+	public void setProprieteAttribut( int idxClasse, int idxAttribut, int idxPropriete, String propriete )
+	{
+		this.projet.setProprieteAttribut( idxClasse, idxAttribut, idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	{
+		this.projet.removeProprieteAttribut( idxClasse, idxAttribut, propriete );
+	}
+
+
+	public void addStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	{
+		this.projet.addStereotypeAttribut( idxClasse, idxAttribut, stereotype );
+	}
+
+
+	public void setStereotypeAttribut( int idxClasse, int idxAttribut, int idxStereotype, String stereotype )
+	{
+		this.projet.setStereotypeAttribut( idxClasse, idxAttribut, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	{
+		this.projet.removeStereotypeAttribut( idxClasse, idxAttribut, stereotype );
 	}
 
 	// --------------------------------------- //

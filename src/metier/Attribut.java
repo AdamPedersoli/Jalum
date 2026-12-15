@@ -1,74 +1,59 @@
 package src.metier;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Attribut
 {
-	private Visibilite	visibilite;
-	private boolean		estStatic;
-	private Variable	variable;
+	private Portee			portee;
+	private Visibilite		visibilite;
+	private Variable		variable;
+
+	private String			multiplicite;
+	private String			valeur;
+	private List<String>	proprietes;
+	private List<String>	stereotypes;
 
 	public Attribut()
 	{
-		this( false, Visibilite.PRIVATE, new Variable() );
+		this( Portee.INSTANCE, Visibilite.PRIVATE, new Variable(), null, null, new ArrayList<String>(), new ArrayList<String>() );
 	}
 
 
-	public Attribut(boolean estStatic, Visibilite visibilite, Variable variable)
+	public Attribut(Portee portee, Visibilite visibilite, Variable variable)
 	{
-		this.visibilite = visibilite;
-		this.estStatic = estStatic;
-		this.variable = variable;
+		this( portee, visibilite, variable, null, null, new ArrayList<String>(), new ArrayList<String>() );
 	}
 
 
-	public void setVisibilite( Visibilite visibilite )
+	public Attribut(Portee portee, Visibilite visibilite, Variable variable, String multiplicite, String valeur, List<String> proprietes,
+		List<String> stereotypes)
 	{
-		if ( visibilite == null )
-			return;
-		this.visibilite = visibilite;
+		this.portee			= portee;
+		this.visibilite		= visibilite;
+		this.variable		= variable;
+
+		this.multiplicite	= multiplicite;
+		this.valeur			= valeur;
+		this.proprietes		= proprietes;
+		this.stereotypes	= stereotypes;
 	}
 
 
-	public void setEstStatic( boolean estStatic )
+	// ---------- //
+	// Accesseurs //
+	// ---------- //
+
+
+	public Portee getPortee()
 	{
-		this.estStatic = estStatic;
-	}
-
-
-	public void setVariable( Variable variable )
-	{
-		if ( variable == null )
-			return;
-		this.variable = variable;
-	}
-
-
-	public void setVisibilite( char visibilite )
-	{
-		this.setVisibilite( Visibilite.getConstante( visibilite ) );
-	}
-
-
-	public void setNom( String nom )
-	{
-		this.variable.setNom( nom );
-	}
-
-
-	public void setType( String type )
-	{
-		this.variable.setParametre(type);
+		return this.portee;
 	}
 
 
 	public Visibilite getVisibilite()
 	{
 		return this.visibilite;
-	}
-
-
-	public boolean estStatic()
-	{
-		return this.estStatic;
 	}
 
 
@@ -90,8 +75,138 @@ public class Attribut
 	}
 
 
+	public String getMultiplicite()
+	{
+		return this.multiplicite;
+	}
+
+
+	public String getValeur()
+	{
+		return this.valeur;
+	}
+
+
+	public List<String> getProprietes()
+	{
+		return this.proprietes;
+	}
+
+
+	public List<String> getStereotypes()
+	{
+		return this.stereotypes;
+	}
+
+
+	// ------------- //
+	// Modificateurs //
+	// ------------- //
+
+
+	public void setPortee( Portee portee )
+	{
+		if ( portee != null )
+			this.portee = portee;
+	}
+
+
+	public void setVisibilite( Visibilite visibilite )
+	{
+		if ( visibilite == null )
+			return;
+		this.visibilite = visibilite;
+	}
+
+
+	public void setVisibilite( char visibilite )
+	{
+		this.setVisibilite( Visibilite.getConstante( visibilite ) );
+	}
+
+
+	public void setVariable( Variable variable )
+	{
+		if ( variable == null )
+			return;
+		this.variable = variable;
+	}
+
+
+	public void setNom( String nom )
+	{
+		this.variable.setNom( nom );
+	}
+
+
+	public void setType( String type )
+	{
+		this.variable.setParametre( type );
+	}
+
+
+	public void setMultiplicite( String multiplicite )
+	{
+		this.multiplicite = multiplicite;
+	}
+
+
+	public void setValeur( String valeur )
+	{
+		this.valeur = valeur;
+	}
+
+
+	public void addPropriete( String propriete )
+	{
+		if ( propriete == null || propriete.isBlank() || this.proprietes.contains( propriete ) )
+			return;
+		this.proprietes.add( propriete );
+	}
+
+
+	public void setPropriete( int idxPropriete, String propriete )
+	{
+		this.proprietes.set( idxPropriete, propriete );
+	}
+
+
+	public void removePropriete( String propriete )
+	{
+		this.proprietes.remove( propriete );
+	}
+
+
+	public void addStereotype( String stereotype )
+	{
+		if ( stereotype == null || stereotype.isBlank() || this.stereotypes.contains( stereotype ) )
+			return;
+		this.stereotypes.add( stereotype );
+	}
+
+
+	public void setStereotype( int idxStereotype, String stereotype )
+	{
+		this.stereotypes.set( idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotype( String stereotype )
+	{
+		this.stereotypes.remove( stereotype );
+	}
+
+
 	public String toString()
 	{
-		return this.visibilite.getVisibilite() + " " + this.variable;
+		String res = this.visibilite.getVisibilite() + " " + this.variable;
+
+		if ( this.multiplicite != null && !this.multiplicite.isBlank() && !this.multiplicite.equals( "1" ) )
+			res += " [" + this.multiplicite + "]";
+
+		if ( this.valeur != null && !this.valeur.isBlank() )
+			res += " = " + this.valeur;
+
+		return res;
 	}
 }

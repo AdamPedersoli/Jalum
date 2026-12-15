@@ -8,13 +8,11 @@ public class Classe
 	private int					posX;
 	private int					posY;
 
-	private boolean				estAbstraite;
-	private boolean				estStatique;
-	private boolean				estConstante;
-
 	private Visibilite			visibilite;
-	private Declaration			declaration;
 	private String				nom;
+
+	private List<String>		proprietes;
+	private List<String>		stereotypes;
 
 	private List<Classe>		lstHeritages;
 	private List<Classe>		lstImplementations;
@@ -27,29 +25,24 @@ public class Classe
 
 	public Classe()
 	{
-		this( 0, 0, false, false, false, Visibilite.PUBLIC, Declaration.CLASSE, null );
+		this( 0, 0, new ArrayList<String>(), Visibilite.PUBLIC, new ArrayList<String>(), null );
 	}
 
 
-	public Classe(int posX, int posY, boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite, Declaration declaration,
-		String nom)
+	public Classe(int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom)
 	{
-		setClasse( posX, posY, estAbstraite, estStatique, estConstante, visibilite, declaration, nom );
+		setClasse( posX, posY, proprietes, visibilite, stereotypes, nom );
 	}
 
 
-	public Classe setClasse( int posX, int posY, boolean estAbstraite, boolean estStatique, boolean estConstante, Visibilite visibilite,
-		Declaration declaration, String nom )
+	public Classe setClasse( int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom )
 	{
 		this.posX				= posX;
 		this.posY				= posY;
 
-		this.estAbstraite		= estAbstraite;
-		this.estStatique		= estStatique;
-		this.estConstante		= estConstante;
-
+		this.proprietes			= proprietes ;
 		this.visibilite			= visibilite;
-		this.declaration		= declaration;
+		this.stereotypes		= stereotypes;
 		this.nom				= nom;
 
 		this.lstHeritages		= new ArrayList<Classe>();
@@ -64,9 +57,25 @@ public class Classe
 		return this;
 	}
 
-	// ------------------------------ //
-	// Cration avec la class LectureXML //
-	// ------------------------------ //
+	// -------------------------------- //
+	// Création avec la class LectureXML //
+	// -------------------------------- //
+
+
+	public void addPropriete( String propriete )
+	{
+		if ( propriete == null || propriete.isBlank() || this.proprietes.contains( propriete ) )
+			return;
+		this.proprietes.add( propriete );
+	}
+
+
+	public void addStereotype( String stereotype )
+	{
+		if ( stereotype == null || stereotype.isBlank() || this.stereotypes.contains( stereotype ) )
+			return;
+		this.stereotypes.add( stereotype );
+	}
 
 
 	public void addHeritage( Classe classe )
@@ -148,56 +157,41 @@ public class Classe
 	}
 
 
-	public void addParametreConstructeur( int idxConstructeur )
-	{
-		this.lstConstructeur.get( idxConstructeur ).addVariable();
-	}
-
-
-	public void setNomParametreConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
-	{
-		this.lstConstructeur.get( idxConstructeur ).setNomParametre( idxVariable, nomVariable );
-	}
-
-
-	public void setTypeParametreConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
-	{
-		this.lstConstructeur.get( idxConstructeur ).setTypeParametre( idxVariable, typeVariable );
-	}
-
-
-	public void setDeclaration( String declaration )
-	{
-		this.declaration = Declaration.getConstante( declaration );
-	}
-
-
 	public void setVisibilite( char visibilite )
 	{
 		this.visibilite = Visibilite.getConstante( visibilite );
 	}
 
 
-	public void setEstAbstraite( boolean estAbstraite )
+	public void setPropriete( int idxPropriete, String propriete )
 	{
-		this.estAbstraite = estAbstraite;
+		this.proprietes.set( idxPropriete, propriete );
 	}
 
 
-	public void setEstStatique( boolean estStatique )
+	public void removePropriete( String propriete )
 	{
-		this.estStatique = estStatique;
+		this.proprietes.remove( propriete );
 	}
 
 
-	public void setEstConstante( boolean estConstante )
+	public void setStereotype( int idxStereotype, String stereotype )
 	{
-		this.estConstante = estConstante;
+		this.stereotypes.set( idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotype( String stereotype )
+	{
+		this.stereotypes.remove( stereotype );
 	}
 
 
 	// ------------------------------ //
 	// Accesseurs de la classe Classe //
+	// ------------------------------ //
+
+
 	public int getPosX()
 	{
 		return this.posX;
@@ -216,33 +210,21 @@ public class Classe
 	}
 
 
-	public Declaration getDeclaration()
-	{
-		return this.declaration;
-	}
-
-
 	public Visibilite getVisibilite()
 	{
 		return this.visibilite;
 	}
 
 
-	public boolean estAbstraite()
+	public List<String> getProprietes()
 	{
-		return this.estAbstraite;
+		return this.proprietes;
 	}
 
 
-	public boolean estStatique()
+	public List<String> getStereotypes()
 	{
-		return this.estStatique;
-	}
-
-
-	public boolean estConstante()
-	{
-		return this.estConstante;
+		return this.stereotypes;
 	}
 
 
@@ -310,8 +292,28 @@ public class Classe
 		this.lstConstructeur.get( idxConstructeur ).setVisibilite( visibilite );
 	}
 
+
 	// ---------------------------------- //
 	// Modification de la classe Parametre //
+	// ---------------------------------- //
+
+
+	public void addParametreConstructeur( int idxConstructeur )
+	{
+		this.lstConstructeur.get( idxConstructeur ).addVariable();
+	}
+
+
+	public void setNomParametreConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
+	{
+		this.lstConstructeur.get( idxConstructeur ).setNomParametre( idxVariable, nomVariable );
+	}
+
+
+	public void setTypeParametreConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
+	{
+		this.lstConstructeur.get( idxConstructeur ).setTypeParametre( idxVariable, typeVariable );
+	}
 
 
 	public void addVariableConstructeur( int idxConstructeur )
@@ -343,6 +345,7 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeParametre( idxVariable, typeVariable );
 	}
 
+
 	// --------------------------------- //
 	// Modification de la classe Methode //
 	// --------------------------------- //
@@ -366,27 +369,9 @@ public class Classe
 	}
 
 
-	public void setEstAbstraiteMethode( int idxMethode, boolean estAbstraite )
+	public void setPorteeMethode( int idxMethode, Portee portee )
 	{
-		this.lstMethodes.get( idxMethode ).setEstAbstraite( estAbstraite );
-	}
-
-
-	public void setEstStatiqueMethode( int idxMethode, boolean estStatique )
-	{
-		this.lstMethodes.get( idxMethode ).setEstStatique( estStatique );
-	}
-
-
-	public void setEstConstanteMethode( int idxMethode, boolean estConstante )
-	{
-		this.lstMethodes.get( idxMethode ).setEstConstante( estConstante );
-	}
-
-
-	public void setEstSyncroMethode( int idxMethode, boolean estSynchro )
-	{
-		this.lstMethodes.get( idxMethode ).setEstSyncro( estSynchro );
+		this.lstMethodes.get( idxMethode ).setPortee( portee );
 	}
 
 
@@ -395,8 +380,46 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeRetour( typeRetour );
 	}
 
+
+	public void addProprieteMethode( int idxMethode, String propriete )
+	{
+		this.lstMethodes.get( idxMethode ).addPropriete( propriete );
+	}
+
+
+	public void setProprieteMethode( int idxMethode, int idxPropriete, String propriete )
+	{
+		this.lstMethodes.get( idxMethode ).setPropriete( idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteMethode( int idxMethode, String propriete )
+	{
+		this.lstMethodes.get( idxMethode ).removePropriete( propriete );
+	}
+
+
+	public void addStereotypeMethode( int idxMethode, String stereotype )
+	{
+		this.lstMethodes.get( idxMethode ).addStereotype( stereotype );
+	}
+
+
+	public void setStereotypeMethode( int idxMethode, int idxStereotype, String stereotype )
+	{
+		this.lstMethodes.get( idxMethode ).setStereotype( idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeMethode( int idxMethode, String stereotype )
+	{
+		this.lstMethodes.get( idxMethode ).removeStereotype( stereotype );
+	}
+
+
 	// ---------------------------------- //
 	// Modification de la classe Variable //
+	// ---------------------------------- //
 
 
 	public void addVariableMethode( int idxMethode )
@@ -416,6 +439,7 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeVariable( idxVariable, typeVariable );
 	}
 
+
 	// ---------------------------------- //
 	// Modification de la classe Attribut //
 	// ---------------------------------- //
@@ -433,9 +457,15 @@ public class Classe
 	}
 
 
-	public void setEstStatiqueAttribut( int idxAttribut, boolean estStatique )
+	public void setPorteeAttribut( int idxAttribut, Portee portee )
 	{
-		this.lstAttributs.get( idxAttribut ).setEstStatic( estStatique );
+		this.lstAttributs.get( idxAttribut ).setPortee( portee );
+	}
+
+
+	public void setMultipliciteAttribut( int idxAttribut, String multiplicite )
+	{
+		this.lstAttributs.get( idxAttribut ).setMultiplicite( multiplicite );
 	}
 
 
@@ -449,6 +479,49 @@ public class Classe
 	{
 		this.lstAttributs.get( idxAttribut ).setType( typeAttribut );
 	}
+
+
+	public void setValeurAttribut( int idxAttribut, String valeur )
+	{
+		this.lstAttributs.get( idxAttribut ).setValeur( valeur );
+	}
+
+
+	public void addProprieteAttribut( int idxAttribut, String propriete )
+	{
+		this.lstAttributs.get( idxAttribut ).addPropriete( propriete );
+	}
+
+
+	public void setProprieteAttribut( int idxAttribut, int idxPropriete, String propriete )
+	{
+		this.lstAttributs.get( idxAttribut ).setPropriete( idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteAttribut( int idxAttribut, String propriete )
+	{
+		this.lstAttributs.get( idxAttribut ).removePropriete( propriete );
+	}
+
+
+	public void addStereotypeAttribut( int idxAttribut, String stereotype )
+	{
+		this.lstAttributs.get( idxAttribut ).addStereotype( stereotype );
+	}
+
+
+	public void setStereotypeAttribut( int idxAttribut, int idxStereotype, String stereotype )
+	{
+		this.lstAttributs.get( idxAttribut ).setStereotype( idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeAttribut( int idxAttribut, String stereotype )
+	{
+		this.lstAttributs.get( idxAttribut ).removeStereotype( stereotype );
+	}
+
 
 	// --------------------------------------- //
 	// Modification de la classe ConstanteEnum //
@@ -489,5 +562,4 @@ public class Classe
 	{
 		this.lstConstantesEnum.get( idxConstante ).setNomParametre( idxParametre, nomParametre );
 	}
-
 }

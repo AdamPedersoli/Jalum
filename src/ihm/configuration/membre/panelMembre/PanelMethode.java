@@ -64,30 +64,6 @@ public class PanelMethode extends PanelMembre
 	}
 
 
-	public void setEstAbstraiteMethode( int idxMethode, boolean estAbstraite )
-	{
-		this.panelConfiguration.setEstAbstraiteMethode( idxMethode, estAbstraite );
-	}
-
-
-	public void setEstStatiqueMethode( int idxMethode, boolean estStatique )
-	{
-		this.panelConfiguration.setEstStatiqueMethode( idxMethode, estStatique );
-	}
-
-
-	public void setEstConstanteMethode( int idxMethode, boolean estConstante )
-	{
-		this.panelConfiguration.setEstConstanteMethode( idxMethode, estConstante );
-	}
-
-
-	public void setEstSyncroMethode( int idxMethode, boolean estSyncro )
-	{
-		this.panelConfiguration.setEstSyncroMethode( idxMethode, estSyncro );
-	}
-
-
 	public void setTypeRetourMethode( int idxMethode, String typeRetour )
 	{
 		this.panelConfiguration.setTypeRetourMethode( idxMethode, typeRetour );
@@ -113,5 +89,41 @@ public class PanelMethode extends PanelMembre
 	public void setTypeParametreMethode( int idxMethode, int idxParametre, String typeParametre )
 	{
 		this.panelConfiguration.setTypeParametreMethode( idxMethode, idxParametre, typeParametre );
+	}
+
+
+	public void addProprieteMethode( int idxMethode, String propriete )
+	{
+		super.panelConfiguration.addProprieteMethode( idxMethode, propriete );
+	}
+
+
+	public void setProprieteMethode( int idxMethode, int idxPropriete, String propriete )
+	{
+		super.panelConfiguration.setProprieteMethode( idxMethode, idxPropriete, propriete );
+	}
+
+
+	public void removeProprieteMethode( int idxMethode, String propriete )
+	{
+		super.panelConfiguration.removeProprieteMethode( idxMethode, propriete );
+	}
+
+
+	public void addStereotypeMethode( int idxMethode, String stereotype )
+	{
+		super.panelConfiguration.addStereotypeMethode( idxMethode, stereotype );
+	}
+
+
+	public void setStereotypeMethode( int idxMethode, int idxStereotype, String stereotype )
+	{
+		super.panelConfiguration.setStereotypeMethode( idxMethode, idxStereotype, stereotype );
+	}
+
+
+	public void removeStereotypeMethode( int idxMethode, String stereotype )
+	{
+		super.panelConfiguration.removeStereotypeMethode( idxMethode, stereotype );
 	}
 }

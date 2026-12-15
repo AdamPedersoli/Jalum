@@ -5,95 +5,123 @@ import java.awt.event.*;
 import javax.swing.*;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
-import src.ihm.configuration.choix.PanelChoixDeclaration;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
-import src.metier.Declaration;
 import src.metier.Visibilite;
 
 public class PanelInfo extends JPanel implements ActionListener
 {
-    private PanelConfiguration panelConfiguration;
+	private PanelConfiguration		panelConfiguration;
 
-    private JTextField txtNom;
-    private JComboBox<PanelChoix> cmbDeclaration;
-    private JComboBox<PanelChoix> cmbVisibilite;
+	private JTextField				txtNom;
+	private JComboBox<PanelChoix>	cmbVisibilite;
+
+	public PanelInfo(PanelConfiguration panelConfiguration)
+	{
+		this.panelConfiguration = panelConfiguration;
+
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+
+		/*-------------------------*/
+		// Creation des composants //
+		/*-------------------------*/
+		JPanel panelNom = new JPanel( new BorderLayout() );
+		StyleOutils.setBackground( panelNom, null );
+		JLabel lblNom = new JLabel( "Nom" );
+		this.txtNom = StyleOutils.getTxt();
+		StyleOutils.addSyleTxt( txtNom );
+		txtNom.setText( "Commande" );
+		panelNom.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+
+		JPanel panelVisibilite = new JPanel( new BorderLayout() );
+		StyleOutils.setBackground( panelVisibilite, null );
+		JLabel lblVisibilite = new JLabel( "Visibilité" );
+
+		this.cmbVisibilite = StyleOutils.getCombo();
+		this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
+
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE ) );
+		panelVisibilite.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+
+		PanelChampTags panelStereotypes = new PanelChampTags( "Stéréotype", new GestionTag()
+		{
+			@Override
+			public void addTag( String tag )
+			{
+				panelConfiguration.addStereotypeClasse( tag );
+			}
 
 
-    public PanelInfo( PanelConfiguration panelConfiguration )
-    {
-        this.panelConfiguration = panelConfiguration;
+			@Override
+			public void setTag( int idxTag, String tag )
+			{
+				panelConfiguration.setStereotypeClasse( idxTag, tag );
+			}
 
-        this.setMaximumSize(new Dimension(Integer.MAX_VALUE, this.getMinimumSize().height));
 
-        StyleOutils.setBackground(this, null);
+			@Override
+			public void removeTag( String tag )
+			{
+				panelConfiguration.removeStereotypeClasse( tag );
+			}
+		}, this.txtNom.getPreferredSize() );
 
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+		PanelChampTags panelProprietes = new PanelChampTags( "Propriété", new GestionTag()
+		{
+			@Override
+			public void addTag( String tag )
+			{
+				panelConfiguration.addProprieteClasse( tag );
+			}
 
-        //////////////////////////////////////////////////////
 
-        JPanel panelNom = new JPanel( new BorderLayout() );
-        StyleOutils.setBackground(panelNom, null);
+			@Override
+			public void setTag( int idxTag, String tag )
+			{
+				panelConfiguration.setProprieteClasse( idxTag, tag );
+			}
 
-        JLabel lblNom = new JLabel("Nom");
-        this.txtNom = StyleOutils.getTxt();
-        StyleOutils.addSyleTxt(txtNom);
-        txtNom.setText("Commande");
 
-        panelNom.add( lblNom, BorderLayout.WEST );
-        panelNom.add( this.txtNom, BorderLayout.EAST );
+			@Override
+			public void removeTag( String tag )
+			{
+				panelConfiguration.removeProprieteClasse( tag );
+			}
+		}, this.txtNom.getPreferredSize() );
 
-        ///////////////////////////////////////////////////////
+		/*-------------------------------*/
+		// Positionnement des composants //
+		/*-------------------------------*/
+		panelNom.add( lblNom, BorderLayout.WEST );
+		panelNom.add( this.txtNom, BorderLayout.EAST );
 
-        JPanel panelDeclaration = new JPanel( new BorderLayout() );
-        StyleOutils.setBackground(panelDeclaration, null);
+		panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
+		panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
 
-        JLabel lblDeclaration = new JLabel("Déclaration");
+		this.add( panelNom );
+		this.add( panelVisibilite );
+		this.add( panelStereotypes );
+		this.add( panelProprietes );
 
-        this.cmbDeclaration = StyleOutils.getCombo();
-        this.cmbDeclaration.setRenderer( StyleOutils.getLstCellRend() );
-            
-        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.CLASSE      ) );
-        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.ENUMERATION ) );
-        this.cmbDeclaration.addItem( new PanelChoixDeclaration( this, Declaration.INTERFACE   ) );
-        
-        panelDeclaration.add( lblDeclaration, BorderLayout.WEST );
-        panelDeclaration.add( this.cmbDeclaration, BorderLayout.EAST );
+		/*---------------------------*/
+		// Activation des composants //
+		/*---------------------------*/
+		this.txtNom.addActionListener( this );
+		this.cmbVisibilite.addActionListener( this );
+	}
 
-        ///////////////////////////////////////////////////////
-        
-        JPanel panelVisibilite = new JPanel( new BorderLayout() );
-        StyleOutils.setBackground(panelVisibilite, null);
 
-        JLabel lblVisibilite = new JLabel("Déclaration");
+	@Override
+	public void actionPerformed( ActionEvent e )
+	{
+		if ( e.getSource() == this.txtNom )
+			this.panelConfiguration.setNomClasse( this.txtNom.getText() );
 
-        this.cmbVisibilite = StyleOutils.getCombo();
-        this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
-            
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC    ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE   ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE   ) );
-
-        panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
-        panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
-
-        ///////////////////////////////////////////////////////
-        
-        this.add( panelNom );
-        this.add( panelDeclaration );
-        this.add( panelVisibilite );
-
-        this.txtNom        .addActionListener(this);
-        this.cmbDeclaration.addActionListener(this);
-    }
-
-    public void actionPerformed(ActionEvent e)
-    {
-        if ( e.getSource() == this.txtNom )
-            panelConfiguration.setNomClasse( this.txtNom.getText() );
-        if ( e.getSource() == this.cmbDeclaration )
-            panelConfiguration.setDeclarationClasse( ( (PanelChoixDeclaration) cmbDeclaration.getSelectedItem() ).getDeclaration().getDeclaration() );
-        if ( e.getSource() == this.cmbVisibilite )
-            panelConfiguration.setVisibiliteDeclaration( ( (PanelChoixVisibilite) cmbDeclaration.getSelectedItem() ).getVisibilite().getVisibilite() );
-    }
+		if ( e.getSource() == this.cmbVisibilite )
+			this.panelConfiguration.setVisibiliteDeclaration( ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
+	}
 }

@@ -18,73 +18,73 @@ import src.metier.Visibilite;
 
 public class PanelConfigurationConstructeur extends PanelConfigurationMembre implements ActionListener
 {
-    private BtnConstructeur       btnConstructeur;
+	private BtnConstructeur			btnConstructeur;
 
-    private JComboBox<PanelChoix> cmbVisibilite;
+	private JComboBox<PanelChoix>	cmbVisibilite;
 
-    public PanelConfigurationConstructeur(BtnConstructeur btnConstructeur)
-    {
-        this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
-        this.btnConstructeur = btnConstructeur;
+	public PanelConfigurationConstructeur(BtnConstructeur btnConstructeur)
+	{
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.btnConstructeur = btnConstructeur;
 
-        StyleOutils.setBackground( this, null );
+		StyleOutils.setBackground( this, null );
 
-        ////////////////////////////////
+		////////////////////////////////
 
-        JPanel panelVisibilite = new JPanel( new BorderLayout() );
-        StyleOutils.setBackground( panelVisibilite, null );
+		JPanel panelVisibilite = new JPanel( new BorderLayout() );
+		StyleOutils.setBackground( panelVisibilite, null );
 
-        JLabel lblVisibilite = new JLabel( "Déclaration" );
+		JLabel lblVisibilite = new JLabel( "Visibilité" );
 
-        this.cmbVisibilite = StyleOutils.getCombo();
-        this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
+		this.cmbVisibilite = StyleOutils.getCombo();
+		this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
 
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
-        this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PUBLIC ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PRIVATE ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PROTECTED ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, Visibilite.PACKAGE ) );
 
-        ////////////////////////////////
+		////////////////////////////////
 
-        PanelParametreConstructeur panelConstructeur = new PanelParametreConstructeur( this );
+		PanelParametreConstructeur panelConstructeur = new PanelParametreConstructeur( this );
 
-        ////////////////////////////////
+		////////////////////////////////
 
-        panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
-        panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
+		panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
+		panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
 
-        this.add( panelVisibilite );
-        this.add( panelConstructeur );
+		this.add( panelVisibilite );
+		this.add( panelConstructeur );
 
-        this.cmbVisibilite.addActionListener( this );
-    }
-
-
-    public void actionPerformed( ActionEvent e )
-    {
-        if ( e.getSource() == this.cmbVisibilite )
-            this.btnConstructeur.setVisibiliteConstructeur( ((PanelChoixVisibilite) cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
-    }
-
-    // ----------------------------------- //
-    // Modification de la classe Parametre //
-    // ----------------------------------- //
+		this.cmbVisibilite.addActionListener( this );
+	}
 
 
-    public void addParametreConstructeur()
-    {
-        this.btnConstructeur.addParametreConstructeur();
-    }
+	public void actionPerformed( ActionEvent e )
+	{
+		if ( e.getSource() == this.cmbVisibilite )
+			this.btnConstructeur.setVisibiliteConstructeur( ((PanelChoixVisibilite) cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
+	}
+
+	// ----------------------------------- //
+	// Modification de la classe Parametre //
+	// ----------------------------------- //
 
 
-    public void setNomParametreConstructeur( int idxParametre, String nomParametre )
-    {
-        this.btnConstructeur.setNomParametreConstructeur( idxParametre, nomParametre );
-    }
+	public void addParametreConstructeur()
+	{
+		this.btnConstructeur.addParametreConstructeur();
+	}
 
 
-    public void setTypeParametreConstructeur( int idxParametre, String typeParametre )
-    {
-        this.btnConstructeur.setTypeParametreConstructeur( idxParametre, typeParametre );
-    }
+	public void setNomParametreConstructeur( int idxParametre, String nomParametre )
+	{
+		this.btnConstructeur.setNomParametreConstructeur( idxParametre, nomParametre );
+	}
+
+
+	public void setTypeParametreConstructeur( int idxParametre, String typeParametre )
+	{
+		this.btnConstructeur.setTypeParametreConstructeur( idxParametre, typeParametre );
+	}
 }
