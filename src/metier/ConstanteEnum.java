@@ -16,8 +16,8 @@ public class ConstanteEnum
 
 	public ConstanteEnum(String nom, ArrayList<String> lstNomVariable)
 	{
-		this.nom = nom;
-		this.lstNomVariable = lstNomVariable;
+		this.nom			= nom;
+		this.lstNomVariable	= lstNomVariable;
 	}
 
 
@@ -26,6 +26,11 @@ public class ConstanteEnum
 		if ( nom == null )
 			return;
 		this.nom = nom;
+	}
+
+	public String getNom()
+	{
+		return this.nom;
 	}
 
 
@@ -44,10 +49,28 @@ public class ConstanteEnum
 		this.lstNomVariable.set( idxType, type );
 	}
 
-
-	public String getNom()
+	public String getType( int idxType )
 	{
-		return this.nom;
+		return this.lstNomVariable.get( idxType );
+	}
+
+
+	public void addParametre()
+	{
+		this.lstNomVariable.add( "" );
+	}
+
+
+	public void setNomParametre( int idxParametre, String nomParametre )
+	{
+		if ( nomParametre == null )
+			return;
+		this.lstNomVariable.set( idxParametre, nomParametre );
+	}
+
+	public String getNomParametre( int idxParametre )
+	{
+		return this.lstNomVariable.get( idxParametre );
 	}
 
 
@@ -59,6 +82,9 @@ public class ConstanteEnum
 
 	public String toString()
 	{
+		if ( this.lstNomVariable.isEmpty() )
+			return this.nom;
+
 		String lstNomVariable = "";
 
 		for ( String v : this.lstNomVariable )

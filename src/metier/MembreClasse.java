@@ -33,10 +33,20 @@ public abstract class MembreClasse
 		this.nom = nom;
 	}
 
+	public String getNom()
+	{
+		return this.nom;
+	}
+
 
 	public void setVisibilite( char visibilite )
 	{
 		this.visibilite = Visibilite.getConstante( visibilite );
+	}
+
+	public Visibilite getVisibilite()
+	{
+		return this.visibilite;
 	}
 
 
@@ -48,10 +58,20 @@ public abstract class MembreClasse
 		this.lstVariables.get( idxVariable ).setNom( nomVariable );
 	}
 
+	public String getNomParametre( int idxVariable )
+	{
+		return this.lstVariables.get( idxVariable ).getNom();
+	}
+
 
 	public void setTypeParametre( int idxVariable, String typeVariable )
 	{
 		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
+	}
+
+	public String getTypeParametre( int idxVariable )
+	{
+		return this.lstVariables.get( idxVariable ).getType();
 	}
 
 
@@ -66,10 +86,20 @@ public abstract class MembreClasse
 		this.lstVariables.get( idxVariable ).setNom( nomVariable );
 	}
 
+	public String getNomVariable( int idxVariable )
+	{
+		return this.lstVariables.get( idxVariable ).getNom();
+	}
+
 
 	public void setTypeVariable( int idxVariable, String typeVariable )
 	{
 		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
+	}
+
+	public String getTypeVariable( int idxVariable )
+	{
+		return this.lstVariables.get( idxVariable ).getType();
 	}
 
 	// ------------------------------ //
@@ -77,21 +107,9 @@ public abstract class MembreClasse
 	// ------------------------------ //
 
 
-	public String getNom()
-	{
-		return this.nom;
-	}
-
-
 	public List<Variable> getLstVariables()
 	{
 		return this.lstVariables;
-	}
-
-
-	public Visibilite getVisibilite()
-	{
-		return this.visibilite;
 	}
 
 

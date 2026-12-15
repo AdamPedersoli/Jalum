@@ -23,16 +23,16 @@ public class Variable
         this.type = variable;
     }
 
+    public String getType()
+    {
+        return this.type;
+    }
+
     public void setNom( String nom )
     {
         if ( nom == null )
             return;
         this.nom = nom;
-    }
-
-    public String getType()
-    {
-        return this.type;
     }
 
     public String getNom()

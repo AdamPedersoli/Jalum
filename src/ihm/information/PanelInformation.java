@@ -36,4 +36,19 @@ public class PanelInformation extends JPanel
 
 		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
 	}
+
+	public int getSizeClasse()
+	{
+		return this.frame.getSizeClasse();
+	}
+
+	public String getNomClasse( int idxClasse )
+	{
+		return this.frame.getNomClasse( idxClasse );
+	}
+
+	public String getNomProjet()
+	{
+		return this.frame.getNomProjet();
+	}
 }

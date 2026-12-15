@@ -5,53 +5,62 @@ import java.util.List;
 
 public class Methode extends MembreClasse
 {
-	private boolean	estAbstraite;
-	private boolean	estStatique;
-	private boolean	estConstante;
-	private boolean	estSynchro;
+	private Portee			portee;
+	private List<String>	proprietes;
+	private List<String>	stereotypes;
 
-	private String	typeRetour;
+	private String			typeRetour;
 
 	public Methode()
 	{
-		this( false, false, false, false, null, null, new ArrayList<Variable>(), Visibilite.PUBLIC );
+		this( null, new ArrayList<Variable>(), Visibilite.PUBLIC, Portee.INSTANCE, new ArrayList<String>(), new ArrayList<String>(), null );
 	}
 
 
-	public Methode(boolean estStatique, boolean estAbstraite, boolean estConstante, boolean estSynchro, String typeRetour, String nom,
-		List<Variable> lstParametres, Visibilite visibilite)
+	public Methode(String nom, List<Variable> lstParametres, Visibilite visibilite, Portee portee, List<String> proprietes, List<String> stereotypes,
+		String typeRetour)
 	{
 		super( nom, lstParametres, visibilite );
-		this.estAbstraite = estAbstraite;
-		this.estStatique = estStatique;
-		this.estConstante = estConstante;
-		this.estSynchro = estSynchro;
 
-		this.typeRetour = typeRetour;
+		this.portee			= portee;
+		this.proprietes		= proprietes;
+		this.stereotypes	= stereotypes;
+
+		this.typeRetour		= typeRetour;
 	}
 
 
-	public void setEstAbstraite( boolean estAbstraite )
+	// ---------- //
+	// Accesseurs //
+	// ---------- //
+
+
+	public List<String> getProprietes()
 	{
-		this.estAbstraite = estAbstraite;
+		return this.proprietes;
 	}
 
 
-	public void setEstStatique( boolean estStatique )
+	public List<String> getStereotypes()
 	{
-		this.estStatique = estStatique;
+		return this.stereotypes;
 	}
 
 
-	public void setEstConstante( boolean estConstante )
+	// ------------- //
+	// Modificateurs //
+	// ------------- //
+
+
+	public void setPortee( Portee portee )
 	{
-		this.estConstante = estConstante;
+		if ( portee != null )
+			this.portee = portee;
 	}
 
-
-	public void setEstSyncro( boolean estSynchro )
+	public Portee getPortee()
 	{
-		this.estSynchro = estSynchro;
+		return this.portee;
 	}
 
 
@@ -60,34 +69,59 @@ public class Methode extends MembreClasse
 		this.typeRetour = typeRetour;
 	}
 
-
-	public boolean estAbstraite()
-	{
-		return this.estAbstraite;
-	}
-
-
-	public boolean estStatique()
-	{
-		return this.estStatique;
-	}
-
-
-	public boolean estConstante()
-	{
-		return this.estConstante;
-	}
-
-
-	public boolean estSynchro()
-	{
-		return this.estSynchro;
-	}
-
-
 	public String getTypeRetour()
 	{
 		return this.typeRetour;
+	}
+
+
+	public void addPropriete( String propriete )
+	{
+		if ( propriete == null || propriete.isBlank() || this.proprietes.contains( propriete ) )
+			return;
+		this.proprietes.add( propriete );
+	}
+
+
+	public void setPropriete( int idxPropriete, String propriete )
+	{
+		this.proprietes.set( idxPropriete, propriete );
+	}
+
+	public String getProprietes( int idx )
+	{
+		return this.proprietes.get( idx );
+	}
+
+
+	public void removePropriete( String propriete )
+	{
+		this.proprietes.remove( propriete );
+	}
+
+
+	public void addStereotype( String stereotype )
+	{
+		if ( stereotype == null || stereotype.isBlank() || this.stereotypes.contains( stereotype ) )
+			return;
+		this.stereotypes.add( stereotype );
+	}
+
+
+	public void setStereotype( int idxStereotype, String stereotype )
+	{
+		this.stereotypes.set( idxStereotype, stereotype );
+	}
+
+	public String getStereotypes( int idx )
+	{
+		return this.stereotypes.get( idx );
+	}
+
+
+	public void removeStereotype( String stereotype )
+	{
+		this.stereotypes.remove( stereotype );
 	}
 
 

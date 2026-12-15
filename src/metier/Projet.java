@@ -1,8 +1,8 @@
 package src.metier;
 
-import java.util.List;
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Projet
 {
@@ -12,8 +12,8 @@ public class Projet
 
 	public Projet(File path)
 	{
-		this.lstClasse = new ArrayList<Classe>();
-		this.path = path;
+		this.lstClasse	= new ArrayList<Classe>();
+		this.path		= path;
 	}
 
 
@@ -25,16 +25,9 @@ public class Projet
 	}
 
 
-	public void setNom( String nom )
-	{
-		this.nom = nom;
-	}
-
-
-	public String getNom()
-	{
-		return this.nom;
-	}
+	// ---------- //
+	// Accesseurs //
+	// ---------- //
 
 
 	public List<Classe> getClasses()
@@ -45,44 +38,76 @@ public class Projet
 
 	private Classe getClasse( int idxClasse )
 	{
-		for ( Classe c : this.lstClasse )
-			if ( c.getNom().equals( idxClasse ) )
-				return c;
-		return null;
+		return this.lstClasse.get( idxClasse );
 	}
 
+
+	// ------------- //
+	// Modificateurs //
+	// ------------- //
+
+
+	public void setNom( String nom )
+	{
+		this.nom = nom;
+	}
+
+	public String getNom()
+	{
+		return this.nom;
+	}
+
+
+	public void setPath( File path )
+	{
+		this.path = path;
+	}
 
 	public File getPath()
 	{
 		return this.path;
 	}
 
+
 	// -------------------------------- //
 	// Modification de la classe Classe //
 	// -------------------------------- //
 
+	public int getSizeClasse()
+	{
+		return this.lstClasse.size();
+	}
 
 	public void setPosXClasse( int idxClasse, int posX )
 	{
 		this.getClasse( idxClasse ).setPosX( posX );
 	}
 
-
-	public void setPosYClasse( int idxClasse, int posY )
+	public int getPosXClasse( int idxClasse )
 	{
-		this.getClasse( idxClasse ).setPosX( posY );
+		return this.getClasse( idxClasse ).getPosX();
 	}
 
 
-	public void setidxClasse( int idxClasse, String nom )
+	public void setPosYClasse( int idxClasse, int posY )
+	{
+		this.getClasse( idxClasse ).setPosY( posY );
+	}
+
+	public int getPosYClasse( int idxClasse )
+	{
+		return this.getClasse( idxClasse ).getPosY();
+	}
+
+
+	public void setNomClasse( int idxClasse, String nom )
 	{
 		this.getClasse( idxClasse ).setNom( nom );
 	}
 
-
-	public void setDeclarationClasse( int idxClasse, String declaration )
+	public String getNomClasse( int idxClasse )
 	{
-		this.getClasse( idxClasse ).setDeclaration( declaration );
+		return this.getClasse( idxClasse ).getNom();
 	}
 
 
@@ -91,23 +116,57 @@ public class Projet
 		this.getClasse( idxClasse ).setVisibilite( visibilite );
 	}
 
-
-	public void setEstAbstraiteClasse( int idxClasse, boolean estAbstraite )
+	public Visibilite getVisibiliteClasse( int idxClasse )
 	{
-		this.getClasse( idxClasse ).setEstAbstraite( estAbstraite );
+		return this.getClasse( idxClasse ).getVisibilite();
 	}
 
 
-	public void setEstStatiqueClasse( int idxClasse, boolean estStatique )
+	public void addProprieteClasse( int idxClasse, String propriete )
 	{
-		this.getClasse( idxClasse ).setEstStatique( estStatique );
+		this.getClasse( idxClasse ).addPropriete( propriete );
 	}
 
 
-	public void setEstConstanteClasse( int idxClasse, boolean estConstante )
+	public void setProprieteClasse( int idxClasse, int idxPropriete, String propriete )
 	{
-		this.getClasse( idxClasse ).setEstConstante( estConstante );
+		this.getClasse( idxClasse ).setPropriete( idxPropriete, propriete );
 	}
+
+	public String getProprietesClasse( int idxClasse, int idxPropriete )
+	{
+		return this.getClasse( idxClasse ).getProprietes( idxPropriete );
+	}
+
+
+	public void removeProprieteClasse( int idxClasse, String propriete )
+	{
+		this.getClasse( idxClasse ).removePropriete( propriete );
+	}
+
+
+	public void addStereotypeClasse( int idxClasse, String stereotype )
+	{
+		this.getClasse( idxClasse ).addStereotype( stereotype );
+	}
+
+
+	public void setStereotypeClasse( int idxClasse, int idxStereotype, String stereotype )
+	{
+		this.getClasse( idxClasse ).setStereotype( idxStereotype, stereotype );
+	}
+
+	public String getStereotypesClasse( int idxClasse, int idxStereotype )
+	{
+		return this.getClasse( idxClasse ).getStereotypes( idxStereotype );
+	}
+
+
+	public void removeStereotypeClasse( int idxClasse, String stereotype )
+	{
+		this.getClasse( idxClasse ).removeStereotype( stereotype );
+	}
+
 
 	// -------------------------------------- //
 	// Modification de la classe Constructeur //
@@ -118,6 +177,33 @@ public class Projet
 	{
 		this.getClasse( idxClasse ).addConstructeur();
 	}
+
+
+	public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
+	{
+		this.getClasse( idxClasse ).setNomConstructeur( idxConstructeur, nomConstructeur );
+	}
+
+	public String getNomConstructeur( int idxClasse, int idxConstructeur )
+	{
+		return this.getClasse( idxClasse ).getNomConstructeur( idxConstructeur );
+	}
+
+
+	public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
+	{
+		this.getClasse( idxClasse ).setVisibiliteConstructeur( idxConstructeur, visibilite );
+	}
+
+	public Visibilite getVisibiliteConstructeur( int idxClasse, int idxConstructeur )
+	{
+		return this.getClasse( idxClasse ).getVisibiliteConstructeur( idxConstructeur );
+	}
+
+
+	// ---------------------------------- //
+	// Modification de la classe Parametre //
+	// ---------------------------------- //
 
 
 	public void addParametreConstructeur( int idxClasse, int idxConstructeur )
@@ -131,44 +217,50 @@ public class Projet
 		this.getClasse( idxClasse ).setNomParametreConstructeur( idxConstructeur, idxVariable, nomVariable );
 	}
 
+	public String getNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getNomParametreConstructeur( idxConstructeur, idxVariable );
+	}
+
 
 	public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
 	{
 		this.getClasse( idxClasse ).setTypeParametreConstructeur( idxConstructeur, idxVariable, typeVariable );
 	}
 
-
-	public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
+	public String getTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxVariable )
 	{
-		this.getClasse( idxClasse ).setNomConstructeur( idxConstructeur, nomConstructeur );
+		return this.getClasse( idxClasse ).getTypeParametreConstructeur( idxConstructeur, idxVariable );
 	}
 
 
-	public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
+	public void addParametreMethode( int idxClasse, int idxMethode )
 	{
-		this.getClasse( idxClasse ).setVisibiliteConstructeur( idxConstructeur, visibilite );
-	}
-
-	// ---------------------------------- //
-	// Modification de la classe Varaible //
-
-
-	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
-	{
-		this.getClasse( idxClasse ).addVariableConstructeur( idxConstructeur );
+		this.getClasse( idxClasse ).addVariableMethode( idxMethode );
 	}
 
 
-	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
 	{
-		this.getClasse( idxClasse ).setNomVariableConstructeur( idxConstructeur, idxVariable, nomVariable );
+		this.getClasse( idxClasse ).setNomParametreMethode( idxMethode, idxVariable, nomVariable );
+	}
+
+	public String getNomParametreMethode( int idxClasse, int idxMethode, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getNomParametreMethode( idxMethode, idxVariable );
 	}
 
 
-	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
 	{
-		this.getClasse( idxClasse ).setTypeVariableConstructeur( idxConstructeur, idxVariable, typeVariable );
+		this.getClasse( idxClasse ).setTypeParametreMethode( idxMethode, idxVariable, typeVariable );
 	}
+
+	public String getTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getTypeParametreMethode( idxMethode, idxVariable );
+	}
+
 
 	// --------------------------------- //
 	// Modification de la classe Methode //
@@ -186,34 +278,31 @@ public class Projet
 		this.getClasse( idxClasse ).setNomMethode( idxMethode, nomMethode );
 	}
 
+	public String getNomMethode( int idxClasse, int idxMethode )
+	{
+		return this.getClasse( idxClasse ).getNomMethode( idxMethode );
+	}
+
 
 	public void setVisibiliteMethode( int idxClasse, int idxMethode, char visibilite )
 	{
 		this.getClasse( idxClasse ).setVisibiliteMethode( idxMethode, visibilite );
 	}
 
-
-	public void setEstAbstraiteMethode( int idxClasse, int idxMethode, boolean estAbstraite )
+	public Visibilite getVisibiliteMethode( int idxClasse, int idxMethode )
 	{
-		this.getClasse( idxClasse ).setEstAbstraiteMethode( idxMethode, estAbstraite );
+		return this.getClasse( idxClasse ).getVisibiliteMethode( idxMethode );
 	}
 
 
-	public void setEstStatiqueMethode( int idxClasse, int idxMethode, boolean estStatique )
+	public void setPorteeMethode( int idxClasse, int idxMethode, Portee portee )
 	{
-		this.getClasse( idxClasse ).setEstStatiqueMethode( idxMethode, estStatique );
+		this.getClasse( idxClasse ).setPorteeMethode( idxMethode, portee );
 	}
 
-
-	public void setEstConstanteMethode( int idxClasse, int idxMethode, boolean estConstante )
+	public Portee getPorteeMethode( int idxClasse, int idxMethode )
 	{
-		this.getClasse( idxClasse ).setEstConstanteMethode( idxMethode, estConstante );
-	}
-
-
-	public void setEstSyncroMethode( int idxClasse, int idxMethode, boolean estSyncro )
-	{
-		this.getClasse( idxClasse ).setEstSyncroMethode( idxMethode, estSyncro );
+		return this.getClasse( idxClasse ).getPorteeMethode( idxMethode );
 	}
 
 
@@ -222,30 +311,89 @@ public class Projet
 		this.getClasse( idxClasse ).setTypeRetourMethode( idxMethode, typeRetour );
 	}
 
-	// ---------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreMethode( int idxClasse, int idxMethode )
+	public String getTypeRetourMethode( int idxClasse, int idxMethode )
 	{
-		this.getClasse( idxClasse ).addVariableMethode( idxMethode );
+		return this.getClasse( idxClasse ).getTypeRetourMethode( idxMethode );
 	}
 
 
-	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+	public void addProprieteMethode( int idxClasse, int idxMethode, String propriete )
 	{
-		this.getClasse( idxClasse ).setNomParametreMethode( idxMethode, idxVariable, nomVariable );
+		this.getClasse( idxClasse ).addProprieteMethode( idxMethode, propriete );
 	}
 
 
-	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+	public void setProprieteMethode( int idxClasse, int idxMethode, int idxPropriete, String propriete )
 	{
-		this.getClasse( idxClasse ).setTypeParametreMethode( idxMethode, idxVariable, typeVariable );
+		this.getClasse( idxClasse ).setProprieteMethode( idxMethode, idxPropriete, propriete );
+	}
+
+	public String getProprietesMethode( int idxClasse, int idxMethode, int idxPropriete )
+	{
+		return this.getClasse( idxClasse ).getProprietesMethode( idxMethode, idxPropriete );
+	}
+
+
+	public void removeProprieteMethode( int idxClasse, int idxMethode, String propriete )
+	{
+		this.getClasse( idxClasse ).removeProprieteMethode( idxMethode, propriete );
+	}
+
+
+	public void addStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	{
+		this.getClasse( idxClasse ).addStereotypeMethode( idxMethode, stereotype );
+	}
+
+
+	public void setStereotypeMethode( int idxClasse, int idxMethode, int idxStereotype, String stereotype )
+	{
+		this.getClasse( idxClasse ).setStereotypeMethode( idxMethode, idxStereotype, stereotype );
+	}
+
+	public String getStereotypesMethode( int idxClasse, int idxMethode, int idxStereotype )
+	{
+		return this.getClasse( idxClasse ).getStereotypesMethode( idxMethode, idxStereotype );
+	}
+
+
+	public void removeStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	{
+		this.getClasse( idxClasse ).removeStereotypeMethode( idxMethode, stereotype );
 	}
 
 
 	// ---------------------------------- //
 	// Modification de la classe Variable //
+	// ---------------------------------- //
+
+
+	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+	{
+		this.getClasse( idxClasse ).addVariableConstructeur( idxConstructeur );
+	}
+
+
+	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	{
+		this.getClasse( idxClasse ).setNomVariableConstructeur( idxConstructeur, idxVariable, nomVariable );
+	}
+
+	public String getNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getNomVariableConstructeur( idxConstructeur, idxVariable );
+	}
+
+
+	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	{
+		this.getClasse( idxClasse ).setTypeVariableConstructeur( idxConstructeur, idxVariable, typeVariable );
+	}
+
+	public String getTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getTypeVariableConstructeur( idxConstructeur, idxVariable );
+	}
 
 
 	public void addVariableMethode( int idxClasse, int idxMethode )
@@ -259,11 +407,22 @@ public class Projet
 		this.getClasse( idxClasse ).setNomVariableMethode( idxMethode, idxVariable, nomVariable );
 	}
 
+	public String getNomVariableMethode( int idxClasse, int idxMethode, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getNomVariableMethode( idxMethode, idxVariable );
+	}
+
 
 	public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
 	{
 		this.getClasse( idxClasse ).setTypeVariableMethode( idxMethode, idxVariable, typeVariable );
 	}
+
+	public String getTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable )
+	{
+		return this.getClasse( idxClasse ).getTypeVariableMethode( idxMethode, idxVariable );
+	}
+
 
 	// ---------------------------------- //
 	// Modification de la classe Attribut //
@@ -281,10 +440,31 @@ public class Projet
 		this.getClasse( idxClasse ).setVisibiliteAttribut( idxAttribut, visibilite );
 	}
 
-
-	public void setEstStatiqueAttribut( int idxClasse, int idxAttribut, boolean estStatique )
+	public Visibilite getVisibiliteAttribut( int idxClasse, int idxAttribut )
 	{
-		this.getClasse( idxClasse ).setEstStatiqueAttribut( idxAttribut, estStatique );
+		return this.getClasse( idxClasse ).getVisibiliteAttribut( idxAttribut );
+	}
+
+
+	public void setPorteeAttribut( int idxClasse, int idxAttribut, Portee portee )
+	{
+		this.getClasse( idxClasse ).setPorteeAttribut( idxAttribut, portee );
+	}
+
+	public Portee getPorteeAttribut( int idxClasse, int idxAttribut )
+	{
+		return this.getClasse( idxClasse ).getPorteeAttribut( idxAttribut );
+	}
+
+
+	public void setMultipliciteAttribut( int idxClasse, int idxAttribut, String multiplicite )
+	{
+		this.getClasse( idxClasse ).setMultipliciteAttribut( idxAttribut, multiplicite );
+	}
+
+	public String getMultipliciteAttribut( int idxClasse, int idxAttribut )
+	{
+		return this.getClasse( idxClasse ).getMultipliciteAttribut( idxAttribut );
 	}
 
 
@@ -293,11 +473,79 @@ public class Projet
 		this.getClasse( idxClasse ).setNomAttribut( idxAttribut, nomAttribut );
 	}
 
+	public String getNomAttribut( int idxClasse, int idxAttribut )
+	{
+		return this.getClasse( idxClasse ).getNomAttribut( idxAttribut );
+	}
+
 
 	public void setTypeAttribut( int idxClasse, int idxAttribut, String typeAttribut )
 	{
 		this.getClasse( idxClasse ).setTypeAttribut( idxAttribut, typeAttribut );
 	}
+
+	public String getTypeAttribut( int idxClasse, int idxAttribut )
+	{
+		return this.getClasse( idxClasse ).getTypeAttribut( idxAttribut );
+	}
+
+
+	public void setValeurAttribut( int idxClasse, int idxAttribut, String valeur )
+	{
+		this.getClasse( idxClasse ).setValeurAttribut( idxAttribut, valeur );
+	}
+
+	public String getValeurAttribut( int idxClasse, int idxAttribut )
+	{
+		return this.getClasse( idxClasse ).getValeurAttribut( idxAttribut );
+	}
+
+
+	public void addProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	{
+		this.getClasse( idxClasse ).addProprieteAttribut( idxAttribut, propriete );
+	}
+
+
+	public void setProprieteAttribut( int idxClasse, int idxAttribut, int idxPropriete, String propriete )
+	{
+		this.getClasse( idxClasse ).setProprieteAttribut( idxAttribut, idxPropriete, propriete );
+	}
+
+	public String getProprietesAttribut( int idxClasse, int idxAttribut, int idxPropriete )
+	{
+		return this.getClasse( idxClasse ).getProprietesAttribut( idxAttribut, idxPropriete );
+	}
+
+
+	public void removeProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	{
+		this.getClasse( idxClasse ).removeProprieteAttribut( idxAttribut, propriete );
+	}
+
+
+	public void addStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	{
+		this.getClasse( idxClasse ).addStereotypeAttribut( idxAttribut, stereotype );
+	}
+
+
+	public void setStereotypeAttribut( int idxClasse, int idxAttribut, int idxStereotype, String stereotype )
+	{
+		this.getClasse( idxClasse ).setStereotypeAttribut( idxAttribut, idxStereotype, stereotype );
+	}
+
+	public String getStereotypesAttribut( int idxClasse, int idxAttribut, int idxStereotype )
+	{
+		return this.getClasse( idxClasse ).getStereotypesAttribut( idxAttribut, idxStereotype );
+	}
+
+
+	public void removeStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	{
+		this.getClasse( idxClasse ).removeStereotypeAttribut( idxAttribut, stereotype );
+	}
+
 
 	// --------------------------------------- //
 	// Modification de la classe ConstanteEnum //
@@ -315,6 +563,11 @@ public class Projet
 		this.getClasse( idxClasse ).setNomConstanteEnum( idxConstante, nomConstante );
 	}
 
+	public String getNomConstanteEnum( int idxClasse, int idxConstante )
+	{
+		return this.getClasse( idxClasse ).getNomConstanteEnum( idxConstante );
+	}
+
 
 	public void addTypeConstanteEnum( int idxClasse, int idxConstante, String type )
 	{
@@ -327,9 +580,25 @@ public class Projet
 		this.getClasse( idxClasse ).setTypeConstanteEnum( idxConstante, idxType, type );
 	}
 
-
-	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	public String getTypeConstanteEnum( int idxClasse, int idxConstante, int idxType )
 	{
-		this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, nomConstante );
+		return this.getClasse( idxClasse ).getTypeConstanteEnum( idxConstante, idxType );
+	}
+
+
+	public void addParametreConstanteEnum( int idxClasse, int idxConstante )
+	{
+		this.getClasse( idxClasse ).addParametreConstanteEnum( idxConstante );
+	}
+
+
+	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, int idxParametre, String nomParametre )
+	{
+		this.getClasse( idxClasse ).setNomParametreConstanteEnum( idxConstante, idxParametre, nomParametre );
+	}
+
+	public String getNomParametreConstanteEnum( int idxClasse, int idxConstante, int idxParametre )
+	{
+		return this.getClasse( idxClasse ).getNomParametreConstanteEnum( idxConstante, idxParametre );
 	}
 }

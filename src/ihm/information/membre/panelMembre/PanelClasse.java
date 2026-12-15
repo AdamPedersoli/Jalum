@@ -17,7 +17,7 @@ public class PanelClasse extends PanelMembre
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		super.btnTitreMembre = new BtnTitreFichier( "Nom Dossier" ); // A récupérer par XML
+		super.btnTitreMembre = new BtnTitreFichier( super.panelInformation.getNomProjet() );
 		StyleOutils.removeStyleBtn( super.btnTitreMembre );
 
 		super.btnTitreMembre.setMaximumSize( new Dimension( Integer.MAX_VALUE, super.btnTitreMembre.getPreferredSize().height ) );
@@ -29,17 +29,15 @@ public class PanelClasse extends PanelMembre
 
 		super.setClassVisible( !super.estActif );
 
-		this.addClass( "Ethan" );
-		this.addClass( "Alexis" );
-		this.addClass( "Adam" );
-		this.addClass( "Lucas" );
+		for ( int cpt = 0 ; cpt < super.panelInformation.getSizeClasse() ; cpt++ )
+			this.addClasse( super.panelInformation.getNomClasse( cpt ) );
 	}
 
 
-	public void addClass( String nomClasse )
+	public void addClasse( String nomClasse )
 	{
-		BtnClasse btnClass = new BtnClasse( nomClasse );
-		super.addMembre( btnClass );
+		BtnClasse btnClasse = new BtnClasse( nomClasse );
+		super.addMembre( btnClasse );
 	}
 
 

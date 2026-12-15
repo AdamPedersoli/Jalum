@@ -5,9 +5,7 @@ import java.awt.event.*;
 import javax.swing.*;
 import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
-import src.ihm.configuration.choix.PanelChoixDeclaration;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
-import src.metier.Declaration;
 import src.metier.Visibilite;
 
 public class PanelInfo extends JPanel implements ActionListener
@@ -64,7 +62,7 @@ public class PanelInfo extends JPanel implements ActionListener
         JPanel panelVisibilite = new JPanel( new BorderLayout() );
         StyleOutils.setBackground(panelVisibilite, null);
 
-        JLabel lblVisibilite = new JLabel("Déclaration");
+        JLabel lblVisibilite = new JLabel("Visibilite");
 
         this.cmbVisibilite = StyleOutils.getCombo();
         this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
