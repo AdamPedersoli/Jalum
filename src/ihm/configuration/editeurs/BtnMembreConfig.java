@@ -18,6 +18,7 @@ public class BtnMembreConfig extends ItemListeBtn
 			this.setPrefixe( String.valueOf( visibilite ) );
 
 		this.afficherFleche( true );
+		this.afficherCroix( true );
 	}
 
 

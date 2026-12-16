@@ -187,6 +187,24 @@ public class SectionDepliable extends JPanel implements ActionListener
 		this.repaint();
 	}
 
+	public void supprimerComposant( JComponent composant )
+	{
+		this.lstComposants.remove( composant );
+		this.majCompteur();
+		this.revalidate();
+		this.repaint();
+	}
+
+	public void supprimerItem( ItemListeBtn item )
+	{
+		this.lstItems.remove( item );
+		this.lstComposants.remove( item );
+		this.panelContenu.remove(item);
+		this.majCompteur();
+		this.revalidate();
+		this.repaint();
+	}
+
 
 	public void vider()
 	{
@@ -289,7 +307,6 @@ public class SectionDepliable extends JPanel implements ActionListener
 		for ( int i = 0; i < this.panelContenu.getComponentCount(); i++ )
 			if ( this.panelContenu.getComponent( i ) == comp )
 				return i;
-
 		return -1;
 	}
 
@@ -352,7 +369,7 @@ public class SectionDepliable extends JPanel implements ActionListener
 	}
 
 
-	@Override
+	
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.btnEntete )

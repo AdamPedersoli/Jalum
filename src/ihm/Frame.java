@@ -21,11 +21,11 @@ public class Frame extends JFrame
 
 	public Frame( Controleur ctrl )
 	{
-		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-		this.setMinimumSize( Toolkit.getDefaultToolkit().getScreenSize() );
+
+		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 
 		/*-------------------------*/
 		// Creation des composants //

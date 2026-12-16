@@ -2,9 +2,7 @@ package src.ihm.information;
 
 import java.awt.BorderLayout;
 import java.util.List;
-
 import javax.swing.JPanel;
-
 import src.Controleur;
 import src.ihm.StyleOutils;
 import src.ihm.composants.ItemListeBtn;
