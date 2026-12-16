@@ -3,11 +3,12 @@ package src.ihm.menuBar;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
+import java.io.File;
+import java.io.IOException;
 import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
-
 import src.Controleur;
 import src.ihm.StyleOutils;
 
@@ -18,6 +19,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 	private BtnMenuBar	btnImporter;
 	private BtnMenuBar	btnEnregistrer;
 	private BtnMenuBar	btnEnregistrerSous;
+	private BtnMenuBar	btnExporter;
 	private BtnMenuBar	btnLiaison;
 
 	public PanelMenuBar(Controleur ctrl)
@@ -34,6 +36,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnImporter = new BtnMenuBar( "Importer" );
 		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
+		this.btnExporter = new BtnMenuBar( "Exporter PDF" );
 		this.btnLiaison = new BtnMenuBar( "Choix Liaison" );
 
 		/*-------------------------------*/
@@ -42,6 +45,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.add( this.btnImporter );
 		this.add( this.btnEnregistrer );
 		this.add( this.btnEnregistrerSous );
+		this.add( this.btnExporter );
 		this.add( this.btnLiaison );
 
 		/*---------------------------*/
@@ -50,6 +54,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnImporter.addActionListener( this );
 		this.btnEnregistrer.addActionListener( this );
 		this.btnEnregistrerSous.addActionListener( this );
+		this.btnExporter.addActionListener( this );
 		this.btnLiaison.addActionListener( this );
 	}
 
@@ -77,6 +82,10 @@ public class PanelMenuBar extends JPanel implements ActionListener
 			if ( resultat == JFileChooser.APPROVE_OPTION )
 				this.ctrl.enregistrerSous( selecteur.getSelectedFile() );
 		}
+		else if ( e.getSource() == this.btnExporter )
+		{
+			this.exporterPdf();
+		}
 		else if ( e.getSource() == this.btnLiaison )
 		{
 			this.ctrl.changerChoixLiaisons();
@@ -96,5 +105,32 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		selecteur.setDialogTitle( dialogTitle );
 
 		return selecteur;
+	}
+
+
+	private void exporterPdf()
+	{
+		StyleOutils.setTextFR();
+
+		JFileChooser selecteur = new JFileChooser();
+		selecteur.setFileFilter( new FileNameExtensionFilter( "Fichiers PDF (*.pdf)", "pdf" ) );
+		selecteur.setAcceptAllFileFilterUsed( false );
+		selecteur.setDialogTitle( "Exporter en PDF" );
+
+		if ( selecteur.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION )
+			return;
+
+		File fichier = selecteur.getSelectedFile();
+		if ( !fichier.getName().toLowerCase().endsWith( ".pdf" ) )
+			fichier = new File( fichier.getAbsolutePath() + ".pdf" );
+
+		try
+		{
+			this.ctrl.exporter( fichier );
+		}
+		catch ( IOException err )
+		{
+			JOptionPane.showMessageDialog( this, "Export impossible : " + err.getMessage() );
+		}
 	}
 }

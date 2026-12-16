@@ -5,10 +5,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.List;
-
 import javax.swing.JFrame;
 import javax.swing.JScrollPane;
-
 import src.Controleur;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
@@ -21,11 +19,12 @@ public class Frame extends JFrame
 	private PanelConfiguration	panelConfiguration;
 	private PanelInformation	panelInformation;
 
-	public Frame(Controleur ctrl)
+	public Frame( Controleur ctrl )
 	{
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
+		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 		this.setMinimumSize( Toolkit.getDefaultToolkit().getScreenSize() );
 
 		/*-------------------------*/
@@ -50,9 +49,12 @@ public class Frame extends JFrame
 		this.add( this.panelInformation, BorderLayout.WEST );
 
 		this.setVisible( true );
-		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 	}
 
+	public PanelVision getPanelVision()
+	{
+		return this.panelVision;
+	}
 
 	/*---------------------------*/
 	/* Mise à jour de la Vision */

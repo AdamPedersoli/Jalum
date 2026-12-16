@@ -53,6 +53,40 @@ public class PanelVision extends JPanel
 	}
 
 
+	/*---------------------------------------*/
+	/* Dimensions des blocs pour l'export PDF */
+	/* (à l'échelle du zoom affiché)          */
+	/*---------------------------------------*/
+	public int getSizeBloc()
+	{
+		return this.lstBlocs.size();
+	}
+
+
+	public int getXBloc( int idx )
+	{
+		return (int) (this.lstBlocs.get( idx ).getX() * this.zoom);
+	}
+
+
+	public int getYBloc( int idx )
+	{
+		return (int) (this.lstBlocs.get( idx ).getY() * this.zoom);
+	}
+
+
+	public int getWidth( int idx )
+	{
+		return (int) Math.ceil( this.lstBlocs.get( idx ).getLargeur() * this.zoom );
+	}
+
+
+	public int getHeight( int idx )
+	{
+		return (int) Math.ceil( this.lstBlocs.get( idx ).getHauteur() * this.zoom );
+	}
+
+
 	private void genererExemple()
 	{
 		List<String> lstConstantes = new ArrayList<String>();

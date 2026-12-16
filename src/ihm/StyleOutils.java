@@ -118,6 +118,10 @@ public class StyleOutils {
 		UIManager.put("FileChooser.detailsViewButtonToolTipText", "Détails");
 	}
 
+	public static void setTxtChooserFr() {
+		StyleOutils.setTextFR();
+	}
+
 	/*----------------------------------------*/
 	/* Classes internes nommées de composants */
 	/*----------------------------------------*/
