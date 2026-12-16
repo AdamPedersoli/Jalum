@@ -6,7 +6,7 @@ import java.util.List;
 public class ConstanteEnum
 {
 	private String			nom;
-	private List<String>	lstNomVariable;
+	private List<String>	lstParametres;
 
 	public ConstanteEnum()
 	{
@@ -14,10 +14,10 @@ public class ConstanteEnum
 	}
 
 
-	public ConstanteEnum(String nom, ArrayList<String> lstNomVariable)
+	public ConstanteEnum(String nom, List<String> lstParametres)
 	{
 		this.nom			= nom;
-		this.lstNomVariable	= lstNomVariable;
+		this.lstParametres	= lstParametres;
 	}
 
 
@@ -29,25 +29,17 @@ public class ConstanteEnum
 	}
 
 
-	public void addType( String nomVariable )
-	{
-		if ( nomVariable == null )
-			return;
-		this.lstNomVariable.add( nomVariable );
-	}
-
-
-	public void setType( int idxType, String type )
-	{
-		if ( type == null )
-			return;
-		this.lstNomVariable.set( idxType, type );
-	}
-
-
 	public void addParametre()
 	{
-		this.lstNomVariable.add( "" );
+		this.lstParametres.add( "" );
+	}
+
+
+	public void addParametre( String nomParametre )
+	{
+		if ( nomParametre == null )
+			return;
+		this.lstParametres.add( nomParametre );
 	}
 
 
@@ -55,7 +47,8 @@ public class ConstanteEnum
 	{
 		if ( nomParametre == null )
 			return;
-		this.lstNomVariable.set( idxParametre, nomParametre );
+		if ( idxParametre >= 0 && idxParametre < this.lstParametres.size() )
+			this.lstParametres.set( idxParametre, nomParametre );
 	}
 
 
@@ -65,22 +58,24 @@ public class ConstanteEnum
 	}
 
 
-	public List<String> getLstNomVariable()
+	public List<String> getLstParametres()
 	{
-		return this.lstNomVariable;
+		return this.lstParametres;
 	}
 
 
 	public String toString()
 	{
-		if ( this.lstNomVariable.isEmpty() )
-			return this.nom;
+		String nomAffiche = (this.nom != null) ? this.nom : "";
 
-		String lstNomVariable = "";
+		if ( this.lstParametres.isEmpty() )
+			return nomAffiche;
 
-		for ( String v : this.lstNomVariable )
-			lstNomVariable += v + ", ";
+		String params = "";
 
-		return this.nom + " ( " + lstNomVariable.substring( 0, lstNomVariable.length() - 2 ) + " )";
+		for ( String v : this.lstParametres )
+			params += v + ", ";
+
+		return nomAffiche + " ( " + params.substring( 0, params.length() - 2 ) + " )";
 	}
 }

@@ -15,5 +15,4 @@ public class Constructeur extends MembreClasse
 	{
 		super( nom, lstParametres, visibilite );
 	}
-
 }

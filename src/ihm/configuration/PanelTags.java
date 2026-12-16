@@ -15,8 +15,8 @@ public class PanelTags extends JPanel
 
 	public PanelTags(GestionTag gestionTag)
 	{
-		this.gestionTag = gestionTag;
-		this.lstTags = new ArrayList<PanelTag>();
+		this.gestionTag	= gestionTag;
+		this.lstTags	= new ArrayList<PanelTag>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -28,7 +28,20 @@ public class PanelTags extends JPanel
 		for ( PanelTag panel : this.lstTags )
 			if ( panel.getTag().equalsIgnoreCase( txt ) )
 				return true;
+
 		return false;
+	}
+
+
+	public void vider()
+	{
+		this.lstTags.clear();
+		this.removeAll();
+
+		this.revalidate();
+		if ( this.getParent() != null )
+			this.getParent().revalidate();
+		this.repaint();
 	}
 
 

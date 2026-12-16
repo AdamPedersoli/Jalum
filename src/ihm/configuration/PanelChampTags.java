@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
@@ -11,7 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import src.ihm.StyleOutils;
-import src.ihm.configuration.btnFleche.BtnFleche;
+import src.ihm.composants.BtnFleche;
 
 public class PanelChampTags extends JPanel implements ActionListener
 {
@@ -31,16 +32,16 @@ public class PanelChampTags extends JPanel implements ActionListener
 		StyleOutils.setBackground( panelLigne, null );
 		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
 
-		JLabel lblTitre = new JLabel( libelle );
+		JLabel	lblTitre	= new JLabel( libelle );
 
-		JPanel panelSaisie = new JPanel( new BorderLayout( 5, 0 ) );
+		JPanel	panelSaisie	= new JPanel( new BorderLayout( 5, 0 ) );
 		StyleOutils.setBackground( panelSaisie, null );
 
 		this.txtSaisie = StyleOutils.getTxt();
 		StyleOutils.addSyleTxt( this.txtSaisie );
 
-		this.panelListeTags = new PanelTags( gestionTag );
-		this.btnFleche = new BtnFleche( this.panelListeTags );
+		this.panelListeTags	= new PanelTags( gestionTag );
+		this.btnFleche		= new BtnFleche( this.panelListeTags );
 
 		panelSaisie.setPreferredSize( dimChamp );
 		panelSaisie.add( this.txtSaisie, BorderLayout.CENTER );
@@ -53,6 +54,26 @@ public class PanelChampTags extends JPanel implements ActionListener
 		this.add( this.panelListeTags );
 
 		this.txtSaisie.addActionListener( this );
+	}
+
+
+	public void chargerTags( List<String> lstTags )
+	{
+		this.panelListeTags.vider();
+
+		if ( lstTags != null && !lstTags.isEmpty() )
+		{
+			for ( String tag : lstTags )
+				this.panelListeTags.ajouterTag( tag );
+
+			this.btnFleche.setActif( true );
+		} else
+		{
+			this.btnFleche.setActif( false );
+		}
+
+		this.revalidate();
+		this.repaint();
 	}
 
 

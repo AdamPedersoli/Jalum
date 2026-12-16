@@ -1,6 +1,7 @@
 package src.ihm.configuration;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -9,6 +10,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import src.ihm.StyleOutils;
+import src.ihm.composants.BtnSupprimer;
+
 
 public class PanelTag extends JPanel implements ActionListener
 {
@@ -19,11 +22,12 @@ public class PanelTag extends JPanel implements ActionListener
 
 	public PanelTag(PanelTags panelTags, String tag)
 	{
-		this.panelTags = panelTags;
-		this.tag = tag;
+		this.panelTags	= panelTags;
+		this.tag		= tag;
 
 		this.setLayout( new BorderLayout() );
 		this.setBorder( BorderFactory.createEmptyBorder( 5, 0, 0, 0 ) );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
 		StyleOutils.setBackground( this, null );
 
 		/*-------------------------*/

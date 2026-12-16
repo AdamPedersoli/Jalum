@@ -3,6 +3,7 @@ package src.xml;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.jdom2.DocType;
@@ -61,23 +62,8 @@ public class EcritureXML
 		{
 			Element elemClasse = this.ecrireClasse( classe );
 
-			if ( !classe.getLstHeritages().isEmpty() )
-			{
-				Element elemHeritages = new Element( "heritages" );
-				for ( Classe classeHerite : classe.getLstHeritages() )
-					elemHeritages.addContent( this.ecrireSoustypage( classeHerite, "heritage" ) );
-
-				elemClasse.addContent( elemHeritages );
-			}
-
-			if ( !classe.getLstImplementations().isEmpty() )
-			{
-				Element elemImplements = new Element( "implementations" );
-				for ( Classe classeImplemente : classe.getLstImplementations() )
-					elemImplements.addContent( this.ecrireSoustypage( classeImplemente, "implementation" ) );
-
-				elemClasse.addContent( elemImplements );
-			}
+			this.ajouterNomsClasses( elemClasse, "heritages", "heritage", classe.getLstHeritages() );
+			this.ajouterNomsClasses( elemClasse, "implementations", "implementation", classe.getLstImplementations() );
 
 			if ( !classe.getLstConstantesEnum().isEmpty() )
 			{
@@ -97,13 +83,13 @@ public class EcritureXML
 				elemClasse.addContent( elemAttributs );
 			}
 
-			if ( !classe.getLstConstructeur().isEmpty() )
+			if ( !classe.getLstConstructeurs().isEmpty() )
 			{
-				Element elemConstructeur = new Element( "constructeurs" );
-				for ( Constructeur constructeur : classe.getLstConstructeur() )
-					elemConstructeur.addContent( this.ecrireConstructeur( constructeur ) );
+				Element elemConstructeurs = new Element( "constructeurs" );
+				for ( Constructeur constructeur : classe.getLstConstructeurs() )
+					elemConstructeurs.addContent( this.ecrireConstructeur( constructeur ) );
 
-				elemClasse.addContent( elemConstructeur );
+				elemClasse.addContent( elemConstructeurs );
 			}
 
 			if ( !classe.getLstMethodes().isEmpty() )
@@ -115,23 +101,8 @@ public class EcritureXML
 				elemClasse.addContent( elemMethodes );
 			}
 
-			if ( classe.getProprietes() != null && !classe.getProprietes().isEmpty() )
-			{
-				Element elemProprietes = new Element( "proprietes" );
-				for ( String propriete : classe.getProprietes() )
-					elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-				elemClasse.addContent( elemProprietes );
-			}
-
-			if ( classe.getStereotypes() != null && !classe.getStereotypes().isEmpty() )
-			{
-				Element elemStereotypes = new Element( "stereotypes" );
-				for ( String stereotype : classe.getStereotypes() )
-					elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-				elemClasse.addContent( elemStereotypes );
-			}
+			this.ajouterListeTexte( elemClasse, "proprietes", "propriete", classe.getProprietes() );
+			this.ajouterListeTexte( elemClasse, "stereotypes", "stereotype", classe.getStereotypes() );
 
 			racine.addContent( elemClasse );
 		}
@@ -156,27 +127,13 @@ public class EcritureXML
 	}
 
 
-	private Element ecrireSoustypage( Classe classe, String type )
-	{
-		Element elemSoustypage = new Element( type );
-		elemSoustypage.setText( classe.getNom() );
-		return elemSoustypage;
-	}
-
-
 	private Element ecrireConstanteEnum( ConstanteEnum constante )
 	{
 		Element elemConstante = new Element( "constanteEnum" );
 
 		elemConstante.addContent( new Element( "nomConstanteEnum" ).setText( constante.getNom() ) );
-		if ( !constante.getLstNomVariable().isEmpty() )
-		{
-			Element elemValeursConstante = new Element( "valeursConstanteEnum" );
-			for ( String valeurConstante : constante.getLstNomVariable() )
-				elemValeursConstante.addContent( new Element( "valeurConstanteEnum" ).setText( valeurConstante ) );
+		this.ajouterListeTexte( elemConstante, "valeursConstanteEnum", "valeurConstanteEnum", constante.getLstParametres() );
 
-			elemConstante.addContent( elemValeursConstante );
-		}
 		return elemConstante;
 	}
 
@@ -200,23 +157,8 @@ public class EcritureXML
 		if ( attribut.getValeur() != null && !attribut.getValeur().isBlank() )
 			elemAttribut.addContent( new Element( "valeurConstanteEnum" ).setText( attribut.getValeur() ) );
 
-		if ( attribut.getProprietes() != null && !attribut.getProprietes().isEmpty() )
-		{
-			Element elemProprietes = new Element( "proprietes" );
-			for ( String propriete : attribut.getProprietes() )
-				elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-			elemAttribut.addContent( elemProprietes );
-		}
-
-		if ( attribut.getStereotypes() != null && !attribut.getStereotypes().isEmpty() )
-		{
-			Element elemStereotypes = new Element( "stereotypes" );
-			for ( String stereotype : attribut.getStereotypes() )
-				elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-			elemAttribut.addContent( elemStereotypes );
-		}
+		this.ajouterListeTexte( elemAttribut, "proprietes", "propriete", attribut.getProprietes() );
+		this.ajouterListeTexte( elemAttribut, "stereotypes", "stereotype", attribut.getStereotypes() );
 
 		return elemAttribut;
 	}
@@ -229,11 +171,7 @@ public class EcritureXML
 		if ( constructeur.getVisibilite() != null )
 			elemConstructeur.setAttribute( "visibilite", String.valueOf( constructeur.getVisibilite().getVisibilite() ) );
 
-		if ( !constructeur.getLstVariables().isEmpty() )
-		{
-			Element elemParametres = this.ecrireParametres( constructeur.getLstVariables() );
-			elemConstructeur.addContent( elemParametres );
-		}
+		this.ajouterParametres( elemConstructeur, constructeur.getLstParametres() );
 
 		return elemConstructeur;
 	}
@@ -252,48 +190,58 @@ public class EcritureXML
 		elemMethode.addContent( new Element( "typeRetour" ).setText( methode.getTypeRetour() ) );
 		elemMethode.addContent( new Element( "nomMethode" ).setText( methode.getNom() ) );
 
-		if ( methode.getLstVariables() != null && !methode.getLstVariables().isEmpty() )
-		{
-			Element elemParametres = this.ecrireParametres( methode.getLstVariables() );
-			elemMethode.addContent( elemParametres );
-		}
-
-		if ( methode.getProprietes() != null && !methode.getProprietes().isEmpty() )
-		{
-			Element elemProprietes = new Element( "proprietes" );
-			for ( String propriete : methode.getProprietes() )
-				elemProprietes.addContent( new Element( "propriete" ).setText( propriete ) );
-
-			elemMethode.addContent( elemProprietes );
-		}
-
-		if ( methode.getStereotypes() != null && !methode.getStereotypes().isEmpty() )
-		{
-			Element elemStereotypes = new Element( "stereotypes" );
-			for ( String stereotype : methode.getStereotypes() )
-				elemStereotypes.addContent( new Element( "stereotype" ).setText( stereotype ) );
-
-			elemMethode.addContent( elemStereotypes );
-		}
+		this.ajouterParametres( elemMethode, methode.getLstParametres() );
+		this.ajouterListeTexte( elemMethode, "proprietes", "propriete", methode.getProprietes() );
+		this.ajouterListeTexte( elemMethode, "stereotypes", "stereotype", methode.getStereotypes() );
 
 		return elemMethode;
 	}
 
 
-	private Element ecrireParametres( List<Variable> lstVariable )
+	private void ajouterParametres( Element parent, List<Variable> lstVariables )
 	{
-		Element elemParamatres = new Element( "parametres" );
+		if ( lstVariables == null || lstVariables.isEmpty() )
+			return;
 
-		for ( Variable variable : lstVariable )
+		Element elemParametres = new Element( "parametres" );
+
+		for ( Variable variable : lstVariables )
 		{
-			Element elemParamatre = new Element( "parametre" );
+			Element elemParametre = new Element( "parametre" );
 
-			elemParamatre.addContent( new Element( "type" ).setText( variable.getType() ) );
-			elemParamatre.addContent( new Element( "nomParametre" ).setText( variable.getNom() ) );
+			elemParametre.addContent( new Element( "type" ).setText( variable.getType() ) );
+			elemParametre.addContent( new Element( "nomParametre" ).setText( variable.getNom() ) );
 
-			elemParamatres.addContent( elemParamatre );
+			elemParametres.addContent( elemParametre );
 		}
 
-		return elemParamatres;
+		parent.addContent( elemParametres );
+	}
+
+
+	private void ajouterListeTexte( Element parent, String nomConteneur, String nomElement, List<String> valeurs )
+	{
+		if ( valeurs == null || valeurs.isEmpty() )
+			return;
+
+		Element elemConteneur = new Element( nomConteneur );
+
+		for ( String valeur : valeurs )
+			elemConteneur.addContent( new Element( nomElement ).setText( valeur ) );
+
+		parent.addContent( elemConteneur );
+	}
+
+
+	private void ajouterNomsClasses( Element parent, String nomConteneur, String nomElement, List<Classe> lstClasses )
+	{
+		if ( lstClasses == null || lstClasses.isEmpty() )
+			return;
+
+		List<String> noms = new ArrayList<String>();
+		for ( Classe c : lstClasses )
+			noms.add( c.getNom() );
+
+		this.ajouterListeTexte( parent, nomConteneur, nomElement, noms );
 	}
 }

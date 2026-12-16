@@ -40,11 +40,9 @@ public class Attribut
 	}
 
 
-	// ---------- //
-	// Accesseurs //
-	// ---------- //
-
-
+	/*------------*/
+	/* Accesseurs */
+	/*------------*/
 	public Portee getPortee()
 	{
 		return this.portee;
@@ -99,11 +97,15 @@ public class Attribut
 	}
 
 
-	// ------------- //
-	// Modificateurs //
-	// ------------- //
+	public boolean estStatique()
+	{
+		return this.portee == Portee.CLASSE;
+	}
 
 
+	/*---------------*/
+	/* Modificateurs */
+	/*---------------*/
 	public void setPortee( Portee portee )
 	{
 		if ( portee != null )
@@ -113,9 +115,8 @@ public class Attribut
 
 	public void setVisibilite( Visibilite visibilite )
 	{
-		if ( visibilite == null )
-			return;
-		this.visibilite = visibilite;
+		if ( visibilite != null )
+			this.visibilite = visibilite;
 	}
 
 
@@ -127,9 +128,8 @@ public class Attribut
 
 	public void setVariable( Variable variable )
 	{
-		if ( variable == null )
-			return;
-		this.variable = variable;
+		if ( variable != null )
+			this.variable = variable;
 	}
 
 
@@ -141,7 +141,7 @@ public class Attribut
 
 	public void setType( String type )
 	{
-		this.variable.setParametre( type );
+		this.variable.setType( type );
 	}
 
 
@@ -167,7 +167,8 @@ public class Attribut
 
 	public void setPropriete( int idxPropriete, String propriete )
 	{
-		this.proprietes.set( idxPropriete, propriete );
+		if ( idxPropriete >= 0 && idxPropriete < this.proprietes.size() )
+			this.proprietes.set( idxPropriete, propriete );
 	}
 
 
@@ -187,7 +188,8 @@ public class Attribut
 
 	public void setStereotype( int idxStereotype, String stereotype )
 	{
-		this.stereotypes.set( idxStereotype, stereotype );
+		if ( idxStereotype >= 0 && idxStereotype < this.stereotypes.size() )
+			this.stereotypes.set( idxStereotype, stereotype );
 	}
 
 
@@ -199,7 +201,8 @@ public class Attribut
 
 	public String toString()
 	{
-		String res = this.visibilite.getVisibilite() + " " + this.variable;
+		char	symboleVisibilite	= (this.visibilite != null) ? this.visibilite.getVisibilite() : '-';
+		String	res					= symboleVisibilite + " " + this.variable;
 
 		if ( this.multiplicite != null && !this.multiplicite.isBlank() && !this.multiplicite.equals( "1" ) )
 			res += " [" + this.multiplicite + "]";

@@ -4,88 +4,79 @@ import java.util.List;
 
 public abstract class MembreClasse
 {
-	protected String		nom;
-	private List<Variable>	lstVariables;
-	protected Visibilite	visibilite;
+	protected String			nom;
+	protected List<Variable>	lstParametres;
+	protected Visibilite		visibilite;
 
-	protected MembreClasse(String nom, List<Variable> lstVariables, Visibilite visibilite)
+	protected MembreClasse(String nom, List<Variable> lstParametres, Visibilite visibilite)
 	{
-		this.nom = nom;
-		this.lstVariables = lstVariables;
-		this.visibilite = visibilite;
+		this.nom			= nom;
+		this.lstParametres	= lstParametres;
+		this.visibilite		= visibilite;
 	}
 
 
-	public void addVariable( Variable variable )
-	{
-		if ( variable == null )
-			return;
-		this.lstVariables.add( variable );
-	}
-
-	// -------------------------------------- //
-	// Modification de la classe MembreClasse //
-	// -------------------------------------- //
-
-
+	/*---------------*/
+	/* Modificateurs */
+	/*---------------*/
 	public void setNom( String nom )
 	{
 		this.nom = nom;
 	}
 
 
+	public void setVisibilite( Visibilite visibilite )
+	{
+		if ( visibilite != null )
+			this.visibilite = visibilite;
+	}
+
+
 	public void setVisibilite( char visibilite )
 	{
-		this.visibilite = Visibilite.getConstante( visibilite );
+		this.setVisibilite( Visibilite.getConstante( visibilite ) );
 	}
 
 
-	// ---------------------------------- //
-	// Modification de la classe Varaible //
-	// ---------------------------------- //
-	public void setNomParametre( int idxVariable, String nomVariable )
+	public void addParametre()
 	{
-		this.lstVariables.get( idxVariable ).setNom( nomVariable );
+		this.lstParametres.add( new Variable() );
 	}
 
 
-	public void setTypeParametre( int idxVariable, String typeVariable )
+	public void addParametre( Variable parametre )
 	{
-		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
+		if ( parametre != null )
+			this.lstParametres.add( parametre );
 	}
 
 
-	public void addVariable()
+	public void setNomParametre( int idxParametre, String nomParametre )
 	{
-		this.lstVariables.add( new Variable() );
+		if ( idxParametre >= 0 && idxParametre < this.lstParametres.size() )
+			this.lstParametres.get( idxParametre ).setNom( nomParametre );
 	}
 
 
-	public void setNomVariable( int idxVariable, String nomVariable )
+	public void setTypeParametre( int idxParametre, String typeParametre )
 	{
-		this.lstVariables.get( idxVariable ).setNom( nomVariable );
+		if ( idxParametre >= 0 && idxParametre < this.lstParametres.size() )
+			this.lstParametres.get( idxParametre ).setType( typeParametre );
 	}
 
 
-	public void setTypeVariable( int idxVariable, String typeVariable )
-	{
-		this.lstVariables.get( idxVariable ).setParametre( typeVariable );
-	}
-
-	// ------------------------------ //
-	// Accesseurs de la classe Classe //
-	// ------------------------------ //
-
-
+	/*------------*/
+	/* Accesseurs */
+	/*------------*/
 	public String getNom()
 	{
 		return this.nom;
 	}
 
 
-	public List<Variable> getLstVariables()
+	public List<Variable> getLstParametres()
 	{
-		return this.lstVariables;
+		return this.lstParametres;
 	}
 
 
@@ -97,11 +88,17 @@ public abstract class MembreClasse
 
 	public String toString()
 	{
-		String lstVariable = "";
+		String params = "";
 
-		for ( Variable v : this.lstVariables )
-			lstVariable += v + ", ";
+		for ( Variable v : this.lstParametres )
+			params += v + ", ";
 
-		return this.visibilite.getVisibilite() + " " + this.nom + lstVariable.substring( 0, lstVariable.length() - 2 );
+		if ( !params.isEmpty() )
+			params = params.substring( 0, params.length() - 2 );
+
+		char	symboleVisibilite	= (this.visibilite != null) ? this.visibilite.getVisibilite() : '+';
+		String	nomAffiche			= (this.nom != null) ? this.nom : "";
+
+		return symboleVisibilite + " " + nomAffiche + "(" + params + ")";
 	}
 }

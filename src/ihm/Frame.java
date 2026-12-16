@@ -4,8 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Toolkit;
-import java.io.File;
-import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.JFrame;
@@ -14,364 +12,170 @@ import javax.swing.JScrollPane;
 import src.Controleur;
 import src.ihm.configuration.PanelConfiguration;
 import src.ihm.information.PanelInformation;
-import src.ihm.menu_bar.PanelMenuBar;
+import src.ihm.menuBar.PanelMenuBar;
 import src.ihm.vision.PanelVision;
 
 public class Frame extends JFrame
 {
-	private Controleur					ctrl;
-	private PanelVision					panelVision;
-
-	private List<PanelConfiguration>	lstPanelConfiguration;
+	private PanelVision			panelVision;
+	private PanelConfiguration	panelConfiguration;
+	private PanelInformation	panelInformation;
 
 	public Frame(Controleur ctrl)
 	{
-		this.ctrl = ctrl;
-		this.lstPanelConfiguration = new ArrayList<PanelConfiguration>();
-
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
 		this.setMinimumSize( Toolkit.getDefaultToolkit().getScreenSize() );
 
-		PanelMenuBar panelMenuBar;
-		PanelConfiguration panelConfiguration;
-		PanelInformation panelInformation;
-		JScrollPane scrollPane;
-
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		panelMenuBar = new PanelMenuBar( this );
-		panelConfiguration = new PanelConfiguration( this );
-		this.lstPanelConfiguration.add( panelConfiguration );
+		PanelMenuBar panelMenuBar = new PanelMenuBar( ctrl );
+		this.panelConfiguration	= new PanelConfiguration( ctrl );
+		this.panelInformation	= new PanelInformation( ctrl );
+		this.panelVision		= new PanelVision( ctrl );
 
-		panelInformation = new PanelInformation( this );
-		this.panelVision = new PanelVision( this );
-
-		scrollPane = new JScrollPane( this.panelVision );
+		JScrollPane scrollPane = new JScrollPane( this.panelVision );
 		scrollPane.setBorder( null );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		panelConfiguration.setPreferredSize( new Dimension( 350, 0 ) );
+		this.panelConfiguration.setPreferredSize( new Dimension( 350, 0 ) );
 
 		this.add( panelMenuBar, BorderLayout.NORTH );
-		this.add( panelConfiguration, BorderLayout.EAST );
+		this.add( this.panelConfiguration, BorderLayout.EAST );
 		this.add( scrollPane, BorderLayout.CENTER );
-		this.add( panelInformation, BorderLayout.WEST );
+		this.add( this.panelInformation, BorderLayout.WEST );
 
 		this.setVisible( true );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
 	}
 
 
-	public void scannerFichier( File path )
-	{
-		this.ctrl.scannerFichier( path );
-	}
-
-
-	public void enregistrer()
-	{
-		this.ctrl.enregistrer();
-	}
-
-
-	public void enregistrerSous( File path )
-	{
-		this.ctrl.enregistrerSous( path );
-	}
-
-
-	private int getIdxClasse( PanelConfiguration panelConfig )
-	{
-		return lstPanelConfiguration.indexOf( panelConfig );
-	}
-
-
+	/*---------------------------*/
+	/* Mise à jour de la Vision */
+	/*---------------------------*/
 	public void viderVision()
 	{
 		this.panelVision.vider();
 	}
 
-	public void changerChoixLiaisons()
-	{
-    	this.panelVision.changerChoixLiaisons();
-	}
 
-
-	public void addClasse( String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+	public void addClasseVision( String nom, String stereotype, boolean estAbstraite, int posX, int posY, List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		this.panelVision.addClasse( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
-	}
-
-	// -------------------------------- //
-	// Modification de la classe Classe //
-	// -------------------------------- //
-
-
-	public void setNomClasse( PanelConfiguration panelConfig, String nomClasse )
-	{
-		this.ctrl.setNomClasse( this.getIdxClasse( panelConfig ), nomClasse );
+		this.panelVision.addClasse( nom, stereotype, estAbstraite, posX, posY, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
-	public void setVisibiliteClasse( PanelConfiguration panelConfig, char visibilite )
+	public void majClasseVision( int idxClasse, String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		this.ctrl.setVisibiliteClasse( this.getIdxClasse( panelConfig ), visibilite );
+		this.panelVision.majClasse( idxClasse, nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
-	public void addProprieteClasse( PanelConfiguration panelConfig, String propriete )
+	public void addLiaisonVision( int idxSource, int idxCible, char type, String multSource, String multCible )
 	{
-		this.ctrl.addProprieteClasse( this.getIdxClasse( panelConfig ), propriete );
+		this.panelVision.addLiaison( idxSource, idxCible, type, multSource, multCible );
 	}
 
 
-	public void setProprieteClasse( PanelConfiguration panelConfig, int idxPropriete, String propriete )
+	public void majTailleVision()
 	{
-		this.ctrl.setProprieteClasse( this.getIdxClasse( panelConfig ), idxPropriete, propriete );
+		this.panelVision.majTaille();
 	}
 
 
-	public void removeProprieteClasse( PanelConfiguration panelConfig, String propriete )
+	public void selectionnerClasseVision( int idxClasse )
 	{
-		this.ctrl.removeProprieteClasse( this.getIdxClasse( panelConfig ), propriete );
+		this.panelVision.selectionnerIndex( idxClasse );
 	}
 
 
-	public void addStereotypeClasse( PanelConfiguration panelConfig, String stereotype )
+	public void changerChoixLiaisons()
 	{
-		this.ctrl.addStereotypeClasse( this.getIdxClasse( panelConfig ), stereotype );
+		this.panelVision.changerChoixLiaisons();
 	}
 
 
-	public void setStereotypeClasse( PanelConfiguration panelConfig, int idxStereotype, String stereotype )
+	/*--------------------------------*/
+	/* Mise à jour de l'Information */
+	/*--------------------------------*/
+	public void majProjetInformation( String nomDossier, List<String> lstNomsClasses )
 	{
-		this.ctrl.setStereotypeClasse( this.getIdxClasse( panelConfig ), idxStereotype, stereotype );
+		this.panelInformation.majProjet( nomDossier, lstNomsClasses );
 	}
 
 
-	public void removeStereotypeClasse( PanelConfiguration panelConfig, String stereotype )
+	public void majRelationsInformation( int nbHeritages, int nbImplementations, int nbAssociations )
 	{
-		this.ctrl.removeStereotypeClasse( this.getIdxClasse( panelConfig ), stereotype );
-	}
-
-	// -------------------------------------- //
-	// Modification de la classe Constructeur //
-	// -------------------------------------- //
-
-
-	public void addConstructeur( PanelConfiguration panelConfig )
-	{
-		this.ctrl.addConstructeur( this.getIdxClasse( panelConfig ) );
+		this.panelInformation.majRelations( nbHeritages, nbImplementations, nbAssociations );
 	}
 
 
-	public void setVisibiliteConstructeur( PanelConfiguration panelConfig, int idxConstructeur, char visibilite )
+	public void selectionnerClasseInformation( int idxClasse )
 	{
-		this.ctrl.setVisibiliteConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, visibilite );
-	}
-
-	// ----------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur )
-	{
-		this.ctrl.addParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur );
+		this.panelInformation.selectionnerClasse( idxClasse );
 	}
 
 
-	public void setNomParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String nomParametre )
+	public void setNomClasseInformation( int idxClasse, String nomClasse )
 	{
-		this.ctrl.setNomParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, nomParametre );
+		this.panelInformation.setNomClasse( idxClasse, nomClasse );
 	}
 
 
-	public void setTypeParametreConstructeur( PanelConfiguration panelConfig, int idxConstructeur, int idxParametre, String typeParametre )
+	/*----------------------------------*/
+	/* Mise à jour de la Configuration */
+	/*----------------------------------*/
+	public void viderConfiguration()
 	{
-		this.ctrl.setTypeParametreConstructeur( this.getIdxClasse( panelConfig ), idxConstructeur, idxParametre, typeParametre );
-	}
-
-	// --------------------------------- //
-	// Modification de la classe Methode //
-	// --------------------------------- //
-
-
-	public void addMethode( PanelConfiguration panelConfig )
-	{
-		this.ctrl.addMethode( this.getIdxClasse( panelConfig ) );
+		this.panelConfiguration.viderConfiguration();
 	}
 
 
-	public void setNomMethode( PanelConfiguration panelConfig, int idxMethode, String nomMethode )
+	public void chargerClasseConfiguration( String nom, String declaration, char visibilite, List<String> lstStereotypes, List<String> lstProprietes )
 	{
-		this.ctrl.setNomMethode( this.getIdxClasse( panelConfig ), idxMethode, nomMethode );
+		this.panelConfiguration.chargerClasse( nom, declaration, visibilite, lstStereotypes, lstProprietes );
 	}
 
 
-	public void setVisibiliteMethode( PanelConfiguration panelConfig, int idxMethode, char visibilite )
+	public void ajouterAttributConfiguration( char visibilite, String nom, String type, List<String> lstStereotypes, List<String> lstProprietes )
 	{
-		this.ctrl.setVisibiliteMethode( this.getIdxClasse( panelConfig ), idxMethode, visibilite );
+		this.panelConfiguration.ajouterAttribut( visibilite, nom, type, lstStereotypes, lstProprietes );
 	}
 
 
-	public void setTypeRetourMethode( PanelConfiguration panelConfig, int idxMethode, String typeRetour )
+	public void ajouterMethodeConfiguration( char visibilite, String nom, List<String> lstStereotypes, List<String> lstProprietes, List<String> lstNomsParams,
+		List<String> lstTypesParams )
 	{
-		this.ctrl.setTypeRetourMethode( this.getIdxClasse( panelConfig ), idxMethode, typeRetour );
-	}
-
-	// ----------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreMethode( PanelConfiguration panelConfig, int idxMethode )
-	{
-		this.ctrl.addParametreMethode( this.getIdxClasse( panelConfig ), idxMethode );
+		this.panelConfiguration.ajouterMethode( visibilite, nom, lstStereotypes, lstProprietes, lstNomsParams, lstTypesParams );
 	}
 
 
-	public void setNomParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String nomParametre )
+	public void ajouterConstructeurConfiguration( char visibilite, String nom, List<String> lstNomsParams, List<String> lstTypesParams )
 	{
-		this.ctrl.setNomParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, nomParametre );
+		this.panelConfiguration.ajouterConstructeur( visibilite, nom, lstNomsParams, typesParamsValides( lstTypesParams ) );
 	}
 
 
-	public void setTypeParametreMethode( PanelConfiguration panelConfig, int idxMethode, int idxParametre, String typeParametre )
+	private List<String> typesParamsValides( List<String> lstTypesParams )
 	{
-		this.ctrl.setTypeParametreMethode( this.getIdxClasse( panelConfig ), idxMethode, idxParametre, typeParametre );
+		return lstTypesParams;
 	}
 
 
-	public void addProprieteMethode( PanelConfiguration panelConfig, int idxMethode, String propriete )
+	public void ajouterConstanteEnumConfiguration( String nom, List<String> lstParametres )
 	{
-		this.ctrl.addProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, propriete );
+		this.panelConfiguration.ajouterConstanteEnum( nom, lstParametres );
 	}
 
 
-	public void setProprieteMethode( PanelConfiguration panelConfig, int idxMethode, int idxPropriete, String propriete )
+	public void setNomClasseConfiguration( String nomClasse )
 	{
-		this.ctrl.setProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, idxPropriete, propriete );
-	}
-
-
-	public void removeProprieteMethode( PanelConfiguration panelConfig, int idxMethode, String propriete )
-	{
-		this.ctrl.removeProprieteMethode( this.getIdxClasse( panelConfig ), idxMethode, propriete );
-	}
-
-
-	public void addStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, String stereotype )
-	{
-		this.ctrl.addStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, stereotype );
-	}
-
-
-	public void setStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, int idxStereotype, String stereotype )
-	{
-		this.ctrl.setStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, idxStereotype, stereotype );
-	}
-
-
-	public void removeStereotypeMethode( PanelConfiguration panelConfig, int idxMethode, String stereotype )
-	{
-		this.ctrl.removeStereotypeMethode( this.getIdxClasse( panelConfig ), idxMethode, stereotype );
-	}
-
-	// ---------------------------------- //
-	// Modification de la classe Attribut //
-	// ---------------------------------- //
-
-
-	public void addAttribut( PanelConfiguration panelConfiguration )
-	{
-		this.ctrl.addAttribut( this.getIdxClasse( panelConfiguration ) );
-	}
-
-
-	public void setNomAttribut( PanelConfiguration panelConfig, int idxAttribut, String nomAttribut )
-	{
-		this.ctrl.setNomAttribut( this.getIdxClasse( panelConfig ), idxAttribut, nomAttribut );
-	}
-
-
-	public void setTypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String typeAttribut )
-	{
-		this.ctrl.setTypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, typeAttribut );
-	}
-
-
-	public void setVisibiliteAttribut( PanelConfiguration panelConfig, int idxAttribut, char visibilite )
-	{
-		this.ctrl.setVisibiliteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, visibilite );
-	}
-
-
-	public void addProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, String propriete )
-	{
-		this.ctrl.addProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, propriete );
-	}
-
-
-	public void setProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, int idxPropriete, String propriete )
-	{
-		this.ctrl.setProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, idxPropriete, propriete );
-	}
-
-
-	public void removeProprieteAttribut( PanelConfiguration panelConfig, int idxAttribut, String propriete )
-	{
-		this.ctrl.removeProprieteAttribut( this.getIdxClasse( panelConfig ), idxAttribut, propriete );
-	}
-
-
-	public void addStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String stereotype )
-	{
-		this.ctrl.addStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, stereotype );
-	}
-
-
-	public void setStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, int idxStereotype, String stereotype )
-	{
-		this.ctrl.setStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, idxStereotype, stereotype );
-	}
-
-
-	public void removeStereotypeAttribut( PanelConfiguration panelConfig, int idxAttribut, String stereotype )
-	{
-		this.ctrl.removeStereotypeAttribut( this.getIdxClasse( panelConfig ), idxAttribut, stereotype );
-	}
-
-
-	// --------------------------------------- //
-	// Modification de la classe ConstanteEnum //
-	// --------------------------------------- //
-
-
-	public void addConstanteEnum( PanelConfiguration panelConfig )
-	{
-		this.ctrl.addConstanteEnum( this.getIdxClasse( panelConfig ) );
-	}
-
-
-	public void setNomConstanteEnum( PanelConfiguration panelConfig, int idxConstante, String nomConstante )
-	{
-		this.ctrl.setNomConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante, nomConstante );
-	}
-
-
-	public void addParametreConstanteEnum( PanelConfiguration panelConfig, int idxConstante )
-	{
-		this.ctrl.addParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante );
-	}
-
-
-	public void setNomParametreConstanteEnum( PanelConfiguration panelConfig, int idxConstante, int idxParametre, String nomParametre )
-	{
-		this.ctrl.setNomParametreConstanteEnum( this.getIdxClasse( panelConfig ), idxConstante, idxParametre, nomParametre );
+		this.panelConfiguration.setNomClasse( nomClasse );
 	}
 }

@@ -1,11 +1,19 @@
 package src;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 import src.ihm.Frame;
+import src.metier.Attribut;
 import src.metier.Classe;
+import src.metier.ConstanteEnum;
+import src.metier.Constructeur;
+import src.metier.Methode;
 import src.metier.Portee;
 import src.metier.Projet;
+import src.metier.Relation;
+import src.metier.Variable;
 import src.xml.EcritureXML;
 import src.xml.LectureXML;
 
@@ -15,23 +23,39 @@ public class Controleur
 	private LectureXML	lectureXML;
 	private EcritureXML	ecritureXML;
 	private Projet		projet;
+	private int			idxClasseSelectionnee;
 
 	public Controleur()
 	{
-		this.frame = new Frame( this );
-		this.lectureXML = new LectureXML();
-		this.ecritureXML = new EcritureXML();
-		this.projet = new Projet( null );
+		this.lectureXML				= new LectureXML();
+		this.ecritureXML			= new EcritureXML();
+		this.projet					= new Projet( null );
+		this.idxClasseSelectionnee	= -1;
+		this.frame					= new Frame( this );
 	}
 
 
+	/*--------------------------*/
+	/* Gestion des fichiers XML */
+	/*--------------------------*/
 	public void scannerFichier( File path )
 	{
-		if ( path.isFile() && path.getName().toLowerCase().endsWith( ".xml" ) )
-		{
-			this.projet = this.lectureXML.scannerFichier( path );
-		}
+		if ( path == null || !path.isFile() || !path.getName().toLowerCase().endsWith( ".xml" ) )
+			return;
 
+		Projet projetCharge = this.lectureXML.scannerFichier( path );
+		if ( projetCharge == null )
+			return;
+
+		this.projet					= projetCharge;
+		this.idxClasseSelectionnee	= -1;
+
+		this.rafraichirVueComplete( path.getName() );
+
+		if ( this.projet.getNbClasses() > 0 )
+			this.selectionnerClasse( 0 );
+		else
+			this.frame.viderConfiguration();
 	}
 
 
@@ -53,384 +77,760 @@ public class Controleur
 			path = new File( path.getAbsolutePath() + ".xml" );
 
 		if ( this.ecritureXML.ecrireFichier( this.projet, path ) )
-		{
 			this.projet.setPath( path );
+	}
+
+
+	public void changerChoixLiaisons()
+	{
+		this.frame.changerChoixLiaisons();
+	}
+
+
+	/*-------------------------*/
+	/* Sélection & Synchronie */
+	/*-------------------------*/
+	public void selectionnerClasse( int idxClasse )
+	{
+		if ( this.projet == null || idxClasse < 0 || idxClasse >= this.projet.getNbClasses() )
+			return;
+
+		this.idxClasseSelectionnee = idxClasse;
+
+		this.frame.selectionnerClasseVision( idxClasse );
+		this.frame.selectionnerClasseInformation( idxClasse );
+		this.chargerClasseConfiguration( this.projet.getClasse( idxClasse ) );
+	}
+
+
+	private Classe getClasseSelectionnee()
+	{
+		if ( this.projet == null )
+			return null;
+
+		return this.projet.getClasse( this.idxClasseSelectionnee );
+	}
+
+
+	private void chargerClasseConfiguration( Classe classe )
+	{
+		if ( classe == null )
+		{
+			this.frame.viderConfiguration();
+			return;
+		}
+
+		char visClasse = (classe.getVisibilite() != null) ? classe.getVisibilite().getVisibilite() : '+';
+		this.frame.chargerClasseConfiguration( classe.getNom(), this.determinerDeclaration( classe ), visClasse, classe.getStereotypes(),
+			classe.getProprietes() );
+
+		for ( Attribut attribut : classe.getLstAttributs() )
+		{
+			char vis = (attribut.getVisibilite() != null) ? attribut.getVisibilite().getVisibilite() : '-';
+			this.frame.ajouterAttributConfiguration( vis, attribut.getNom(), attribut.getType(), attribut.getStereotypes(), attribut.getProprietes() );
+		}
+
+		for ( Methode methode : classe.getLstMethodes() )
+		{
+			char			vis			= (methode.getVisibilite() != null) ? methode.getVisibilite().getVisibilite() : '+';
+			List<String>	nomsParams	= new ArrayList<String>();
+			List<String>	typesParams	= new ArrayList<String>();
+
+			if ( methode.getLstParametres() != null )
+			{
+				for ( Variable param : methode.getLstParametres() )
+				{
+					nomsParams.add( param.getNom() );
+					typesParams.add( param.getType() );
+				}
+			}
+
+			this.frame.ajouterMethodeConfiguration( vis, methode.getNom(), methode.getStereotypes(), methode.getProprietes(), nomsParams, typesParams );
+		}
+
+		for ( Constructeur constructeur : classe.getLstConstructeurs() )
+		{
+			char			vis			= (constructeur.getVisibilite() != null) ? constructeur.getVisibilite().getVisibilite() : '+';
+			List<String>	nomsParams	= new ArrayList<String>();
+			List<String>	typesParams	= new ArrayList<String>();
+
+			if ( constructeur.getLstParametres() != null )
+			{
+				for ( Variable param : constructeur.getLstParametres() )
+				{
+					nomsParams.add( param.getNom() );
+					typesParams.add( param.getType() );
+				}
+			}
+
+			this.frame.ajouterConstructeurConfiguration( vis, constructeur.getNom(), nomsParams, typesParams );
+		}
+
+		for ( ConstanteEnum constante : classe.getLstConstantesEnum() )
+		{
+			this.frame.ajouterConstanteEnumConfiguration( constante.getNom(), constante.getLstParametres() );
 		}
 	}
 
-	// -------------------------------- //
-	// Modification de la classe Projet //
-	// -------------------------------- //
+
+	private String determinerDeclaration( Classe classe )
+	{
+		String stereotype = classe.getStereotypePrincipal();
+		if ( stereotype != null )
+		{
+			if ( stereotype.equalsIgnoreCase( "interface" ) )
+				return "Interface";
+			if ( stereotype.equalsIgnoreCase( "enum" ) || stereotype.equalsIgnoreCase( "enumeration" ) )
+				return "Enumération";
+		}
+
+		if ( classe.estAbstraite() )
+			return "Classe abstraite";
+
+		return "Classe";
+	}
 
 
+	private void rafraichirVueComplete( String nomFichierFallback )
+	{
+		this.frame.viderVision();
+
+		List<Classe>	lstClasses		= this.projet.getClasses();
+		List<String>	lstNomsClasses	= new ArrayList<String>();
+
+		for ( Classe c : lstClasses )
+		{
+			lstNomsClasses.add( c.getNom() );
+
+			this.frame.addClasseVision( c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), c.getPosX(), c.getPosY(), this.formaterConstantes( c ),
+				this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+		}
+
+		int	nbHeritages			= 0;
+		int	nbImplementations	= 0;
+		int	nbAssociations		= 0;
+
+		for ( int idxSource = 0; idxSource < lstClasses.size(); idxSource++ )
+		{
+			Classe c = lstClasses.get( idxSource );
+
+			for ( Classe mere : c.getLstHeritages() )
+			{
+				int idxCible = this.projet.getIndexClasse( mere );
+				if ( idxCible != -1 )
+				{
+					this.frame.addLiaisonVision( idxSource, idxCible, Relation.HERITAGE.getRelation(), null, null );
+					nbHeritages++;
+				}
+			}
+
+			for ( Classe inter : c.getLstImplementations() )
+			{
+				int idxCible = this.projet.getIndexClasse( inter );
+				if ( idxCible != -1 )
+				{
+					this.frame.addLiaisonVision( idxSource, idxCible, Relation.IMPLEMENTATION.getRelation(), null, null );
+					nbImplementations++;
+				}
+			}
+		}
+
+		this.frame.majTailleVision();
+
+		String nomProjet = this.projet.getNom();
+		if ( nomProjet == null || nomProjet.isBlank() )
+			nomProjet = nomFichierFallback;
+
+		this.frame.majProjetInformation( nomProjet, lstNomsClasses );
+		this.frame.majRelationsInformation( nbHeritages, nbImplementations, nbAssociations );
+	}
+
+
+	private void rafraichirBlocClasseCourante()
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		this.frame.majClasseVision( this.idxClasseSelectionnee, c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), this.formaterConstantes( c ),
+			this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+	}
+
+
+	private List<String> formaterConstantes( Classe c )
+	{
+		List<String> lst = new ArrayList<String>();
+		for ( ConstanteEnum ce : c.getLstConstantesEnum() )
+			lst.add( ce.toString() );
+
+		return lst;
+	}
+
+
+	private List<String> formaterAttributs( Classe c )
+	{
+		List<String> lst = new ArrayList<String>();
+		for ( Attribut a : c.getLstAttributs() )
+			lst.add( a.toString() );
+
+		return lst;
+	}
+
+
+	private List<String> formaterConstructeurs( Classe c )
+	{
+		List<String> lst = new ArrayList<String>();
+		for ( Constructeur cst : c.getLstConstructeurs() )
+			lst.add( cst.toString() );
+
+		return lst;
+	}
+
+
+	private List<String> formaterMethodes( Classe c )
+	{
+		List<String> lst = new ArrayList<String>();
+		for ( Methode m : c.getLstMethodes() )
+			lst.add( m.toString() );
+
+		return lst;
+	}
+
+
+	/*--------------------------------*/
+	/* Modification de la classe Projet */
+	/*--------------------------------*/
 	public void setNomProjet( String nom )
 	{
 		this.projet.setNom( nom );
 	}
 
-	// -------------------------------- //
-	// Modification de la classe Classe //
-	// -------------------------------- //
 
-
+	/*--------------------------------*/
+	/* Modification de la classe Classe */
+	/*--------------------------------*/
 	public void setPosXClasse( int idxClasse, int posX )
 	{
-		this.projet.setPosXClasse( idxClasse, posX );
+		Classe c = this.projet.getClasse( idxClasse );
+		if ( c != null )
+			c.setPosX( posX );
 	}
 
 
 	public void setPosYClasse( int idxClasse, int posY )
 	{
-		this.projet.setPosYClasse( idxClasse, posY );
+		Classe c = this.projet.getClasse( idxClasse );
+		if ( c != null )
+			c.setPosY( posY );
 	}
 
 
-	public void setNomClasse( int idxClasse, String nom )
+	public void setNomClasse( String nom )
 	{
-		this.projet.setNomClasse( idxClasse, nom );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setNom( nom );
+		this.frame.setNomClasseInformation( this.idxClasseSelectionnee, nom );
+		this.frame.setNomClasseConfiguration( nom );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setVisibiliteClasse( int idxClasse, char visibilite )
+	public void setVisibiliteClasse( char visibilite )
 	{
-		this.projet.setVisibiliteClasse( idxClasse, visibilite );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setVisibilite( visibilite );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addProprieteClasse( int idxClasse, String propriete )
+	public void addProprieteClasse( String propriete )
 	{
-		this.projet.addProprieteClasse( idxClasse, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addPropriete( propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setProprieteClasse( int idxClasse, int idxPropriete, String propriete )
+	public void setProprieteClasse( int idxPropriete, String propriete )
 	{
-		this.projet.setProprieteClasse( idxClasse, idxPropriete, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setPropriete( idxPropriete, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeProprieteClasse( int idxClasse, String propriete )
+	public void removeProprieteClasse( String propriete )
 	{
-		this.projet.removeProprieteClasse( idxClasse, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removePropriete( propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addStereotypeClasse( int idxClasse, String stereotype )
+	public void addStereotypeClasse( String stereotype )
 	{
-		this.projet.addStereotypeClasse( idxClasse, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addStereotype( stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setStereotypeClasse( int idxClasse, int idxStereotype, String stereotype )
+	public void setStereotypeClasse( int idxStereotype, String stereotype )
 	{
-		this.projet.setStereotypeClasse( idxClasse, idxStereotype, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setStereotype( idxStereotype, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeStereotypeClasse( int idxClasse, String stereotype )
+	public void removeStereotypeClasse( String stereotype )
 	{
-		this.projet.removeStereotypeClasse( idxClasse, stereotype );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-	// -------------------------------------- //
-	// Modification de la classe Constructeur //
-	// -------------------------------------- //
-
-
-	public void addConstructeur( int idxClasse )
-	{
-		this.projet.addConstructeur( idxClasse );
+		c.removeStereotype( stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomConstructeur( int idxClasse, int idxConstructeur, String nomConstructeur )
+	/*--------------------------------------*/
+	/* Modification de la classe Constructeur */
+	/*--------------------------------------*/
+	public void addConstructeur()
 	{
-		this.projet.setNomConstructeur( idxClasse, idxConstructeur, nomConstructeur );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addConstructeur();
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setVisibiliteConstructeur( int idxClasse, int idxConstructeur, char visibilite )
+	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
 	{
-		this.projet.setVisibiliteConstructeur( idxClasse, idxConstructeur, visibilite );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-	// ---------------------------------- //
-	// Modification de la classe Varaible //
-
-
-	public void addParametreConstructeur( int idxClasse, int idxConstructeur )
-	{
-		this.projet.addParametreConstructeur( idxClasse, idxConstructeur );
+		c.setNomConstructeur( idxConstructeur, nomConstructeur );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String nomParametre )
+	public void setVisibiliteConstructeur( int idxConstructeur, char visibilite )
 	{
-		this.projet.setNomParametreConstructeur( idxClasse, idxConstructeur, idxParametre, nomParametre );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setVisibiliteConstructeur( idxConstructeur, visibilite );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeParametreConstructeur( int idxClasse, int idxConstructeur, int idxParametre, String typeParametre )
+	public void addParametreConstructeur( int idxConstructeur )
 	{
-		this.projet.setTypeParametreConstructeur( idxClasse, idxConstructeur, idxParametre, typeParametre );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-	// --------------------------------- //
-	// Modification de la classe Methode //
-	// --------------------------------- //
-
-
-	public void addMethode( int idxClasse )
-	{
-		this.projet.addMethode( idxClasse );
+		c.addParametreConstructeur( idxConstructeur );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomMethode( int idxClasse, int idxMethode, String nomMethode )
+	public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
 	{
-		this.projet.setNomMethode( idxClasse, idxMethode, nomMethode );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setNomParametreConstructeur( idxConstructeur, idxParametre, nomParametre );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setVisibiliteMethode( int idxClasse, int idxMethode, char visibilite )
+	public void setTypeParametreConstructeur( int idxConstructeur, int idxParametre, String typeParametre )
 	{
-		this.projet.setVisibiliteMethode( idxClasse, idxMethode, visibilite );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setTypeParametreConstructeur( idxConstructeur, idxParametre, typeParametre );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setPorteeMethode( int idxClasse, int idxMethode, Portee portee )
+	/*---------------------------------*/
+	/* Modification de la classe Methode */
+	/*---------------------------------*/
+	public void addMethode()
 	{
-		this.projet.setPorteeMethode( idxClasse, idxMethode, portee );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addMethode();
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addProprieteMethode( int idxClasse, int idxMethode, String propriete )
+	public void setNomMethode( int idxMethode, String nomMethode )
 	{
-		this.projet.addProprieteMethode( idxClasse, idxMethode, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setNomMethode( idxMethode, nomMethode );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setProprieteMethode( int idxClasse, int idxMethode, int idxPropriete, String propriete )
+	public void setVisibiliteMethode( int idxMethode, char visibilite )
 	{
-		this.projet.setProprieteMethode( idxClasse, idxMethode, idxPropriete, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setVisibiliteMethode( idxMethode, visibilite );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeProprieteMethode( int idxClasse, int idxMethode, String propriete )
+	public void setPorteeMethode( int idxMethode, Portee portee )
 	{
-		this.projet.removeProprieteMethode( idxClasse, idxMethode, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setPorteeMethode( idxMethode, portee );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	public void setTypeRetourMethode( int idxMethode, String typeRetour )
 	{
-		this.projet.addStereotypeMethode( idxClasse, idxMethode, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setTypeRetourMethode( idxMethode, typeRetour );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setStereotypeMethode( int idxClasse, int idxMethode, int idxStereotype, String stereotype )
+	public void addParametreMethode( int idxMethode )
 	{
-		this.projet.setStereotypeMethode( idxClasse, idxMethode, idxStereotype, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addParametreMethode( idxMethode );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeStereotypeMethode( int idxClasse, int idxMethode, String stereotype )
+	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
 	{
-		this.projet.removeStereotypeMethode( idxClasse, idxMethode, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setNomParametreMethode( idxMethode, idxParametre, nomParametre );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeRetourMethode( int idxClasse, int idxMethode, String typeRetour )
+	public void setTypeParametreMethode( int idxMethode, int idxParametre, String typeParametre )
 	{
-		this.projet.setTypeRetourMethode( idxClasse, idxMethode, typeRetour );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setTypeParametreMethode( idxMethode, idxParametre, typeParametre );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	// ----------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreMethode( int idxClasse, int idxMethode )
+	public void addProprieteMethode( int idxMethode, String propriete )
 	{
-		this.projet.addParametreMethode( idxClasse, idxMethode );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addProprieteMethode( idxMethode, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomParametreMethode( int idxClasse, int idxMethode, int idxParametre, String nomParametre )
+	public void setProprieteMethode( int idxMethode, int idxPropriete, String propriete )
 	{
-		this.projet.setNomParametreMethode( idxClasse, idxMethode, idxParametre, nomParametre );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setProprieteMethode( idxMethode, idxPropriete, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeParametreMethode( int idxClasse, int idxMethode, int idxParametre, String typeParametre )
+	public void removeProprieteMethode( int idxMethode, String propriete )
 	{
-		this.projet.setTypeParametreMethode( idxClasse, idxMethode, idxParametre, typeParametre );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeProprieteMethode( idxMethode, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	// ---------------------------------- //
-	// Modification de la classe Varaible //
-
-
-	public void addVariableConstructeur( int idxClasse, int idxConstructeur )
+	public void addStereotypeMethode( int idxMethode, String stereotype )
 	{
-		this.projet.addVariableConstructeur( idxClasse, idxConstructeur );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addStereotypeMethode( idxMethode, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String nomVariable )
+	public void setStereotypeMethode( int idxMethode, int idxStereotype, String stereotype )
 	{
-		this.projet.setNomVariableConstructeur( idxClasse, idxConstructeur, idxVariable, nomVariable );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setStereotypeMethode( idxMethode, idxStereotype, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeVariableConstructeur( int idxClasse, int idxConstructeur, int idxVariable, String typeVariable )
+	public void removeStereotypeMethode( int idxMethode, String stereotype )
 	{
-		this.projet.setTypeVariableConstructeur( idxClasse, idxConstructeur, idxVariable, typeVariable );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeStereotypeMethode( idxMethode, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	// ---------------------------------- //
-	// Modification de la classe Variable //
-
-
-	public void addVariableMethode( int idxClasse, int idxMethode )
+	/*----------------------------------*/
+	/* Modification de la classe Attribut */
+	/*----------------------------------*/
+	public void addAttribut()
 	{
-		this.projet.addVariableMethode( idxClasse, idxMethode );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addAttribut();
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomVariableMethode( int idxClasse, int idxMethode, int idxVariable, String nomVariable )
+	public void setVisibiliteAttribut( int idxAttribut, char visibilite )
 	{
-		this.projet.setNomVariableMethode( idxClasse, idxMethode, idxVariable, nomVariable );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setVisibiliteAttribut( idxAttribut, visibilite );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeVariableMethode( int idxClasse, int idxMethode, int idxVariable, String typeVariable )
+	public void setPorteeAttribut( int idxAttribut, Portee portee )
 	{
-		this.projet.setTypeVariableMethode( idxClasse, idxMethode, idxVariable, typeVariable );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-	// ---------------------------------- //
-	// Modification de la classe Attribut //
-	// ---------------------------------- //
-
-
-	public void addAttribut( int idxClasse )
-	{
-		this.projet.addAttribut( idxClasse );
+		c.setPorteeAttribut( idxAttribut, portee );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setVisibiliteAttribut( int idxClasse, int idxAttribut, char visibilite )
+	public void setMultipliciteAttribut( int idxAttribut, String multiplicite )
 	{
-		this.projet.setVisibiliteAttribut( idxClasse, idxAttribut, visibilite );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setMultipliciteAttribut( idxAttribut, multiplicite );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setPorteeAttribut( int idxClasse, int idxAttribut, Portee portee )
+	public void setNomAttribut( int idxAttribut, String nomAttribut )
 	{
-		this.projet.setPorteeAttribut( idxClasse, idxAttribut, portee );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setNomAttribut( idxAttribut, nomAttribut );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setMultipliciteAttribut( int idxClasse, int idxAttribut, String multiplicite )
+	public void setTypeAttribut( int idxAttribut, String typeAttribut )
 	{
-		this.projet.setMultipliciteAttribut( idxClasse, idxAttribut, multiplicite );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setTypeAttribut( idxAttribut, typeAttribut );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomAttribut( int idxClasse, int idxAttribut, String nomAttribut )
+	public void setValeurAttribut( int idxAttribut, String valeur )
 	{
-		this.projet.setNomAttribut( idxClasse, idxAttribut, nomAttribut );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setValeurAttribut( idxAttribut, valeur );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setTypeAttribut( int idxClasse, int idxAttribut, String typeAttribut )
+	public void addProprieteAttribut( int idxAttribut, String propriete )
 	{
-		this.projet.setTypeAttribut( idxClasse, idxAttribut, typeAttribut );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addProprieteAttribut( idxAttribut, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setValeurAttribut( int idxClasse, int idxAttribut, String valeur )
+	public void setProprieteAttribut( int idxAttribut, int idxPropriete, String propriete )
 	{
-		this.projet.setValeurAttribut( idxClasse, idxAttribut, valeur );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setProprieteAttribut( idxAttribut, idxPropriete, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	public void removeProprieteAttribut( int idxAttribut, String propriete )
 	{
-		this.projet.addProprieteAttribut( idxClasse, idxAttribut, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeProprieteAttribut( idxAttribut, propriete );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setProprieteAttribut( int idxClasse, int idxAttribut, int idxPropriete, String propriete )
+	public void addStereotypeAttribut( int idxAttribut, String stereotype )
 	{
-		this.projet.setProprieteAttribut( idxClasse, idxAttribut, idxPropriete, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addStereotypeAttribut( idxAttribut, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeProprieteAttribut( int idxClasse, int idxAttribut, String propriete )
+	public void setStereotypeAttribut( int idxAttribut, int idxStereotype, String stereotype )
 	{
-		this.projet.removeProprieteAttribut( idxClasse, idxAttribut, propriete );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.setStereotypeAttribut( idxAttribut, idxStereotype, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	public void removeStereotypeAttribut( int idxAttribut, String stereotype )
 	{
-		this.projet.addStereotypeAttribut( idxClasse, idxAttribut, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeStereotypeAttribut( idxAttribut, stereotype );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setStereotypeAttribut( int idxClasse, int idxAttribut, int idxStereotype, String stereotype )
+	/*---------------------------------------*/
+	/* Modification de la classe ConstanteEnum */
+	/*---------------------------------------*/
+	public void addConstanteEnum()
 	{
-		this.projet.setStereotypeAttribut( idxClasse, idxAttribut, idxStereotype, stereotype );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addConstanteEnum();
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void removeStereotypeAttribut( int idxClasse, int idxAttribut, String stereotype )
+	public void setNomConstanteEnum( int idxConstante, String nomConstante )
 	{
-		this.projet.removeStereotypeAttribut( idxClasse, idxAttribut, stereotype );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-	// --------------------------------------- //
-	// Modification de la classe ConstanteEnum //
-	// --------------------------------------- //
-
-
-	public void addConstanteEnum( int idxClasse )
-	{
-		this.projet.addConstanteEnum( idxClasse );
+		c.setNomConstanteEnum( idxConstante, nomConstante );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void setNomConstanteEnum( int idxClasse, int idxConstante, String nomConstante )
+	public void addParametreConstanteEnum( int idxConstante )
 	{
-		this.projet.setNomConstanteEnum( idxClasse, idxConstante, nomConstante );
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.addParametreConstanteEnum( idxConstante );
+		this.rafraichirBlocClasseCourante();
 	}
 
 
-	public void addTypeConstanteEnum( int idxClasse, int idxConstante, String type )
+	public void setNomParametreConstanteEnum( int idxConstante, int idxParametre, String nomParametre )
 	{
-		this.projet.addTypeConstanteEnum( idxClasse, idxConstante, type );
-	}
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
 
-
-	public void setTypeConstanteEnum( int idxClasse, int idxConstante, int idxType, String type )
-	{
-		this.projet.setTypeConstanteEnum( idxClasse, idxConstante, idxType, type );
-	}
-
-
-	public void addParametreConstanteEnum( int idxClasse, int idxConstante )
-	{
-		this.projet.addParametreConstanteEnum( idxClasse, idxConstante );
-	}
-
-
-	public void setNomParametreConstanteEnum( int idxClasse, int idxConstante, int idxParametre, String nomParametre )
-	{
-		this.projet.setNomParametreConstanteEnum( idxClasse, idxConstante, idxParametre, nomParametre );
+		c.setNomParametreConstanteEnum( idxConstante, idxParametre, nomParametre );
+		this.rafraichirBlocClasseCourante();
 	}
 
 

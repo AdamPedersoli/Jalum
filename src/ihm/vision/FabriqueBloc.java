@@ -1,42 +1,37 @@
 package src.ihm.vision;
 
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
+import static src.ihm.vision.ConstantesVision.COULEUR_BLOC;
+import static src.ihm.vision.ConstantesVision.COULEUR_ENTETE;
+import static src.ihm.vision.ConstantesVision.COULEUR_POINTS;
+import static src.ihm.vision.ConstantesVision.COULEUR_TRAIT;
+import static src.ihm.vision.ConstantesVision.PADDING;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GridLayout;
 import java.awt.Graphics;
+import java.awt.GridLayout;
 import java.awt.font.TextAttribute;
 import java.util.HashMap;
 
-import src.ihm.StyleOutils;
-import static src.ihm.vision.ConstantesVision.*;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
-import src.metier.Methode;
-import src.metier.Attribut;
+import src.ihm.StyleOutils;
 
 public final class FabriqueBloc
 {
-    private FabriqueBloc() { }
+    private FabriqueBloc()
+    {
+    }
+
 
     public static JPanel creerPanelBloc()
     {
-        JPanel panelBloc = new JPanel()
-        {
-            protected void paintComponent( Graphics g )
-            {
-                StyleOutils.dessinerArrondi( g, this );
-                super.paintComponent( g );
-                g.setColor( COULEUR_TRAIT );
-                g.drawRoundRect( 0, 0, getWidth() - 1, getHeight() - 1, 15, 15 );
-            }
-        };
+        JPanel panelBloc = new PanelBlocArrondi();
 
         panelBloc.setBorder( BorderFactory.createEmptyBorder( 1, 1, 1, 1 ) );
         panelBloc.setBackground( COULEUR_BLOC );
@@ -46,22 +41,16 @@ public final class FabriqueBloc
         return panelBloc;
     }
 
+
     public static JPanel creerEnTete( String stereotype, String nom, boolean estAbstraite )
     {
-        JPanel panelEnTete = new JPanel()
-        {
-            protected void paintComponent( Graphics g )
-            {
-                StyleOutils.dessinerArrondi( g, this );
-                super.paintComponent( g );
-            }
-        };
+        JPanel panelEnTete = new PanelEnTeteArrondi();
         panelEnTete.setLayout( new BoxLayout( panelEnTete, BoxLayout.Y_AXIS ) );
         panelEnTete.setOpaque( false );
         panelEnTete.setBackground( COULEUR_ENTETE );
         panelEnTete.setBorder( BorderFactory.createEmptyBorder( 4, PADDING, 4, PADDING ) );
 
-        if ( stereotype != null )
+        if ( stereotype != null && !stereotype.isBlank() )
         {
             JLabel lblStereotype = new JLabel( "«" + stereotype + "»" );
             lblStereotype.setAlignmentX( Component.CENTER_ALIGNMENT );
@@ -69,18 +58,20 @@ public final class FabriqueBloc
         }
 
         int style = Font.BOLD;
-        if ( estAbstraite ) style = Font.BOLD | Font.ITALIC;
+        if ( estAbstraite )
+            style = Font.BOLD | Font.ITALIC;
 
-        JLabel lblNom = new JLabel( nom );
+        JLabel lblNom = new JLabel( nom != null ? nom : "" );
         lblNom.setFont( lblNom.getFont().deriveFont( style ) );
         lblNom.setAlignmentX( Component.CENTER_ALIGNMENT );
         panelEnTete.add( lblNom );
 
         panelEnTete.setAlignmentX( Component.LEFT_ALIGNMENT );
-        panelEnTete.setMaximumSize( new Dimension( Integer.MAX_VALUE,
-                                                   panelEnTete.getPreferredSize().height ) );
+        panelEnTete.setMaximumSize( new Dimension( Integer.MAX_VALUE, panelEnTete.getPreferredSize().height ) );
+
         return panelEnTete;
     }
+
 
     public static JPanel creerCompartiment()
     {
@@ -88,30 +79,27 @@ public final class FabriqueBloc
         panelCompartiment.setLayout( new GridLayout( 0, 1 ) );
         panelCompartiment.setOpaque( false );
         panelCompartiment.setAlignmentX( Component.LEFT_ALIGNMENT );
-        panelCompartiment.setBorder( BorderFactory.createCompoundBorder(
-                                     BorderFactory.createMatteBorder( 1, 0, 0, 0, COULEUR_TRAIT ),
-                                     BorderFactory.createEmptyBorder( 4, PADDING, 4, PADDING ) ) );
+        panelCompartiment.setBorder( BorderFactory.createCompoundBorder( BorderFactory.createMatteBorder( 1, 0, 0, 0, COULEUR_TRAIT ),
+            BorderFactory.createEmptyBorder( 4, PADDING, 4, PADDING ) ) );
+
         return panelCompartiment;
     }
 
- 
+
     public static JLabel creerAttribut( char visibilite, String nom, String type, boolean estStatique )
     {
-        String txt = visibilite + " " + nom + " : " + type;
-        JLabel lbl = new JLabel( txt );
-
-        if ( estStatique )
-        {
-            HashMap<TextAttribute, Object> attributs = new HashMap<TextAttribute, Object>();
-            attributs.put( TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON );
-            lbl.setFont( lbl.getFont().deriveFont( attributs ) );
-        }
-
-        return lbl;
+        return FabriqueBloc.creerMembre( visibilite, nom, type, estStatique );
     }
+
 
     public static JLabel creerMethode( char visibilite, String nom, String type, boolean estStatique )
     {
+        return FabriqueBloc.creerMembre( visibilite, nom, type, estStatique );
+    }
+
+
+    private static JLabel creerMembre( char visibilite, String nom, String type, boolean estStatique )
+    {
         String txt = visibilite + " " + nom + " : " + type;
         JLabel lbl = new JLabel( txt );
 
@@ -124,11 +112,13 @@ public final class FabriqueBloc
 
         return lbl;
     }
+
 
     public static JLabel creerLibelle( String txt )
     {
         return new JLabel( txt );
     }
+
 
     public static JLabel creerPoints( boolean estStructure, String txt )
     {
@@ -140,6 +130,7 @@ public final class FabriqueBloc
 
         return lblPoints;
     }
+
 
     public static JPanel creerLigne( JLabel lblContenu, JLabel lblPoints )
     {
@@ -153,5 +144,33 @@ public final class FabriqueBloc
         panelLigne.add( lblPoints, BorderLayout.EAST );
 
         return panelLigne;
+    }
+
+
+    /*--------------------------------------*/
+    /* Classes internes nommées de panneaux */
+    /*--------------------------------------*/
+
+    private static class PanelBlocArrondi extends JPanel
+    {
+        @Override
+        protected void paintComponent( Graphics g )
+        {
+            StyleOutils.dessinerArrondi( g, this );
+            super.paintComponent( g );
+            g.setColor( COULEUR_TRAIT );
+            g.drawRoundRect( 0, 0, this.getWidth() - 1, this.getHeight() - 1, 15, 15 );
+        }
+    }
+
+
+    private static class PanelEnTeteArrondi extends JPanel
+    {
+        @Override
+        protected void paintComponent( Graphics g )
+        {
+            StyleOutils.dessinerArrondi( g, this );
+            super.paintComponent( g );
+        }
     }
 }
