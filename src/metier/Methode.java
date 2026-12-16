@@ -8,7 +8,6 @@ public class Methode extends MembreClasse
 	private Portee			portee;
 	private List<String>	proprietes;
 	private List<String>	stereotypes;
-
 	private String			typeRetour;
 
 	public Methode()
@@ -25,16 +24,13 @@ public class Methode extends MembreClasse
 		this.portee			= portee;
 		this.proprietes		= proprietes;
 		this.stereotypes	= stereotypes;
-
 		this.typeRetour		= typeRetour;
 	}
 
 
-	// ---------- //
-	// Accesseurs //
-	// ---------- //
-
-
+	/*------------*/
+	/* Accesseurs */
+	/*------------*/
 	public Portee getPortee()
 	{
 		return this.portee;
@@ -59,11 +55,15 @@ public class Methode extends MembreClasse
 	}
 
 
-	// ------------- //
-	// Modificateurs //
-	// ------------- //
+	public boolean estStatique()
+	{
+		return this.portee == Portee.CLASSE;
+	}
 
 
+	/*---------------*/
+	/* Modificateurs */
+	/*---------------*/
 	public void setPortee( Portee portee )
 	{
 		if ( portee != null )
@@ -87,7 +87,8 @@ public class Methode extends MembreClasse
 
 	public void setPropriete( int idxPropriete, String propriete )
 	{
-		this.proprietes.set( idxPropriete, propriete );
+		if ( idxPropriete >= 0 && idxPropriete < this.proprietes.size() )
+			this.proprietes.set( idxPropriete, propriete );
 	}
 
 
@@ -107,7 +108,8 @@ public class Methode extends MembreClasse
 
 	public void setStereotype( int idxStereotype, String stereotype )
 	{
-		this.stereotypes.set( idxStereotype, stereotype );
+		if ( idxStereotype >= 0 && idxStereotype < this.stereotypes.size() )
+			this.stereotypes.set( idxStereotype, stereotype );
 	}
 
 
@@ -119,6 +121,9 @@ public class Methode extends MembreClasse
 
 	public String toString()
 	{
-		return super.toString() + " : " + this.typeRetour;
+		if ( this.typeRetour != null && !this.typeRetour.isBlank() )
+			return super.toString() + " : " + this.typeRetour;
+
+		return super.toString();
 	}
 }

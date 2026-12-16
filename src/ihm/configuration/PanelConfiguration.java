@@ -2,36 +2,45 @@ package src.ihm.configuration;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.List;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
-import src.ihm.Frame;
-import src.ihm.PanelTitre;
+import src.Controleur;
 import src.ihm.StyleOutils;
-import src.ihm.configuration.membre.panelMembre.PanelAttribut;
-import src.ihm.configuration.membre.panelMembre.PanelConstanteEnum;
-import src.ihm.configuration.membre.panelMembre.PanelConstructeur;
-import src.ihm.configuration.membre.panelMembre.PanelMembre;
-import src.ihm.configuration.membre.panelMembre.PanelMethode;
+import src.ihm.composants.PanelTitre;
+import src.ihm.composants.SectionDepliable;
+import src.ihm.configuration.editeurs.BtnMembreConfig;
+import src.ihm.configuration.editeurs.EditeurAttribut;
+import src.ihm.configuration.editeurs.EditeurConstanteEnum;
+import src.ihm.configuration.editeurs.EditeurConstructeur;
+import src.ihm.configuration.editeurs.EditeurMethode;
 
 public class PanelConfiguration extends JPanel
 {
-	private Frame					frame;
+	private Controleur				ctrl;
 
 	private PanelTitre				panelTitre;
 	private PanelPresentation		panelPresentation;
 	private PanelInfo				panelInfo;
 
-	private ArrayList<PanelMembre>	lstPanelMembre;
+	private SectionDepliable		sectionAttributs;
+	private SectionDepliable		sectionMethodes;
+	private SectionDepliable		sectionConstructeurs;
+	private SectionDepliable		sectionConstantesEnum;
+	private List<SectionDepliable>	lstSectionsMembres;
+	private Component				glueBas;
 
-	public PanelConfiguration(Frame frame)
+	public PanelConfiguration(Controleur ctrl)
 	{
-		this.frame = frame;
-		this.lstPanelMembre = new ArrayList<PanelMembre>();
+		this.ctrl				= ctrl;
+		this.lstSectionsMembres	= new ArrayList<SectionDepliable>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -40,9 +49,9 @@ public class PanelConfiguration extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelTitre = new PanelTitre( "Propriété" );
-		this.panelPresentation = new PanelPresentation();
-		this.panelInfo = new PanelInfo( this );
+		this.panelTitre			= new PanelTitre( "Propriété" );
+		this.panelPresentation	= new PanelPresentation();
+		this.panelInfo			= new PanelInfo( ctrl );
 
 		this.panelTitre.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.panelPresentation.setAlignmentX( Component.LEFT_ALIGNMENT );
@@ -54,17 +63,34 @@ public class PanelConfiguration extends JPanel
 		spInfo.setAlignmentX( Component.LEFT_ALIGNMENT );
 		spInfo.setMaximumSize( new Dimension( Integer.MAX_VALUE, 220 ) );
 
-		this.lstPanelMembre.add( new PanelAttribut( this ) );
-		this.lstPanelMembre.add( new PanelMethode( this ) );
-		this.lstPanelMembre.add( new PanelConstructeur( this ) );
-		this.lstPanelMembre.add( new PanelConstanteEnum( this ) );
+		this.sectionAttributs		= new SectionDepliable( "Attribut", "Attributs", "+ Ajouter un attribut" );
+		this.sectionMethodes		= new SectionDepliable( "Methode", "Methodes", "+ Ajouter une methode" );
+		this.sectionConstructeurs	= new SectionDepliable( "Constructeur", "Constructeurs", "+ Ajouter un constructeur" );
+		this.sectionConstantesEnum	= new SectionDepliable( "Constante d'enumeration", "Constantes d'enumeration", "+ Ajouter une constante d'enumeration" );
+
+		this.lstSectionsMembres.add( this.sectionAttributs );
+		this.lstSectionsMembres.add( this.sectionMethodes );
+		this.lstSectionsMembres.add( this.sectionConstructeurs );
+		this.lstSectionsMembres.add( this.sectionConstantesEnum );
+
+		this.sectionAttributs.setActionAjouter( new ActionAjouterAttribut() );
+		this.sectionMethodes.setActionAjouter( new ActionAjouterMethode() );
+		this.sectionConstructeurs.setActionAjouter( new ActionAjouterConstructeur() );
+		this.sectionConstantesEnum.setActionAjouter( new ActionAjouterConstanteEnum() );
 
 		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 1, 1 );
 		StyleOutils.addStyleBorder( this.panelPresentation, 0, 1, 1, 1 );
 		StyleOutils.addStyleBorder( spInfo, 0, 1, 1, 1 );
 
-		for ( PanelMembre panelMembre : this.lstPanelMembre )
-			StyleOutils.addStyleBorder( panelMembre, 0, 1, 1, 1 );
+		ActionOuvertureSection actionOuverture = new ActionOuvertureSection();
+		for ( SectionDepliable section : this.lstSectionsMembres )
+		{
+			StyleOutils.addStyleBorder( section, 0, 1, 1, 1 );
+			section.setHauteurs( 90, 150, Integer.MAX_VALUE );
+			section.setActionOuverture( actionOuverture );
+		}
+
+		this.glueBas = Box.createVerticalGlue();
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -73,283 +99,207 @@ public class PanelConfiguration extends JPanel
 		this.add( this.panelPresentation );
 		this.add( spInfo );
 
-		for ( PanelMembre panelMembre : this.lstPanelMembre )
-			this.add( panelMembre );
-		this.add( Box.createVerticalGlue() );
+		for ( SectionDepliable section : this.lstSectionsMembres )
+			this.add( section );
+
+		this.add( this.glueBas );
 	}
 
 
-	public void closePanelMembre( PanelMembre panelMembreActif )
+	public void closeAutresSections( SectionDepliable sectionOuverte )
 	{
-		for ( PanelMembre panelMembre : lstPanelMembre )
-			if ( panelMembre != panelMembreActif )
-				panelMembre.setAttributsVisible( false );
+		for ( SectionDepliable section : this.lstSectionsMembres )
+			if ( section != sectionOuverte && section.estDepliee() )
+				section.setDepliee( false );
+
+		this.majGlueBas();
 	}
 
 
-	// -------------------------------- //
-	// Modification de la classe Classe //
-	// -------------------------------- //
+	private void majGlueBas()
+	{
+		if ( this.glueBas == null )
+			return;
+
+		boolean uneSectionDepliee = false;
+		for ( SectionDepliable section : this.lstSectionsMembres )
+		{
+			if ( section.estDepliee() )
+			{
+				uneSectionDepliee = true;
+				break;
+			}
+		}
+
+		this.glueBas.setVisible( !uneSectionDepliee );
+		this.revalidate();
+		this.repaint();
+	}
 
 
 	public void setNomClasse( String nomClasse )
 	{
-		frame.setNomClasse( this, nomClasse );
+		this.panelPresentation.setNom( nomClasse );
 	}
 
 
-	public void setVisibiliteDeclaration( char visibilite )
+	public void viderConfiguration()
 	{
-		this.frame.setVisibiliteClasse( this, visibilite );
+		this.panelInfo.vider();
+		this.sectionAttributs.vider();
+		this.sectionMethodes.vider();
+		this.sectionConstructeurs.vider();
+		this.sectionConstantesEnum.vider();
+
+		this.panelPresentation.setNom( "" );
+		this.panelPresentation.setDeclaration( "Classe" );
 	}
 
 
-	public void addProprieteClasse( String propriete )
+	public void chargerClasse( String nom, String declaration, char visibilite, List<String> lstStereotypes, List<String> lstProprietes )
 	{
-		this.frame.addProprieteClasse( this, propriete );
+		this.viderConfiguration();
+
+		this.panelPresentation.setNom( nom );
+		this.panelPresentation.setDeclaration( declaration );
+		this.panelInfo.chargerClasse( nom, visibilite, lstStereotypes, lstProprietes );
 	}
 
 
-	public void setProprieteClasse( int idxPropriete, String propriete )
+	public void ajouterAttribut( char visibilite, String nom, String type, List<String> lstStereotypes, List<String> lstProprietes )
 	{
-		this.frame.setProprieteClasse( this, idxPropriete, propriete );
+		EditeurAttribut editeur = this.creerItemAttribut( visibilite, nom );
+		editeur.chargerAttribut( visibilite, nom, type, lstStereotypes, lstProprietes );
 	}
 
 
-	public void removeProprieteClasse( String propriete )
+	public void ajouterMethode( char visibilite, String nom, List<String> lstStereotypes, List<String> lstProprietes, List<String> lstNomsParams,
+		List<String> lstTypesParams )
 	{
-		this.frame.removeProprieteClasse( this, propriete );
+		EditeurMethode editeur = this.creerItemMethode( visibilite, nom );
+		editeur.chargerMethode( visibilite, nom, lstStereotypes, lstProprietes, lstNomsParams, lstTypesParams );
 	}
 
 
-	public void addStereotypeClasse( String stereotype )
+	public void ajouterConstructeur( char visibilite, String nom, List<String> lstNomsParams, List<String> lstTypesParams )
 	{
-		this.frame.addStereotypeClasse( this, stereotype );
+		EditeurConstructeur editeur = this.creerItemConstructeur( visibilite, nom );
+		editeur.chargerConstructeur( visibilite, nom, lstNomsParams, lstTypesParams );
 	}
 
 
-	public void setStereotypeClasse( int idxStereotype, String stereotype )
+	public void ajouterConstanteEnum( String nom, List<String> lstParametres )
 	{
-		this.frame.setStereotypeClasse( this, idxStereotype, stereotype );
+		EditeurConstanteEnum editeur = this.creerItemConstanteEnum( nom );
+		editeur.chargerConstanteEnum( nom, lstParametres );
 	}
 
 
-	public void removeStereotypeClasse( String stereotype )
+	private EditeurAttribut creerItemAttribut( char visibilite, String nom )
 	{
-		this.frame.removeStereotypeClasse( this, stereotype );
-	}
+		BtnMembreConfig	btn		= new BtnMembreConfig( this.sectionAttributs, visibilite, nom );
+		EditeurAttribut	editeur	= new EditeurAttribut( this.ctrl, btn );
+		btn.setComposantAssocie( editeur );
+		this.sectionAttributs.ajouterItem( btn );
 
-	// -------------------------------------- //
-	// Modification de la classe Constructeur //
-	// -------------------------------------- //
-
-
-	public void addConstructeur()
-	{
-		this.frame.addConstructeur( this );
+		return editeur;
 	}
 
 
-	public void setVisibiliteConstructeur( int idxConstructeur, char visibilite )
+	private EditeurMethode creerItemMethode( char visibilite, String nom )
 	{
-		this.frame.setVisibiliteConstructeur( this, idxConstructeur, visibilite );
-	}
+		BtnMembreConfig	btn		= new BtnMembreConfig( this.sectionMethodes, visibilite, nom );
+		EditeurMethode	editeur	= new EditeurMethode( this.ctrl, btn );
+		btn.setComposantAssocie( editeur );
+		this.sectionMethodes.ajouterItem( btn );
 
-	// ----------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreConstructeur( int idxConstructeur )
-	{
-		this.frame.addParametreConstructeur( this, idxConstructeur );
+		return editeur;
 	}
 
 
-	public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
+	private EditeurConstructeur creerItemConstructeur( char visibilite, String nom )
 	{
-		this.frame.setNomParametreConstructeur( this, idxConstructeur, idxParametre, nomParametre );
+		BtnMembreConfig		btn		= new BtnMembreConfig( this.sectionConstructeurs, visibilite, nom );
+		EditeurConstructeur	editeur	= new EditeurConstructeur( this.ctrl, btn );
+		btn.setComposantAssocie( editeur );
+		this.sectionConstructeurs.ajouterItem( btn );
+
+		return editeur;
 	}
 
 
-	public void setTypeParametreConstructeur( int idxConstructeur, int idxParametre, String typeParametre )
+	private EditeurConstanteEnum creerItemConstanteEnum( String nom )
 	{
-		this.frame.setTypeParametreConstructeur( this, idxConstructeur, idxParametre, typeParametre );
-	}
+		BtnMembreConfig			btn		= new BtnMembreConfig( this.sectionConstantesEnum, '\0', nom );
+		EditeurConstanteEnum	editeur	= new EditeurConstanteEnum( this.ctrl, btn );
+		btn.setComposantAssocie( editeur );
+		this.sectionConstantesEnum.ajouterItem( btn );
 
-	// --------------------------------- //
-	// Modification de la classe Methode //
-	// --------------------------------- //
-
-
-	public void addMethode()
-	{
-		this.frame.addMethode( this );
+		return editeur;
 	}
 
 
-	public void setNomMethode( int idxMethode, String nomMethode )
+	/*-------------------------------------*/
+	/* Classes internes nommées d'actions */
+	/*-------------------------------------*/
+
+	private class ActionOuvertureSection implements ActionListener
 	{
-		this.frame.setNomMethode( this, idxMethode, nomMethode );
+		@Override
+		public void actionPerformed( ActionEvent e )
+		{
+			if ( e.getSource() instanceof SectionDepliable )
+			{
+				SectionDepliable section = (SectionDepliable) e.getSource();
+				if ( section.estDepliee() )
+					PanelConfiguration.this.closeAutresSections( section );
+				else
+					PanelConfiguration.this.majGlueBas();
+			}
+		}
 	}
 
 
-	public void setVisibiliteMethode( int idxMethode, char visibilite )
+	private class ActionAjouterAttribut implements ActionListener
 	{
-		this.frame.setVisibiliteMethode( this, idxMethode, visibilite );
+		@Override
+		public void actionPerformed( ActionEvent e )
+		{
+			PanelConfiguration.this.creerItemAttribut( '-', "Numero" );
+			PanelConfiguration.this.ctrl.addAttribut();
+		}
 	}
 
 
-	public void setTypeRetourMethode( int idxMethode, String typeRetour )
+	private class ActionAjouterMethode implements ActionListener
 	{
-		this.frame.setTypeRetourMethode( this, idxMethode, typeRetour );
+		@Override
+		public void actionPerformed( ActionEvent e )
+		{
+			PanelConfiguration.this.creerItemMethode( '-', "Numero" );
+			PanelConfiguration.this.ctrl.addMethode();
+		}
 	}
 
 
-	public void addProprieteMethode( int idxMethode, String propriete )
+	private class ActionAjouterConstructeur implements ActionListener
 	{
-		this.frame.addProprieteMethode( this, idxMethode, propriete );
+		@Override
+		public void actionPerformed( ActionEvent e )
+		{
+			PanelConfiguration.this.creerItemConstructeur( '-', "Numero" );
+			PanelConfiguration.this.ctrl.addConstructeur();
+		}
 	}
 
 
-	public void setProprieteMethode( int idxMethode, int idxPropriete, String propriete )
+	private class ActionAjouterConstanteEnum implements ActionListener
 	{
-		this.frame.setProprieteMethode( this, idxMethode, idxPropriete, propriete );
-	}
-
-
-	public void removeProprieteMethode( int idxMethode, String propriete )
-	{
-		this.frame.removeProprieteMethode( this, idxMethode, propriete );
-	}
-
-
-	public void addStereotypeMethode( int idxMethode, String stereotype )
-	{
-		this.frame.addStereotypeMethode( this, idxMethode, stereotype );
-	}
-
-
-	public void setStereotypeMethode( int idxMethode, int idxStereotype, String stereotype )
-	{
-		this.frame.setStereotypeMethode( this, idxMethode, idxStereotype, stereotype );
-	}
-
-
-	public void removeStereotypeMethode( int idxMethode, String stereotype )
-	{
-		this.frame.removeStereotypeMethode( this, idxMethode, stereotype );
-	}
-
-	// ----------------------------------- //
-	// Modification de la classe Parametre //
-
-
-	public void addParametreMethode( int idxMethode )
-	{
-		this.frame.addParametreMethode( this, idxMethode );
-	}
-
-
-	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
-	{
-		this.frame.setNomParametreMethode( this, idxMethode, idxParametre, nomParametre );
-	}
-
-
-	public void setTypeParametreMethode( int idxMethode, int idxParametre, String typeParametre )
-	{
-		this.frame.setTypeParametreMethode( this, idxMethode, idxParametre, typeParametre );
-	}
-
-	// ---------------------------------- //
-	// Modification de la classe Attribut //
-	// ---------------------------------- //
-
-
-	public void addAttribut()
-	{
-		this.frame.addAttribut( this );
-	}
-
-
-	public void setNomAttribut( int idxAttribut, String nomAttribut )
-	{
-		this.frame.setNomAttribut( this, idxAttribut, nomAttribut );
-	}
-
-
-	public void setTypeAttribut( int idxAttribut, String typeAttribut )
-	{
-		this.frame.setTypeAttribut( this, idxAttribut, typeAttribut );
-	}
-
-
-	public void setVisibiliteAttribut( int idxAttribut, char visibilite )
-	{
-		this.frame.setVisibiliteAttribut( this, idxAttribut, visibilite );
-	}
-
-
-	public void addProprieteAttribut( int idxAttribut, String propriete )
-	{
-		this.frame.addProprieteAttribut( this, idxAttribut, propriete );
-	}
-
-
-	public void setProprieteAttribut( int idxAttribut, int idxPropriete, String propriete )
-	{
-		this.frame.setProprieteAttribut( this, idxAttribut, idxPropriete, propriete );
-	}
-
-
-	public void removeProprieteAttribut( int idxAttribut, String propriete )
-	{
-		this.frame.removeProprieteAttribut( this, idxAttribut, propriete );
-	}
-
-
-	public void addStereotypeAttribut( int idxAttribut, String stereotype )
-	{
-		this.frame.addStereotypeAttribut( this, idxAttribut, stereotype );
-	}
-
-
-	public void setStereotypeAttribut( int idxAttribut, int idxStereotype, String stereotype )
-	{
-		this.frame.setStereotypeAttribut( this, idxAttribut, idxStereotype, stereotype );
-	}
-
-
-	public void removeStereotypeAttribut( int idxAttribut, String stereotype )
-	{
-		this.frame.removeStereotypeAttribut( this, idxAttribut, stereotype );
-	}
-
-	// --------------------------------------- //
-	// Modification de la classe ConstanteEnum //
-	// --------------------------------------- //
-
-
-	public void addConstanteEnum()
-	{
-		this.frame.addConstanteEnum( this );
-	}
-
-
-	public void setNomConstanteEnum( int idxConstante, String nomConstante )
-	{
-		this.frame.setNomConstanteEnum( this, idxConstante, nomConstante );
-	}
-
-
-	public void addParametreConstanteEnum( int idxConstante )
-	{
-		this.frame.addParametreConstanteEnum( this, idxConstante );
-	}
-
-
-	public void setNomParametreConstanteEnum( int idxConstante, int idxParametre, String nomParametre )
-	{
-		this.frame.setNomParametreConstanteEnum( this, idxConstante, idxParametre, nomParametre );
+		@Override
+		public void actionPerformed( ActionEvent e )
+		{
+			PanelConfiguration.this.creerItemConstanteEnum( "Numero" );
+			PanelConfiguration.this.ctrl.addConstanteEnum();
+		}
 	}
 }

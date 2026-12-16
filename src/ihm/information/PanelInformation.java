@@ -1,32 +1,29 @@
 package src.ihm.information;
 
-import java.awt.Component;
 import java.awt.Dimension;
-import javax.swing.BoxLayout;
+import java.awt.GridLayout;
+import java.util.List;
+
 import javax.swing.JPanel;
-import src.ihm.Frame;
+
+import src.Controleur;
 import src.ihm.StyleOutils;
 
 public class PanelInformation extends JPanel
 {
-	private Frame				frame;
-
 	private PanelArborescence	panelArborescence;
 	private PanelRelations		panelRelations;
 
-	public PanelInformation(Frame frame)
+	public PanelInformation(Controleur ctrl)
 	{
-		this.frame = frame;
-
 		StyleOutils.setBackground( this, null );
-		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
-		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+		this.setLayout( new GridLayout( 2, 1 ) );
 
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelArborescence = new PanelArborescence( this );
-		this.panelRelations = new PanelRelations( this );
+		this.panelArborescence	= new PanelArborescence( ctrl );
+		this.panelRelations		= new PanelRelations();
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -35,5 +32,41 @@ public class PanelInformation extends JPanel
 		this.add( this.panelRelations );
 
 		this.setPreferredSize( new Dimension( 350, Integer.MAX_VALUE ) );
+	}
+
+
+	public void majProjet( String nomDossier, List<String> lstNomsClasses )
+	{
+		this.panelArborescence.majProjet( nomDossier, lstNomsClasses );
+	}
+
+
+	public void majRelations( int nbHeritages, int nbImplementations, int nbAssociations )
+	{
+		this.panelRelations.majRelations( nbHeritages, nbImplementations, nbAssociations );
+	}
+
+
+	public void selectionnerClasse( int idxClasse )
+	{
+		this.panelArborescence.selectionnerClasse( idxClasse );
+	}
+
+
+	public void setNomClasse( int idxClasse, String nomClasse )
+	{
+		this.panelArborescence.setNomClasse( idxClasse, nomClasse );
+	}
+
+
+	public void setOccurenceText( int nbOccurence )
+	{
+		this.panelRelations.setOccurenceText( nbOccurence );
+	}
+
+
+	public char getTypeRelation()
+	{
+		return this.panelRelations.getTypeRelation();
 	}
 }

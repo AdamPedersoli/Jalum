@@ -7,7 +7,7 @@ public enum Portee
 
 	private final String portee;
 
-	Portee(String portee)
+	private Portee(String portee)
 	{
 		this.portee = portee;
 	}
@@ -29,5 +29,4 @@ public enum Portee
 
 		return null;
 	}
-
 }

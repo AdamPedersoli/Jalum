@@ -18,7 +18,7 @@ public class Classe
 	private List<Classe>		lstImplementations;
 	private List<Classe>		lstImbrications;
 
-	private List<Constructeur>	lstConstructeur;
+	private List<Constructeur>	lstConstructeurs;
 	private List<Attribut>		lstAttributs;
 	private List<Methode>		lstMethodes;
 	private List<ConstanteEnum>	lstConstantesEnum;
@@ -31,7 +31,7 @@ public class Classe
 
 	public Classe(int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom)
 	{
-		setClasse( posX, posY, proprietes, visibilite, stereotypes, nom );
+		this.setClasse( posX, posY, proprietes, visibilite, stereotypes, nom );
 	}
 
 
@@ -40,7 +40,7 @@ public class Classe
 		this.posX				= posX;
 		this.posY				= posY;
 
-		this.proprietes			= proprietes ;
+		this.proprietes			= proprietes;
 		this.visibilite			= visibilite;
 		this.stereotypes		= stereotypes;
 		this.nom				= nom;
@@ -49,7 +49,7 @@ public class Classe
 		this.lstImplementations	= new ArrayList<Classe>();
 		this.lstImbrications	= new ArrayList<Classe>();
 
-		this.lstConstructeur	= new ArrayList<Constructeur>();
+		this.lstConstructeurs	= new ArrayList<Constructeur>();
 		this.lstAttributs		= new ArrayList<Attribut>();
 		this.lstMethodes		= new ArrayList<Methode>();
 		this.lstConstantesEnum	= new ArrayList<ConstanteEnum>();
@@ -57,11 +57,10 @@ public class Classe
 		return this;
 	}
 
-	// -------------------------------- //
-	// Création avec la class LectureXML //
-	// -------------------------------- //
 
-
+	/*------------------*/
+	/* Ajouts d'éléments */
+	/*------------------*/
 	public void addPropriete( String propriete )
 	{
 		if ( propriete == null || propriete.isBlank() || this.proprietes.contains( propriete ) )
@@ -114,7 +113,7 @@ public class Classe
 	{
 		if ( constructeur == null )
 			return;
-		this.lstConstructeur.add( constructeur );
+		this.lstConstructeurs.add( constructeur );
 	}
 
 
@@ -134,11 +133,9 @@ public class Classe
 	}
 
 
-	// -------------------------------- //
-	// Modification de la classe Classe //
-	// -------------------------------- //
-
-
+	/*----------------------------*/
+	/* Modification de la Classe */
+	/*----------------------------*/
 	public void setPosX( int posX )
 	{
 		this.posX = posX;
@@ -165,7 +162,8 @@ public class Classe
 
 	public void setPropriete( int idxPropriete, String propriete )
 	{
-		this.proprietes.set( idxPropriete, propriete );
+		if ( idxPropriete >= 0 && idxPropriete < this.proprietes.size() )
+			this.proprietes.set( idxPropriete, propriete );
 	}
 
 
@@ -177,7 +175,8 @@ public class Classe
 
 	public void setStereotype( int idxStereotype, String stereotype )
 	{
-		this.stereotypes.set( idxStereotype, stereotype );
+		if ( idxStereotype >= 0 && idxStereotype < this.stereotypes.size() )
+			this.stereotypes.set( idxStereotype, stereotype );
 	}
 
 
@@ -187,11 +186,9 @@ public class Classe
 	}
 
 
-	// ------------------------------ //
-	// Accesseurs de la classe Classe //
-	// ------------------------------ //
-
-
+	/*------------*/
+	/* Accesseurs */
+	/*------------*/
 	public int getPosX()
 	{
 		return this.posX;
@@ -228,6 +225,21 @@ public class Classe
 	}
 
 
+	public boolean estAbstraite()
+	{
+		return this.proprietes != null && this.proprietes.contains( "abstract" );
+	}
+
+
+	public String getStereotypePrincipal()
+	{
+		if ( this.stereotypes != null && !this.stereotypes.isEmpty() )
+			return this.stereotypes.get( 0 );
+
+		return null;
+	}
+
+
 	public List<Classe> getLstHeritages()
 	{
 		return this.lstHeritages;
@@ -246,9 +258,9 @@ public class Classe
 	}
 
 
-	public List<Constructeur> getLstConstructeur()
+	public List<Constructeur> getLstConstructeurs()
 	{
-		return this.lstConstructeur;
+		return this.lstConstructeurs;
 	}
 
 
@@ -270,87 +282,48 @@ public class Classe
 	}
 
 
-	// -------------------------------------- //
-	// Modification de la classe Constructeur //
-	// -------------------------------------- //
-
-
+	/*-------------------------------*/
+	/* Modification des Constructeurs */
+	/*-------------------------------*/
 	public void addConstructeur()
 	{
-		this.lstConstructeur.add( new Constructeur( nom ) );
+		this.lstConstructeurs.add( new Constructeur( this.nom ) );
 	}
 
 
 	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
 	{
-		this.lstConstructeur.get( idxConstructeur ).setNom( nomConstructeur );
+		this.lstConstructeurs.get( idxConstructeur ).setNom( nomConstructeur );
 	}
 
 
 	public void setVisibiliteConstructeur( int idxConstructeur, char visibilite )
 	{
-		this.lstConstructeur.get( idxConstructeur ).setVisibilite( visibilite );
+		this.lstConstructeurs.get( idxConstructeur ).setVisibilite( visibilite );
 	}
-
-
-	// ---------------------------------- //
-	// Modification de la classe Parametre //
-	// ---------------------------------- //
 
 
 	public void addParametreConstructeur( int idxConstructeur )
 	{
-		this.lstConstructeur.get( idxConstructeur ).addVariable();
+		this.lstConstructeurs.get( idxConstructeur ).addParametre();
 	}
 
 
-	public void setNomParametreConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
+	public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
 	{
-		this.lstConstructeur.get( idxConstructeur ).setNomParametre( idxVariable, nomVariable );
+		this.lstConstructeurs.get( idxConstructeur ).setNomParametre( idxParametre, nomParametre );
 	}
 
 
-	public void setTypeParametreConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
+	public void setTypeParametreConstructeur( int idxConstructeur, int idxParametre, String typeParametre )
 	{
-		this.lstConstructeur.get( idxConstructeur ).setTypeParametre( idxVariable, typeVariable );
+		this.lstConstructeurs.get( idxConstructeur ).setTypeParametre( idxParametre, typeParametre );
 	}
 
 
-	public void addVariableConstructeur( int idxConstructeur )
-	{
-		this.lstConstructeur.get( idxConstructeur ).addVariable();
-	}
-
-
-	public void setNomVariableConstructeur( int idxConstructeur, int idxVariable, String nomVariable )
-	{
-		this.lstConstructeur.get( idxConstructeur ).setNomVariable( idxVariable, nomVariable );
-	}
-
-
-	public void setTypeVariableConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
-	{
-		this.lstConstructeur.get( idxConstructeur ).setTypeVariable( idxVariable, typeVariable );
-	}
-
-
-	public void setNomParametreMethode( int idxMethode, int idxVariable, String nomVariable )
-	{
-		this.lstMethodes.get( idxMethode ).setNomParametre( idxVariable, nomVariable );
-	}
-
-
-	public void setTypeParametreMethode( int idxMethode, int idxVariable, String typeVariable )
-	{
-		this.lstMethodes.get( idxMethode ).setTypeParametre( idxVariable, typeVariable );
-	}
-
-
-	// --------------------------------- //
-	// Modification de la classe Methode //
-	// --------------------------------- //
-
-
+	/*---------------------------*/
+	/* Modification des Méthodes */
+	/*---------------------------*/
 	public void addMethode()
 	{
 		this.lstMethodes.add( new Methode() );
@@ -378,6 +351,24 @@ public class Classe
 	public void setTypeRetourMethode( int idxMethode, String typeRetour )
 	{
 		this.lstMethodes.get( idxMethode ).setTypeRetour( typeRetour );
+	}
+
+
+	public void addParametreMethode( int idxMethode )
+	{
+		this.lstMethodes.get( idxMethode ).addParametre();
+	}
+
+
+	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
+	{
+		this.lstMethodes.get( idxMethode ).setNomParametre( idxParametre, nomParametre );
+	}
+
+
+	public void setTypeParametreMethode( int idxMethode, int idxParametre, String typeParametre )
+	{
+		this.lstMethodes.get( idxMethode ).setTypeParametre( idxParametre, typeParametre );
 	}
 
 
@@ -417,34 +408,9 @@ public class Classe
 	}
 
 
-	// ---------------------------------- //
-	// Modification de la classe Variable //
-	// ---------------------------------- //
-
-
-	public void addVariableMethode( int idxMethode )
-	{
-		this.lstMethodes.get( idxMethode ).addVariable();
-	}
-
-
-	public void setNomVariableMethode( int idxMethode, int idxVariable, String nomVariable )
-	{
-		this.lstMethodes.get( idxMethode ).setNomVariable( idxVariable, nomVariable );
-	}
-
-
-	public void setTypeVariableMethode( int idxMethode, int idxVariable, String typeVariable )
-	{
-		this.lstMethodes.get( idxMethode ).setTypeVariable( idxVariable, typeVariable );
-	}
-
-
-	// ---------------------------------- //
-	// Modification de la classe Attribut //
-	// ---------------------------------- //
-
-
+	/*----------------------------*/
+	/* Modification des Attributs */
+	/*----------------------------*/
 	public void addAttribut()
 	{
 		this.lstAttributs.add( new Attribut() );
@@ -523,11 +489,9 @@ public class Classe
 	}
 
 
-	// --------------------------------------- //
-	// Modification de la classe ConstanteEnum //
-	// --------------------------------------- //
-
-
+	/*----------------------------------*/
+	/* Modification des ConstantesEnum */
+	/*----------------------------------*/
 	public void addConstanteEnum()
 	{
 		this.addConstanteEnum( new ConstanteEnum() );
@@ -537,18 +501,6 @@ public class Classe
 	public void setNomConstanteEnum( int idxConstante, String nomConstante )
 	{
 		this.lstConstantesEnum.get( idxConstante ).setNom( nomConstante );
-	}
-
-
-	public void addTypeConstanteEnum( int idxConstante, String type )
-	{
-		this.lstConstantesEnum.get( idxConstante ).addType( type );
-	}
-
-
-	public void setTypeConstanteEnum( int idxConstante, int idxType, String type )
-	{
-		this.lstConstantesEnum.get( idxConstante ).setType( idxType, type );
 	}
 
 

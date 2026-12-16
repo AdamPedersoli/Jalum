@@ -8,29 +8,31 @@ public class GSouris extends MouseAdapter
 {
     private static final int SEUIL_CLIC = 3;
 
-    private PanelVision panel;
+    private PanelVision      panel;
 
-    private Bloc blocDeplace;
-    private int  decalageX;
-    private int  decalageY;
-    private int  derniereX;   
-    private int  derniereY;
-    private int  departX;
-    private int  departY;
-    private boolean pointsPresse;
-    private boolean clicPoints;
+    private Bloc             blocDeplace;
+    private int              decalageX;
+    private int              decalageY;
+    private int              derniereX;
+    private int              derniereY;
+    private int              departX;
+    private int              departY;
+    private boolean          pointsPresse;
+    private boolean          clicPoints;
 
-    public GSouris( PanelVision panel )
+    public GSouris(PanelVision panel)
     {
         this.panel = panel;
     }
 
+
+    @Override
     public void mousePressed( MouseEvent e )
     {
-        this.derniereX = e.getXOnScreen();
-        this.derniereY = e.getYOnScreen();
-        this.departX   = e.getXOnScreen();
-        this.departY   = e.getYOnScreen();
+        this.derniereX  = e.getXOnScreen();
+        this.derniereY  = e.getYOnScreen();
+        this.departX    = e.getXOnScreen();
+        this.departY    = e.getYOnScreen();
         this.clicPoints = false;
 
         int x = this.panel.getZoomX( e );
@@ -46,14 +48,14 @@ public class GSouris extends MouseAdapter
         }
     }
 
+
+    @Override
     public void mouseReleased( MouseEvent e )
     {
-        if ( this.blocDeplace != null && this.pointsPresse
-          && Math.abs( e.getXOnScreen() - this.departX ) <= SEUIL_CLIC
-          && Math.abs( e.getYOnScreen() - this.departY ) <= SEUIL_CLIC )
+        if ( this.blocDeplace != null && this.pointsPresse && Math.abs( e.getXOnScreen() - this.departX ) <= SEUIL_CLIC
+            && Math.abs( e.getYOnScreen() - this.departY ) <= SEUIL_CLIC )
         {
-            this.clicPoints = this.blocDeplace.basculer( this.panel.getZoomX( e ),
-                                                         this.panel.getZoomY( e ) );
+            this.clicPoints = this.blocDeplace.basculer( this.panel.getZoomX( e ), this.panel.getZoomY( e ) );
             this.panel.majTaille();
         }
 
@@ -61,24 +63,26 @@ public class GSouris extends MouseAdapter
         this.blocDeplace  = null;
     }
 
+
+    @Override
     public void mouseDragged( MouseEvent e )
     {
         if ( this.blocDeplace != null )
         {
-            this.blocDeplace.setPosition( this.panel.getZoomX( e ) - this.decalageX,
-                                          this.panel.getZoomY( e ) - this.decalageY );
+            this.blocDeplace.setPosition( this.panel.getZoomX( e ) - this.decalageX, this.panel.getZoomY( e ) - this.decalageY );
+            this.panel.notifierDeplacementBloc( this.blocDeplace );
             this.panel.majTaille();
-        }
-        else
+        } else
         {
-            this.panel.deplacerVue( e.getXOnScreen() - this.derniereX,
-                                    e.getYOnScreen() - this.derniereY );
+            this.panel.deplacerVue( e.getXOnScreen() - this.derniereX, e.getYOnScreen() - this.derniereY );
         }
 
         this.derniereX = e.getXOnScreen();
         this.derniereY = e.getYOnScreen();
     }
 
+
+    @Override
     public void mouseClicked( MouseEvent e )
     {
         if ( this.clicPoints )
@@ -87,10 +91,11 @@ public class GSouris extends MouseAdapter
             return;
         }
 
-        this.panel.selectionner( this.panel.blocEn( this.panel.getZoomX( e ),
-                                                    this.panel.getZoomY( e ) ) );
+        this.panel.selectionner( this.panel.blocEn( this.panel.getZoomX( e ), this.panel.getZoomY( e ) ) );
     }
 
+
+    @Override
     public void mouseWheelMoved( MouseWheelEvent e )
     {
         this.panel.zoomer( e.getWheelRotation(), e.getX(), e.getY() );
