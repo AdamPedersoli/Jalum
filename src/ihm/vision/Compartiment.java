@@ -4,26 +4,37 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import static src.ihm.vision.ConstantesVision.*;
 
 
-public class Compartiment
+public class Compartiment extends JPanel
 {
-    private final List<JLabel> lstLbl;
-    private final Set<JLabel>  setLignesMasquees;
+    private List<JLabel> lstLbl;
+    private List<JLabel> lstLignesMasquees;
     private boolean            masque;
 
     public Compartiment( List<JLabel> lstLbl )
     {
         this.lstLbl            = new ArrayList<JLabel>();
-        this.setLignesMasquees = new HashSet<JLabel>();
+        this.lstLignesMasquees = new ArrayList<JLabel>();
 
         if ( lstLbl != null )
             this.lstLbl.addAll( lstLbl );
+    }
+
+    /** Transforme deux listes de textes en libellés (utilisé par PanelAttribut et PanelMethode). */
+    protected static List<JLabel> creerLibelles( List<String> lstPremiere, List<String> lstSeconde )
+    {
+        List<JLabel> lstLbl = new ArrayList<JLabel>();
+
+        if ( lstPremiere != null )
+            for ( String s : lstPremiere ) lstLbl.add( FabriqueBloc.creerLibelle( s ) );
+        if ( lstSeconde != null )
+            for ( String s : lstSeconde )  lstLbl.add( FabriqueBloc.creerLibelle( s ) );
+
+        return lstLbl;
     }
 
     public void ajouterLigne( JLabel lbl )
@@ -53,14 +64,14 @@ public class Compartiment
             return panelCompartiment;
         }
 
-        for ( final JLabel lbl : this.lstLbl )
+        for (  JLabel lbl : this.lstLbl ) 
         {
-            if ( this.setLignesMasquees.contains( lbl ) )
+            if ( this.lstLignesMasquees.contains( lbl ) )
                 continue;
 
             Runnable cacherLigne = new Runnable()
             {
-                public void run() { Compartiment.this.setLignesMasquees.add( lbl ); }
+                public void run() { Compartiment.this.lstLignesMasquees.add( lbl ); }
             };
 
             JLabel lblPoints = FabriqueBloc.creerPoints( false, TXT_NON_COCHE );
@@ -68,11 +79,11 @@ public class Compartiment
             panelCompartiment.add( FabriqueBloc.creerLigne( lbl, lblPoints ) );
         }
 
-        if ( !this.setLignesMasquees.isEmpty() )
+        if ( !this.lstLignesMasquees.isEmpty() )
         {
             Runnable reafficherLignes = new Runnable()
             {
-                public void run() { Compartiment.this.setLignesMasquees.clear(); }
+                public void run() { Compartiment.this.lstLignesMasquees.clear(); }
             };
 
             JLabel lblReaff = FabriqueBloc.creerPoints( false, TXT_REAFFICHER );

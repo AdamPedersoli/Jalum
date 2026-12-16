@@ -1,6 +1,5 @@
 package src.ihm.vision;
 
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
@@ -50,54 +49,46 @@ public class PanelVision extends JPanel
 
     private void genererExemple()
     {
-        JPanel panelEnTete = FabriqueBloc.creerEnTete( null, "Voiture", false );
+        List<String> lstConstantes   = new ArrayList<String>();
+        List<String> lstAttributs    = new ArrayList<String>();
+        List<String> lstConstructeurs = new ArrayList<String>();
+        List<String> lstMethodes     = new ArrayList<String>();
 
-        List<JLabel> lstAttributs = new ArrayList<JLabel>();
-        List<JLabel> lstMethodes  = new ArrayList<JLabel>();
+        lstAttributs.add( "+ NB_ROUES : int" );
+        lstAttributs.add( "- marque : String" );
+        lstAttributs.add( "- année : int" );
+        lstAttributs.add( "- modèle : String" );
 
-        lstAttributs.add( FabriqueBloc.creerAttribut( '+', "NB_ROUES", "int"   , true  ) );
-        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "marque"  , "String", false ) );
-        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "année"   , "int"   , false ) );
-        lstAttributs.add( FabriqueBloc.creerAttribut( '-', "modèle"  , "String", false ) );
+        lstMethodes.add( "+ demarrer() : void" );
+        lstMethodes.add( "+ getMarque() : String" );
 
-        lstMethodes.add( FabriqueBloc.creerMethode( '+', "demarrer()", "void"  , false ) );
-        lstMethodes.add( FabriqueBloc.creerMethode( '+', "getMarque()", "String", false ) );
-
-        Bloc bloc = new Bloc( panelEnTete, lstAttributs, lstMethodes );
-        this.add( bloc.getPanel() );
+        Bloc bloc = new Bloc( "Voiture", null, false, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+        this.add( bloc );
 
         bloc.setPosition( MARGE, MARGE );
         this.lstBlocs.add( bloc );
 
-        // Vehicule
-        List<JLabel> lstAttributs2 = new ArrayList<JLabel>();
-        List<JLabel> lstMethodes2  = new ArrayList<JLabel>();
+        List<String> lstAttributs2 = new ArrayList<String>();
 
-        lstAttributs2.add( FabriqueBloc.creerAttribut( '#', "vitesse", "double", false ) );
-        lstAttributs2.add( FabriqueBloc.creerAttribut( '#', "poids"  , "int"   , false ) );
+        lstAttributs2.add( "# vitesse : double" );
+        lstAttributs2.add( "# poids : int" );
 
-        Bloc bloc2 = new Bloc( FabriqueBloc.creerEnTete( null, "Vehicule", true ), lstAttributs2, lstMethodes2 );
-        this.add( bloc2.getPanel() );
+        Bloc bloc2 = new Bloc( "Vehicule", null, true, null, lstAttributs2, null, null );
+        this.add( bloc2 );
         bloc2.setPosition( MARGE + bloc.getLargeur() + 150, MARGE );
         this.lstBlocs.add( bloc2 );
 
-        // Roulable (interface, compartiments vides)
-        List<JLabel> lstAttributs3 = new ArrayList<JLabel>();
-        List<JLabel> lstMethodes3  = new ArrayList<JLabel>();
-
-        Bloc bloc3 = new Bloc( FabriqueBloc.creerEnTete( "interface", "Roulable", false ), lstAttributs3, lstMethodes3 );
-        this.add( bloc3.getPanel() );
+        Bloc bloc3 = new Bloc( "Roulable", "interface", false, null, null, null, null );
+        this.add( bloc3 );
         bloc3.setPosition( MARGE, MARGE + bloc.getHauteur() + 150 );
         this.lstBlocs.add( bloc3 );
 
-        // Moteur
-        List<JLabel> lstAttributs4 = new ArrayList<JLabel>();
-        List<JLabel> lstMethodes4  = new ArrayList<JLabel>();
+        List<String> lstAttributs4 = new ArrayList<String>();
 
-        lstAttributs4.add( FabriqueBloc.creerAttribut( '-', "puissance", "int", false ) );
+        lstAttributs4.add( "- puissance : int" );
 
-        Bloc bloc4 = new Bloc( FabriqueBloc.creerEnTete( null, "Moteur", false ), lstAttributs4, lstMethodes4 );
-        this.add( bloc4.getPanel() );
+        Bloc bloc4 = new Bloc( "Moteur", null, false, null, lstAttributs4, null, null );
+        this.add( bloc4 );
         bloc4.setPosition( MARGE + bloc.getLargeur() + 150, MARGE + bloc.getHauteur() + 150 );
         this.lstBlocs.add( bloc4 );
 
@@ -135,7 +126,7 @@ public class PanelVision extends JPanel
                               lstConstructeurs,
                               lstMethodes );
 
-        this.add( bloc.getPanel() );
+        this.add( bloc );
         this.lstBlocs.add( bloc );
     }
     
