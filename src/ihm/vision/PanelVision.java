@@ -1,6 +1,5 @@
 package src.ihm.vision;
 
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JViewport;
 import javax.swing.SwingUtilities;
@@ -51,71 +50,47 @@ public class PanelVision extends JPanel
 
     private void genererExemple()
     {
-        JPanel panelBloc     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete   = FabriqueBloc.creerEnTete(null, "Voiture", false);
-        JPanel panelAttribut = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes = FabriqueBloc.creerCompartiment();
+        List<String> lstConstantes    = new ArrayList<String>();
+        List<String> lstAttributs     = new ArrayList<String>();
+        List<String> lstConstructeurs = new ArrayList<String>();
+        List<String> lstMethodes      = new ArrayList<String>();
 
-        panelAttribut.add(FabriqueBloc.creerAttribut('+', "NB_ROUES", "int"   , true));
-        panelAttribut.add(FabriqueBloc.creerAttribut('-', "marque"  , "String", false));
-        panelAttribut.add(FabriqueBloc.creerAttribut('-', "année"   , "int"   , false));
-        panelAttribut.add(FabriqueBloc.creerAttribut('-', "modèle"  , "String", false));
+        lstAttributs.add( "+ NB_ROUES : int" );
+        lstAttributs.add( "- marque : String" );
+        lstAttributs.add( "- année : int" );
+        lstAttributs.add( "- modèle : String" );
 
-        panelBloc.add(panelEnTete);
-        panelBloc.add(panelAttribut);
-        panelBloc.add(panelMethodes);
-        this.add(panelBloc);
+        lstMethodes.add( "+ demarrer() : void" );
+        lstMethodes.add( "+ getMarque() : String" );
 
-        Bloc bloc = new Bloc(panelBloc);
-        bloc.setPosition(MARGE, MARGE);
-        this.lstBlocs.add(bloc);
+        Bloc bloc = new Bloc( "Voiture", null, false, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+        this.add( bloc );
+        bloc.setPosition( MARGE, MARGE );
+        this.lstBlocs.add( bloc );
 
-        JPanel panelBloc2     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete2   = FabriqueBloc.creerEnTete(null, "Vehicule", true);
-        JPanel panelAttribut2 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes2 = FabriqueBloc.creerCompartiment();
+        List<String> lstAttributs2 = new ArrayList<String>();
 
-        panelAttribut2.add(FabriqueBloc.creerAttribut('#', "vitesse", "double", false));
-        panelAttribut2.add(FabriqueBloc.creerAttribut('#', "poids"  , "int"   , false));
+        lstAttributs2.add( "# vitesse : double" );
+        lstAttributs2.add( "# poids : int" );
 
-        panelBloc2.add(panelEnTete2);
-        panelBloc2.add(panelAttribut2);
-        panelBloc2.add(panelMethodes2);
-        this.add(panelBloc2);
+        Bloc bloc2 = new Bloc( "Vehicule", null, true, null, lstAttributs2, null, null );
+        this.add( bloc2 );
+        bloc2.setPosition( MARGE + bloc.getLargeur() + 150, MARGE );
+        this.lstBlocs.add( bloc2 );
 
-        Bloc bloc2 = new Bloc(panelBloc2);
-        bloc2.setPosition(MARGE + bloc.getLargeur() + 150, MARGE);
-        this.lstBlocs.add(bloc2);
+        Bloc bloc3 = new Bloc( "Roulable", "interface", false, null, null, null, null );
+        this.add( bloc3 );
+        bloc3.setPosition( MARGE, MARGE + bloc.getHauteur() + 150 );
+        this.lstBlocs.add( bloc3 );
 
-        JPanel panelBloc3     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete3   = FabriqueBloc.creerEnTete("interface", "Roulable", false);
-        JPanel panelAttribut3 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes3 = FabriqueBloc.creerCompartiment();
+        List<String> lstAttributs4 = new ArrayList<String>();
 
-        panelBloc3.add(panelEnTete3);
-        panelBloc3.add(panelAttribut3);
-        panelBloc3.add(panelMethodes3);
-        this.add(panelBloc3);
+        lstAttributs4.add( "- puissance : int" );
 
-        Bloc bloc3 = new Bloc(panelBloc3);
-        bloc3.setPosition(MARGE, MARGE + bloc.getHauteur() + 150);
-        this.lstBlocs.add(bloc3);
-
-        JPanel panelBloc4     = FabriqueBloc.creerPanelBloc();
-        JPanel panelEnTete4   = FabriqueBloc.creerEnTete(null, "Moteur", false);
-        JPanel panelAttribut4 = FabriqueBloc.creerCompartiment();
-        JPanel panelMethodes4 = FabriqueBloc.creerCompartiment();
-
-        panelAttribut4.add(FabriqueBloc.creerAttribut('-', "puissance", "int", false));
-
-        panelBloc4.add(panelEnTete4);
-        panelBloc4.add(panelAttribut4);
-        panelBloc4.add(panelMethodes4);
-        this.add(panelBloc4);
-
-        Bloc bloc4 = new Bloc(panelBloc4);
-        bloc4.setPosition(MARGE + bloc.getLargeur() + 150, MARGE + bloc.getHauteur() + 150);
-        this.lstBlocs.add(bloc4);
+        Bloc bloc4 = new Bloc( "Moteur", null, false, null, lstAttributs4, null, null );
+        this.add( bloc4 );
+        bloc4.setPosition( MARGE + bloc.getLargeur() + 150, MARGE + bloc.getHauteur() + 150 );
+        this.lstBlocs.add( bloc4 );
 
         this.addLiaison(0, 1, Relation.HERITAGE      , null  , null);
         this.addLiaison(0, 2, Relation.IMPLEMENTATION, null  , null);
@@ -150,8 +125,8 @@ public class PanelVision extends JPanel
                              lstConstructeurs,
                              lstMethodes);
 
-        this.add(bloc.getPanel());
-        this.lstBlocs.add(bloc);
+        this.add( bloc );
+        this.lstBlocs.add( bloc );
     }
 
     public void addLiaison(int idxSource, int idxCible, Relation type, String multSource, String multCible)
@@ -188,20 +163,21 @@ public class PanelVision extends JPanel
     public void paintComponent(Graphics g)
     {
         super.paintComponent(g);
+
         Graphics2D g2 = (Graphics2D) g;
 
         for (Liaison l : this.lstLiaisons)
-{
-        if (this.liaisonCoudees)
         {
-            this.dessinerLiaisonCoudee(g2, l);
-        }
-        else
-        {
-            this.dessinerLiaisonDroite(g2, l);
+            if (this.liaisonCoudees)
+            {
+                this.dessinerLiaisonCoudee(g2, l);
+            }
+            else
+            {
+                this.dessinerLiaisonDroite(g2, l);
+            }
         }
     }
-}
 
     private void dessinerLiaisonDroite(Graphics2D g2, Liaison l)
     {
