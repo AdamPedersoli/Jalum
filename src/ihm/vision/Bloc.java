@@ -154,14 +154,12 @@ public class Bloc extends JPanel
 	}
 
 
-	@Override
 	public int getX()
 	{
 		return this.x;
 	}
 
 
-	@Override
 	public int getY()
 	{
 		return this.y;
@@ -268,7 +266,6 @@ public class Bloc extends JPanel
 	}
 
 
-	@Override
 	protected void paintComponent( Graphics g )
 	{
 		StyleOutils.dessinerArrondi( g, this );
@@ -284,7 +281,7 @@ public class Bloc extends JPanel
 
 	private static class PanelEnTeteArrondi extends JPanel
 	{
-		@Override
+
 		protected void paintComponent( Graphics g )
 		{
 			StyleOutils.dessinerArrondi( g, this );

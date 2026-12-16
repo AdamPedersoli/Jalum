@@ -2,10 +2,13 @@ package src.ihm.configuration.editeurs;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -16,6 +19,8 @@ import src.ihm.composants.SectionDepliable;
 
 public class EditeurParametre extends JPanel implements ActionListener
 {
+	private static final Color	COULEUR_FOND	= new Color( 245, 245, 245 );
+
 	private EditeurMembre		editeurParent;
 	private SectionDepliable	sectionParametres;
 	private boolean				avecType;
@@ -25,41 +30,61 @@ public class EditeurParametre extends JPanel implements ActionListener
 
 	public EditeurParametre(EditeurMembre editeurParent, SectionDepliable sectionParametres, boolean avecType)
 	{
-		this.editeurParent		= editeurParent;
-		this.sectionParametres	= sectionParametres;
-		this.avecType			= avecType;
+		this.editeurParent = editeurParent;
+		this.sectionParametres = sectionParametres;
+		this.avecType = avecType;
 
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
-		StyleOutils.setBackground( this, new Color( 245, 245, 245 ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+		this.setBackground( COULEUR_FOND );
+		this.setOpaque( false );
+		this.setBorder( BorderFactory.createEmptyBorder( 6, 8, 6, 8 ) );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, this.avecType ? 120 : 80 ) );
 
-		JPanel panelNom = new JPanel( new BorderLayout() );
-		StyleOutils.setBackground( panelNom, new Color( 245, 245, 245 ) );
-		JLabel lblNom = new JLabel( "Nom" );
-		this.txtNom = StyleOutils.getTxt();
-		StyleOutils.addSyleTxt( this.txtNom );
+		JLabel lblTitre = new JLabel( "Parametre" );
+		StyleOutils.addStyleTxtBold( lblTitre );
+		lblTitre.setAlignmentX( Component.LEFT_ALIGNMENT );
 
-		panelNom.add( lblNom, BorderLayout.WEST );
-		panelNom.add( this.txtNom, BorderLayout.EAST );
+		this.txtNom = this.creerChampCompact();
+		JPanel panelNom = this.creerLigne( "Nom", this.txtNom );
 
-		this.add( new JLabel( "Parametre" ) );
+		this.add( lblTitre );
 		this.add( panelNom );
 
 		this.txtNom.addActionListener( this );
 
 		if ( this.avecType )
 		{
-			JPanel panelType = new JPanel( new BorderLayout() );
-			StyleOutils.setBackground( panelType, new Color( 245, 245, 245 ) );
-			JLabel lblType = new JLabel( "Type" );
-			this.txtType = StyleOutils.getTxt();
-			StyleOutils.addSyleTxt( this.txtType );
-
-			panelType.add( lblType, BorderLayout.WEST );
-			panelType.add( this.txtType, BorderLayout.EAST );
+			this.txtType = this.creerChampCompact();
+			JPanel panelType = this.creerLigne( "Type", this.txtType );
 
 			this.add( panelType );
 			this.txtType.addActionListener( this );
 		}
+	}
+
+
+	private JTextField creerChampCompact()
+	{
+		JTextField txt = StyleOutils.getTxt();
+		StyleOutils.addSyleTxt( txt );
+		txt.setPreferredSize( new Dimension( 135, 32 ) );
+		return txt;
+	}
+
+
+	private JPanel creerLigne( String libelle, JTextField champ )
+	{
+		JPanel panelLigne = new JPanel( new BorderLayout( 8, 0 ) );
+		panelLigne.setOpaque( false );
+		panelLigne.setAlignmentX( Component.LEFT_ALIGNMENT );
+		panelLigne.setBorder( BorderFactory.createEmptyBorder( 4, 0, 0, 0 ) );
+		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 38 ) );
+
+		panelLigne.add( new JLabel( libelle ), BorderLayout.WEST );
+		panelLigne.add( champ, BorderLayout.EAST );
+
+		return panelLigne;
 	}
 
 

@@ -1,5 +1,6 @@
 package src.ihm.configuration.editeurs;
 
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -23,11 +24,11 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.cmbVisibilite		= this.creerComboVisibilite( this );
+		this.cmbVisibilite = this.creerComboVisibilite( this );
 
-		this.sectionParametres	= new SectionDepliable( "Parametre", "Parametres", "+ Ajouter un paramètre" );
-		this.sectionParametres.setHauteurs( 70, 150, 150 );
-		this.sectionParametres.setAlignmentX( CENTER_ALIGNMENT );
+		this.sectionParametres = new SectionDepliable( "Parametre", "Parametres", "+ Ajouter un paramètre" );
+		this.sectionParametres.setHauteurs( 70, 220, 260 );
+		this.sectionParametres.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.sectionParametres.setActionAjouter( new ActionAjouterParametreConstructeur() );
 
 		/*-------------------------------*/
@@ -49,9 +50,9 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 		{
 			for ( int i = 0; i < lstNomsParams.size(); i++ )
 			{
-				String				nomParam		= lstNomsParams.get( i );
-				String				typeParam		= (lstTypesParams != null && i < lstTypesParams.size()) ? lstTypesParams.get( i ) : null;
-				EditeurParametre	editeurParam	= new EditeurParametre( this, this.sectionParametres, true );
+				String nomParam = lstNomsParams.get( i );
+				String typeParam = (lstTypesParams != null && i < lstTypesParams.size()) ? lstTypesParams.get( i ) : null;
+				EditeurParametre editeurParam = new EditeurParametre( this, this.sectionParametres, true );
 				editeurParam.chargerParametre( nomParam, typeParam );
 				this.sectionParametres.ajouterComposant( editeurParam );
 			}
@@ -65,7 +66,6 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void onNomParametreChange( int idxParametre, String nomParametre )
 	{
 		int idxConstructeur = this.getIndexMembre();
@@ -74,7 +74,6 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void onTypeParametreChange( int idxParametre, String typeParametre )
 	{
 		int idxConstructeur = this.getIndexMembre();
@@ -83,7 +82,6 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( this.chargementEnCours )
@@ -108,7 +106,7 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 
 	private class ActionAjouterParametreConstructeur implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			int idxConstructeur = EditeurConstructeur.this.getIndexMembre();

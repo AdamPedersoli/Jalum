@@ -1,5 +1,6 @@
 package src.ihm.configuration.editeurs;
 
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -26,8 +27,8 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 		StyleOutils.addSyleTxt( this.txtNom );
 
 		this.sectionParametres = new SectionDepliable( "Parametre", "Parametres", "+ Ajouter un paramètre" );
-		this.sectionParametres.setHauteurs( 70, 150, 150 );
-		this.sectionParametres.setAlignmentX( CENTER_ALIGNMENT );
+		this.sectionParametres.setHauteurs( 70, 220, 260 );
+		this.sectionParametres.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.sectionParametres.setActionAjouter( new ActionAjouterParametreConstante() );
 
 		/*-------------------------------*/
@@ -66,7 +67,6 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 	}
 
 
-	@Override
 	public void onNomParametreChange( int idxParametre, String nomParametre )
 	{
 		int idxConstante = this.getIndexMembre();
@@ -75,7 +75,6 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( this.chargementEnCours )
@@ -100,7 +99,7 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 
 	private class ActionAjouterParametreConstante implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			int idxConstante = EditeurConstanteEnum.this.getIndexMembre();

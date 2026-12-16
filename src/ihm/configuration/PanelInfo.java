@@ -18,156 +18,174 @@ import src.ihm.StyleOutils;
 import src.ihm.configuration.choix.PanelChoix;
 import src.ihm.configuration.choix.PanelChoixVisibilite;
 
-public class PanelInfo extends JPanel implements ActionListener {
-	private Controleur ctrl;
+public class PanelInfo extends JPanel implements ActionListener
+{
+	private Controleur				ctrl;
 
-	private JTextField txtNom;
-	private JComboBox<PanelChoix> cmbVisibilite;
-	private PanelChampTags panelStereotypes;
-	private PanelChampTags panelProprietes;
+	private JTextField				txtNom;
+	private JComboBox<PanelChoix>	cmbVisibilite;
+	private PanelChampTags			panelStereotypes;
+	private PanelChampTags			panelProprietes;
 
-	private boolean chargementEnCours;
+	private boolean					chargementEnCours;
 
-	public PanelInfo(Controleur ctrl) {
+	public PanelInfo(Controleur ctrl)
+	{
 		this.ctrl = ctrl;
 		this.chargementEnCours = false;
 
-		StyleOutils.setBackground(this, null);
-		this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-		this.setAlignmentX(Component.LEFT_ALIGNMENT);
+		StyleOutils.setBackground( this, null );
+		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		JPanel panelNom = new JPanel(new BorderLayout());
-		StyleOutils.setBackground(panelNom, null);
-		JLabel lblNom = new JLabel("Nom");
+		JPanel panelNom = new JPanel( new BorderLayout() );
+		StyleOutils.setBackground( panelNom, null );
+		panelNom.setAlignmentX( Component.LEFT_ALIGNMENT );
+		JLabel lblNom = new JLabel( "Nom" );
 		this.txtNom = StyleOutils.getTxt();
-		StyleOutils.addSyleTxt(this.txtNom);
-		this.txtNom.setText("Commande");
-		panelNom.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+		StyleOutils.addSyleTxt( this.txtNom );
+		this.txtNom.setText( "Commande" );
+		panelNom.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
 
-		JPanel panelVisibilite = new JPanel(new BorderLayout());
-		StyleOutils.setBackground(panelVisibilite, null);
-		JLabel lblVisibilite = new JLabel("Visibilité");
+		JPanel panelVisibilite = new JPanel( new BorderLayout() );
+		StyleOutils.setBackground( panelVisibilite, null );
+		panelVisibilite.setAlignmentX( Component.LEFT_ALIGNMENT );
+		JLabel lblVisibilite = new JLabel( "Visibilité" );
 
 		this.cmbVisibilite = StyleOutils.getCombo();
-		this.cmbVisibilite.setRenderer(StyleOutils.getLstCellRend());
+		this.cmbVisibilite.setRenderer( StyleOutils.getLstCellRend() );
 
-		this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, '+', "public"));
-		this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, '-', "private"));
-		this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, '#', "protected"));
-		this.cmbVisibilite.addItem(new PanelChoixVisibilite(this, '~', "package"));
-		panelVisibilite.setMaximumSize(new Dimension(Integer.MAX_VALUE, 45));
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, '+', "public" ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, '-', "private" ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, '#', "protected" ) );
+		this.cmbVisibilite.addItem( new PanelChoixVisibilite( this, '~', "package" ) );
+		panelVisibilite.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
 
-		this.panelStereotypes = new PanelChampTags("Stéréotype", new GestionStereotypeClasse(),
-				this.txtNom.getPreferredSize());
-		this.panelProprietes = new PanelChampTags("Propriété", new GestionProprieteClasse(),
-				this.txtNom.getPreferredSize());
+		this.panelStereotypes = new PanelChampTags( "Stéréotype", new GestionStereotypeClasse(), this.txtNom.getPreferredSize() );
+		this.panelProprietes = new PanelChampTags( "Propriété", new GestionProprieteClasse(), this.txtNom.getPreferredSize() );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		panelNom.add(lblNom, BorderLayout.WEST);
-		panelNom.add(this.txtNom, BorderLayout.EAST);
+		panelNom.add( lblNom, BorderLayout.WEST );
+		panelNom.add( this.txtNom, BorderLayout.EAST );
 
-		panelVisibilite.add(lblVisibilite, BorderLayout.WEST);
-		panelVisibilite.add(this.cmbVisibilite, BorderLayout.EAST);
+		panelVisibilite.add( lblVisibilite, BorderLayout.WEST );
+		panelVisibilite.add( this.cmbVisibilite, BorderLayout.EAST );
 
-		this.add(panelNom);
-		this.add(panelVisibilite);
-		this.add(this.panelStereotypes);
-		this.add(this.panelProprietes);
+		this.add( panelNom );
+		this.add( panelVisibilite );
+		this.add( this.panelStereotypes );
+		this.add( this.panelProprietes );
 
 		/*---------------------------*/
 		// Activation des composants //
 		/*---------------------------*/
-		this.txtNom.addActionListener(this);
-		this.cmbVisibilite.addActionListener(this);
+		this.txtNom.addActionListener( this );
+		this.cmbVisibilite.addActionListener( this );
 	}
 
-	public void vider() {
+
+	public void vider()
+	{
 		this.chargementEnCours = true;
 
-		this.txtNom.setText("");
-		this.cmbVisibilite.setSelectedIndex(0);
-		this.panelStereotypes.chargerTags(null);
-		this.panelProprietes.chargerTags(null);
+		this.txtNom.setText( "" );
+		this.cmbVisibilite.setSelectedIndex( 0 );
+		this.panelStereotypes.chargerTags( null );
+		this.panelProprietes.chargerTags( null );
 
 		this.chargementEnCours = false;
 	}
 
-	public void chargerClasse(String nom, char visibilite, List<String> lstStereotypes, List<String> lstProprietes) {
+
+	public void chargerClasse( String nom, char visibilite, List<String> lstStereotypes, List<String> lstProprietes )
+	{
 		this.chargementEnCours = true;
 
-		this.txtNom.setText(nom != null ? nom : "");
-		this.selectionnerVisibilite(visibilite);
-		this.panelStereotypes.chargerTags(lstStereotypes);
-		this.panelProprietes.chargerTags(lstProprietes);
+		this.txtNom.setText( nom != null ? nom : "" );
+		this.selectionnerVisibilite( visibilite );
+		this.panelStereotypes.chargerTags( lstStereotypes );
+		this.panelProprietes.chargerTags( lstProprietes );
 
 		this.chargementEnCours = false;
 	}
 
-	private void selectionnerVisibilite(char visibilite) {
-		for (int i = 0; i < this.cmbVisibilite.getItemCount(); i++) {
-			PanelChoix item = this.cmbVisibilite.getItemAt(i);
-			if (item instanceof PanelChoixVisibilite && ((PanelChoixVisibilite) item).getVisibilite() == visibilite) {
-				this.cmbVisibilite.setSelectedIndex(i);
+
+	private void selectionnerVisibilite( char visibilite )
+	{
+		for ( int i = 0; i < this.cmbVisibilite.getItemCount(); i++ )
+		{
+			PanelChoix item = this.cmbVisibilite.getItemAt( i );
+			if ( item instanceof PanelChoixVisibilite && ((PanelChoixVisibilite) item).getVisibilite() == visibilite )
+			{
+				this.cmbVisibilite.setSelectedIndex( i );
 				return;
 			}
 		}
 
-		this.cmbVisibilite.setSelectedIndex(0);
+		this.cmbVisibilite.setSelectedIndex( 0 );
 	}
 
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		if (this.chargementEnCours)
+
+	public void actionPerformed( ActionEvent e )
+	{
+		if ( this.chargementEnCours )
 			return;
 
-		if (e.getSource() == this.txtNom)
-			this.ctrl.setNomClasse(this.txtNom.getText());
+		if ( e.getSource() == this.txtNom )
+			this.ctrl.setNomClasse( this.txtNom.getText() );
 
-		if (e.getSource() == this.cmbVisibilite)
-			this.ctrl
-					.setVisibiliteClasse(((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite());
+		if ( e.getSource() == this.cmbVisibilite )
+			this.ctrl.setVisibiliteClasse( ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite() );
 	}
 
 	/*-------------------------------------*/
 	/* Classes internes nommées de gestion */
 	/*-------------------------------------*/
 
-	private class GestionStereotypeClasse implements GestionTag {
-		@Override
-		public void addTag(String tag) {
-			PanelInfo.this.ctrl.addStereotypeClasse(tag);
+	private class GestionStereotypeClasse implements GestionTag
+	{
+
+		public void addTag( String tag )
+		{
+			PanelInfo.this.ctrl.addStereotypeClasse( tag );
 		}
 
-		@Override
-		public void setTag(int idxTag, String tag) {
-			PanelInfo.this.ctrl.setStereotypeClasse(idxTag, tag);
+
+		public void setTag( int idxTag, String tag )
+		{
+			PanelInfo.this.ctrl.setStereotypeClasse( idxTag, tag );
 		}
 
-		@Override
-		public void removeTag(String tag) {
-			PanelInfo.this.ctrl.removeStereotypeClasse(tag);
+
+		public void removeTag( String tag )
+		{
+			PanelInfo.this.ctrl.removeStereotypeClasse( tag );
 		}
 	}
 
-	private class GestionProprieteClasse implements GestionTag {
-		@Override
-		public void addTag(String tag) {
-			PanelInfo.this.ctrl.addProprieteClasse(tag);
+	private class GestionProprieteClasse implements GestionTag
+	{
+
+		public void addTag( String tag )
+		{
+			PanelInfo.this.ctrl.addProprieteClasse( tag );
 		}
 
-		@Override
-		public void setTag(int idxTag, String tag) {
-			PanelInfo.this.ctrl.setProprieteClasse(idxTag, tag);
+
+		public void setTag( int idxTag, String tag )
+		{
+			PanelInfo.this.ctrl.setProprieteClasse( idxTag, tag );
 		}
 
-		@Override
-		public void removeTag(String tag) {
-			PanelInfo.this.ctrl.removeProprieteClasse(tag);
+
+		public void removeTag( String tag )
+		{
+			PanelInfo.this.ctrl.removeProprieteClasse( tag );
 		}
 	}
 }

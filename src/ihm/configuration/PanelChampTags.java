@@ -1,11 +1,13 @@
 package src.ihm.configuration;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,21 +29,24 @@ public class PanelChampTags extends JPanel implements ActionListener
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 
 		JPanel panelLigne = new JPanel( new BorderLayout() );
 		StyleOutils.setBackground( panelLigne, null );
-		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+		panelLigne.setAlignmentX( Component.LEFT_ALIGNMENT );
+		panelLigne.setBorder( BorderFactory.createEmptyBorder( 2, 0, 2, 0 ) );
+		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 44 ) );
 
-		JLabel	lblTitre	= new JLabel( libelle );
+		JLabel lblTitre = new JLabel( libelle );
 
-		JPanel	panelSaisie	= new JPanel( new BorderLayout( 5, 0 ) );
+		JPanel panelSaisie = new JPanel( new BorderLayout( 5, 0 ) );
 		StyleOutils.setBackground( panelSaisie, null );
 
 		this.txtSaisie = StyleOutils.getTxt();
 		StyleOutils.addSyleTxt( this.txtSaisie );
 
-		this.panelListeTags	= new PanelTags( gestionTag );
-		this.btnFleche		= new BtnFleche( this.panelListeTags );
+		this.panelListeTags = new PanelTags( gestionTag, dimChamp );
+		this.btnFleche = new BtnFleche( this.panelListeTags );
 
 		panelSaisie.setPreferredSize( dimChamp );
 		panelSaisie.add( this.txtSaisie, BorderLayout.CENTER );
@@ -61,17 +66,14 @@ public class PanelChampTags extends JPanel implements ActionListener
 	{
 		this.panelListeTags.vider();
 
-		if ( lstTags != null && !lstTags.isEmpty() )
+		if ( lstTags != null )
 		{
 			for ( String tag : lstTags )
-				this.panelListeTags.ajouterTag( tag );
-
-			this.btnFleche.setActif( true );
-		} else
-		{
-			this.btnFleche.setActif( false );
+				if ( tag != null && !tag.isBlank() )
+					this.panelListeTags.ajouterTag( tag );
 		}
 
+		this.btnFleche.setActif( lstTags != null && !lstTags.isEmpty() );
 		this.revalidate();
 		this.repaint();
 	}

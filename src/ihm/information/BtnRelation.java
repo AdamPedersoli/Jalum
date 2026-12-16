@@ -19,6 +19,7 @@ public class BtnRelation extends ItemListeBtn
 		this.setIcone( new ImageIcon( new ImageIcon( BtnRelation.class.getResource( "/src/ihm/image/icon_" + nom.toLowerCase() + ".png" ) ).getImage()
 			.getScaledInstance( 20, 20, Image.SCALE_SMOOTH ) ) );
 		this.setTexteDroite( String.valueOf( nbOccurence ) );
+		this.afficherFleche( true );
 	}
 
 

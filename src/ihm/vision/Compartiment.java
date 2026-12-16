@@ -99,7 +99,7 @@ public class Compartiment extends JPanel
 
 	private class ActionBasculerCompartiment implements Runnable
 	{
-		@Override
+
 		public void run()
 		{
 			Compartiment.this.masque = !Compartiment.this.masque;
@@ -117,7 +117,6 @@ public class Compartiment extends JPanel
 		}
 
 
-		@Override
 		public void run()
 		{
 			Compartiment.this.lstLignesMasquees.add( this.lbl );
@@ -127,7 +126,7 @@ public class Compartiment extends JPanel
 
 	private class ActionReafficherLignes implements Runnable
 	{
-		@Override
+
 		public void run()
 		{
 			Compartiment.this.lstLignesMasquees.clear();

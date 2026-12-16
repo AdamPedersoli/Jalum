@@ -48,15 +48,15 @@ public class SectionDepliable extends JPanel implements ActionListener
 
 	public SectionDepliable(String titreSingulier, String titrePluriel, String texteBoutonAjouter)
 	{
-		this.titreSingulier		= titreSingulier;
-		this.titrePluriel		= titrePluriel;
-		this.lstItems			= new ArrayList<ItemListeBtn>();
-		this.lstComposants		= new ArrayList<JComponent>();
-		this.estDepliee			= false;
-		this.selectionExclusive	= true;
-		this.hauteurRepliee		= 90;
-		this.hauteurMinDepliee	= 150;
-		this.hauteurMaxDepliee	= 150;
+		this.titreSingulier = titreSingulier;
+		this.titrePluriel = titrePluriel;
+		this.lstItems = new ArrayList<ItemListeBtn>();
+		this.lstComposants = new ArrayList<JComponent>();
+		this.estDepliee = false;
+		this.selectionExclusive = true;
+		this.hauteurRepliee = 90;
+		this.hauteurMinDepliee = 150;
+		this.hauteurMaxDepliee = 150;
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -72,9 +72,9 @@ public class SectionDepliable extends JPanel implements ActionListener
 		this.btnEntete.setMaximumSize( new Dimension( Integer.MAX_VALUE, 35 ) );
 		this.btnEntete.setAlignmentX( Component.LEFT_ALIGNMENT );
 
-		this.lblIconFleche	= new LblIconFleche();
+		this.lblIconFleche = new LblIconFleche();
 
-		this.lblTitre		= new JLabel( titreSingulier != null ? titreSingulier : "" );
+		this.lblTitre = new JLabel( titreSingulier != null ? titreSingulier : "" );
 		StyleOutils.addStyleTxtBold( this.lblTitre );
 
 		this.lblCompteur = new JLabel( "" );
@@ -93,6 +93,8 @@ public class SectionDepliable extends JPanel implements ActionListener
 
 		this.spContenu = new JScrollPane( this.panelContenu );
 		StyleOutils.addStyleScrollPane( this.spContenu );
+		this.spContenu.setHorizontalScrollBarPolicy( JScrollPane.HORIZONTAL_SCROLLBAR_NEVER );
+		this.spContenu.setAlignmentX( Component.LEFT_ALIGNMENT );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -104,6 +106,7 @@ public class SectionDepliable extends JPanel implements ActionListener
 		{
 			this.btnAjouter = new JButton( texteBoutonAjouter );
 			StyleOutils.addStyleBtnAdd( this.btnAjouter );
+			this.btnAjouter.setAlignmentX( Component.LEFT_ALIGNMENT );
 			this.add( this.btnAjouter );
 			this.btnAjouter.addActionListener( this );
 		}
@@ -138,9 +141,9 @@ public class SectionDepliable extends JPanel implements ActionListener
 
 	public void setHauteurs( int hauteurRepliee, int hauteurMinDepliee, int hauteurMaxDepliee )
 	{
-		this.hauteurRepliee		= hauteurRepliee;
-		this.hauteurMinDepliee	= hauteurMinDepliee;
-		this.hauteurMaxDepliee	= hauteurMaxDepliee;
+		this.hauteurRepliee = hauteurRepliee;
+		this.hauteurMinDepliee = hauteurMinDepliee;
+		this.hauteurMaxDepliee = hauteurMaxDepliee;
 		this.appliquerHauteur();
 	}
 
@@ -187,20 +190,32 @@ public class SectionDepliable extends JPanel implements ActionListener
 		this.repaint();
 	}
 
+
 	public void supprimerComposant( JComponent composant )
 	{
 		this.lstComposants.remove( composant );
+		this.panelContenu.remove( composant );
 		this.majCompteur();
+
+		this.panelContenu.revalidate();
+		this.panelContenu.repaint();
 		this.revalidate();
 		this.repaint();
 	}
 
+
 	public void supprimerItem( ItemListeBtn item )
 	{
+		if ( item.getComposantAssocie() != null && item.getComposantAssocie().getParent() == this.panelContenu )
+			this.panelContenu.remove( item.getComposantAssocie() );
+
 		this.lstItems.remove( item );
 		this.lstComposants.remove( item );
-		this.panelContenu.remove(item);
+		this.panelContenu.remove( item );
 		this.majCompteur();
+
+		this.panelContenu.revalidate();
+		this.panelContenu.repaint();
 		this.revalidate();
 		this.repaint();
 	}
@@ -274,7 +289,8 @@ public class SectionDepliable extends JPanel implements ActionListener
 				else if ( item.estActif() )
 					item.setActif( false );
 			}
-		} else
+		}
+		else
 		{
 			itemCible.setActif( actif );
 		}
@@ -291,7 +307,8 @@ public class SectionDepliable extends JPanel implements ActionListener
 		{
 			if ( composantAssocie.getParent() != this.panelContenu )
 				this.panelContenu.add( composantAssocie, indice + 1 );
-		} else
+		}
+		else
 		{
 			if ( composantAssocie.getParent() == this.panelContenu )
 				this.panelContenu.remove( composantAssocie );
@@ -324,7 +341,8 @@ public class SectionDepliable extends JPanel implements ActionListener
 			}
 
 			this.lblIconFleche.setIconFlecheBas();
-		} else
+		}
+		else
 		{
 			if ( this.spContenu.getParent() == this )
 				this.remove( this.spContenu );
@@ -346,13 +364,14 @@ public class SectionDepliable extends JPanel implements ActionListener
 	{
 		if ( this.estDepliee )
 		{
-			this.setMinimumSize( new Dimension( Integer.MAX_VALUE, this.hauteurMinDepliee ) );
-			this.setPreferredSize( new Dimension( Integer.MAX_VALUE, this.hauteurMinDepliee ) );
+			this.setMinimumSize( new Dimension( 0, this.hauteurMinDepliee ) );
+			this.setPreferredSize( new Dimension( 0, this.hauteurMinDepliee ) );
 			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, this.hauteurMaxDepliee ) );
-		} else
+		}
+		else
 		{
-			this.setMinimumSize( new Dimension( Integer.MAX_VALUE, this.hauteurRepliee ) );
-			this.setPreferredSize( new Dimension( Integer.MAX_VALUE, this.hauteurRepliee ) );
+			this.setMinimumSize( new Dimension( 0, this.hauteurRepliee ) );
+			this.setPreferredSize( new Dimension( 0, this.hauteurRepliee ) );
 			this.setMaximumSize( new Dimension( Integer.MAX_VALUE, this.hauteurRepliee ) );
 		}
 	}
@@ -369,13 +388,14 @@ public class SectionDepliable extends JPanel implements ActionListener
 	}
 
 
-	
+	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.btnEntete )
 		{
 			this.setDepliee( !this.estDepliee );
-		} else if ( e.getSource() == this.btnAjouter )
+		}
+		else if ( e.getSource() == this.btnAjouter )
 		{
 			this.setDepliee( true );
 			if ( this.actionAjouter != null )

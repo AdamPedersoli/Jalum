@@ -1,8 +1,11 @@
 package src.ihm.configuration;
 
+import java.awt.Component;
+import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JPanel;
 
@@ -12,14 +15,18 @@ public class PanelTags extends JPanel
 {
 	private GestionTag		gestionTag;
 	private List<PanelTag>	lstTags;
+	private Dimension		dimChamp;
 
-	public PanelTags(GestionTag gestionTag)
+	public PanelTags(GestionTag gestionTag, Dimension dimChamp)
 	{
-		this.gestionTag	= gestionTag;
-		this.lstTags	= new ArrayList<PanelTag>();
+		this.gestionTag = gestionTag;
+		this.dimChamp = dimChamp;
+		this.lstTags = new ArrayList<PanelTag>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+		this.setBorder( BorderFactory.createEmptyBorder( 0, 0, 4, 0 ) );
 	}
 
 
@@ -28,7 +35,6 @@ public class PanelTags extends JPanel
 		for ( PanelTag panel : this.lstTags )
 			if ( panel.getTag().equalsIgnoreCase( txt ) )
 				return true;
-
 		return false;
 	}
 
@@ -37,17 +43,14 @@ public class PanelTags extends JPanel
 	{
 		this.lstTags.clear();
 		this.removeAll();
-
 		this.revalidate();
-		if ( this.getParent() != null )
-			this.getParent().revalidate();
 		this.repaint();
 	}
 
 
 	public void ajouterTag( String tag )
 	{
-		PanelTag panelTag = new PanelTag( this, tag );
+		PanelTag panelTag = new PanelTag( this, tag, this.dimChamp );
 
 		this.lstTags.add( panelTag );
 		this.add( panelTag );

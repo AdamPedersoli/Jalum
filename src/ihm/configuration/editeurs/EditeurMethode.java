@@ -1,5 +1,7 @@
 package src.ihm.configuration.editeurs;
 
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -33,14 +35,14 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		this.txtNom = StyleOutils.getTxt();
 		StyleOutils.addSyleTxt( this.txtNom );
 
-		this.cmbVisibilite		= this.creerComboVisibilite( this );
+		this.cmbVisibilite = this.creerComboVisibilite( this );
 
-		this.panelStereotypes	= new PanelChampTags( "Stéréotype", new GestionStereotypeMethode(), this.txtNom.getPreferredSize() );
-		this.panelProprietes	= new PanelChampTags( "Propriété", new GestionProprieteMethode(), this.txtNom.getPreferredSize() );
+		this.panelStereotypes = new PanelChampTags( "Stéréotype", new GestionStereotypeMethode(), new Dimension( 150, 36 ) );
+		this.panelProprietes = new PanelChampTags( "Propriété", new GestionProprieteMethode(), new Dimension( 150, 36 ) );
 
-		this.sectionParametres	= new SectionDepliable( "Parametre", "Parametres", "+ Ajouter un paramètre" );
-		this.sectionParametres.setHauteurs( 70, 150, 150 );
-		this.sectionParametres.setAlignmentX( CENTER_ALIGNMENT );
+		this.sectionParametres = new SectionDepliable( "Parametre", "Parametres", "+ Ajouter un paramètre" );
+		this.sectionParametres.setHauteurs( 70, 220, 260 );
+		this.sectionParametres.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.sectionParametres.setActionAjouter( new ActionAjouterParametreMethode() );
 
 		/*-------------------------------*/
@@ -75,9 +77,9 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		{
 			for ( int i = 0; i < lstNomsParams.size(); i++ )
 			{
-				String				nomParam		= lstNomsParams.get( i );
-				String				typeParam		= (lstTypesParams != null && i < lstTypesParams.size()) ? lstTypesParams.get( i ) : null;
-				EditeurParametre	editeurParam	= new EditeurParametre( this, this.sectionParametres, true );
+				String nomParam = lstNomsParams.get( i );
+				String typeParam = (lstTypesParams != null && i < lstTypesParams.size()) ? lstTypesParams.get( i ) : null;
+				EditeurParametre editeurParam = new EditeurParametre( this, this.sectionParametres, true );
 				editeurParam.chargerParametre( nomParam, typeParam );
 				this.sectionParametres.ajouterComposant( editeurParam );
 			}
@@ -90,7 +92,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void onNomParametreChange( int idxParametre, String nomParametre )
 	{
 		int idxMethode = this.getIndexMembre();
@@ -99,7 +100,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void onTypeParametreChange( int idxParametre, String typeParametre )
 	{
 		int idxMethode = this.getIndexMembre();
@@ -108,7 +108,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( this.chargementEnCours )
@@ -123,7 +122,8 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 			String nom = this.txtNom.getText();
 			this.majTitreBtn( nom );
 			this.ctrl.setNomMethode( idxMethode, nom );
-		} else if ( e.getSource() == this.cmbVisibilite )
+		}
+		else if ( e.getSource() == this.cmbVisibilite )
 		{
 			char visibilite = ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite();
 			this.majVisibiliteBtn( visibilite );
@@ -138,7 +138,7 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 
 	private class ActionAjouterParametreMethode implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			int idxMethode = EditeurMethode.this.getIndexMembre();
@@ -154,7 +154,7 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 
 	private class GestionStereotypeMethode implements GestionTag
 	{
-		@Override
+
 		public void addTag( String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();
@@ -163,7 +163,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void setTag( int idxTag, String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();
@@ -172,7 +171,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void removeTag( String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();
@@ -184,7 +182,7 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 
 	private class GestionProprieteMethode implements GestionTag
 	{
-		@Override
+
 		public void addTag( String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();
@@ -193,7 +191,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void setTag( int idxTag, String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();
@@ -202,7 +199,6 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void removeTag( String tag )
 		{
 			int idx = EditeurMethode.this.getIndexMembre();

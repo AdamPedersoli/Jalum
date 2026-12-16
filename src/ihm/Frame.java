@@ -19,21 +19,20 @@ public class Frame extends JFrame
 	private PanelConfiguration	panelConfiguration;
 	private PanelInformation	panelInformation;
 
-	public Frame( Controleur ctrl )
+	public Frame(Controleur ctrl)
 	{
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
 
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
 		PanelMenuBar panelMenuBar = new PanelMenuBar( ctrl );
-		this.panelConfiguration	= new PanelConfiguration( ctrl );
-		this.panelInformation	= new PanelInformation( ctrl );
-		this.panelVision		= new PanelVision( ctrl );
+		this.panelConfiguration = new PanelConfiguration( ctrl );
+		this.panelInformation = new PanelInformation( ctrl );
+		this.panelVision = new PanelVision( ctrl );
 
 		JScrollPane scrollPane = new JScrollPane( this.panelVision );
 		scrollPane.setBorder( null );
@@ -51,10 +50,12 @@ public class Frame extends JFrame
 		this.setVisible( true );
 	}
 
+
 	public PanelVision getPanelVision()
 	{
 		return this.panelVision;
 	}
+
 
 	/*---------------------------*/
 	/* Mise à jour de la Vision */

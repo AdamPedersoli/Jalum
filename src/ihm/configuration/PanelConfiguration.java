@@ -39,8 +39,8 @@ public class PanelConfiguration extends JPanel
 
 	public PanelConfiguration(Controleur ctrl)
 	{
-		this.ctrl				= ctrl;
-		this.lstSectionsMembres	= new ArrayList<SectionDepliable>();
+		this.ctrl = ctrl;
+		this.lstSectionsMembres = new ArrayList<SectionDepliable>();
 
 		StyleOutils.setBackground( this, null );
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
@@ -49,9 +49,9 @@ public class PanelConfiguration extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelTitre			= new PanelTitre( "Propriété" );
-		this.panelPresentation	= new PanelPresentation();
-		this.panelInfo			= new PanelInfo( ctrl );
+		this.panelTitre = new PanelTitre( "Propriété" );
+		this.panelPresentation = new PanelPresentation();
+		this.panelInfo = new PanelInfo( ctrl );
 
 		this.panelTitre.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.panelPresentation.setAlignmentX( Component.LEFT_ALIGNMENT );
@@ -63,10 +63,10 @@ public class PanelConfiguration extends JPanel
 		spInfo.setAlignmentX( Component.LEFT_ALIGNMENT );
 		spInfo.setMaximumSize( new Dimension( Integer.MAX_VALUE, 220 ) );
 
-		this.sectionAttributs		= new SectionDepliable( "Attribut", "Attributs", "+ Ajouter un attribut" );
-		this.sectionMethodes		= new SectionDepliable( "Methode", "Methodes", "+ Ajouter une methode" );
-		this.sectionConstructeurs	= new SectionDepliable( "Constructeur", "Constructeurs", "+ Ajouter un constructeur" );
-		this.sectionConstantesEnum	= new SectionDepliable( "Constante d'enumeration", "Constantes d'enumeration", "+ Ajouter une constante d'enumeration" );
+		this.sectionAttributs = new SectionDepliable( "Attribut", "Attributs", "+ Ajouter un attribut" );
+		this.sectionMethodes = new SectionDepliable( "Methode", "Methodes", "+ Ajouter une methode" );
+		this.sectionConstructeurs = new SectionDepliable( "Constructeur", "Constructeurs", "+ Ajouter un constructeur" );
+		this.sectionConstantesEnum = new SectionDepliable( "Constante d'enumeration", "Constantes d'enumeration", "+ Ajouter une constante d'enumeration" );
 
 		this.lstSectionsMembres.add( this.sectionAttributs );
 		this.lstSectionsMembres.add( this.sectionMethodes );
@@ -197,8 +197,8 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurAttribut creerItemAttribut( char visibilite, String nom )
 	{
-		BtnMembreConfig	btn		= new BtnMembreConfig( this.sectionAttributs, visibilite, nom );
-		EditeurAttribut	editeur	= new EditeurAttribut( this.ctrl, btn );
+		BtnMembreConfig btn = new BtnMembreConfig( this.sectionAttributs, visibilite, nom );
+		EditeurAttribut editeur = new EditeurAttribut( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionAttributs.ajouterItem( btn );
 
@@ -208,8 +208,8 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurMethode creerItemMethode( char visibilite, String nom )
 	{
-		BtnMembreConfig	btn		= new BtnMembreConfig( this.sectionMethodes, visibilite, nom );
-		EditeurMethode	editeur	= new EditeurMethode( this.ctrl, btn );
+		BtnMembreConfig btn = new BtnMembreConfig( this.sectionMethodes, visibilite, nom );
+		EditeurMethode editeur = new EditeurMethode( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionMethodes.ajouterItem( btn );
 
@@ -219,8 +219,8 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurConstructeur creerItemConstructeur( char visibilite, String nom )
 	{
-		BtnMembreConfig		btn		= new BtnMembreConfig( this.sectionConstructeurs, visibilite, nom );
-		EditeurConstructeur	editeur	= new EditeurConstructeur( this.ctrl, btn );
+		BtnMembreConfig btn = new BtnMembreConfig( this.sectionConstructeurs, visibilite, nom );
+		EditeurConstructeur editeur = new EditeurConstructeur( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionConstructeurs.ajouterItem( btn );
 
@@ -230,8 +230,8 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurConstanteEnum creerItemConstanteEnum( String nom )
 	{
-		BtnMembreConfig			btn		= new BtnMembreConfig( this.sectionConstantesEnum, '\0', nom );
-		EditeurConstanteEnum	editeur	= new EditeurConstanteEnum( this.ctrl, btn );
+		BtnMembreConfig btn = new BtnMembreConfig( this.sectionConstantesEnum, '\0', nom );
+		EditeurConstanteEnum editeur = new EditeurConstanteEnum( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionConstantesEnum.ajouterItem( btn );
 
@@ -245,7 +245,7 @@ public class PanelConfiguration extends JPanel
 
 	private class ActionOuvertureSection implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			if ( e.getSource() instanceof SectionDepliable )
@@ -262,7 +262,7 @@ public class PanelConfiguration extends JPanel
 
 	private class ActionAjouterAttribut implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			PanelConfiguration.this.creerItemAttribut( '-', "Numero" );
@@ -273,7 +273,7 @@ public class PanelConfiguration extends JPanel
 
 	private class ActionAjouterMethode implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			PanelConfiguration.this.creerItemMethode( '-', "Numero" );
@@ -284,7 +284,7 @@ public class PanelConfiguration extends JPanel
 
 	private class ActionAjouterConstructeur implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			PanelConfiguration.this.creerItemConstructeur( '-', "Numero" );
@@ -295,7 +295,7 @@ public class PanelConfiguration extends JPanel
 
 	private class ActionAjouterConstanteEnum implements ActionListener
 	{
-		@Override
+
 		public void actionPerformed( ActionEvent e )
 		{
 			PanelConfiguration.this.creerItemConstanteEnum( "Numero" );

@@ -1,6 +1,7 @@
 package src.ihm.configuration.editeurs;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionListener;
 
@@ -24,11 +25,12 @@ public abstract class EditeurMembre extends JPanel
 
 	protected EditeurMembre(Controleur ctrl, BtnMembreConfig btnMembre)
 	{
-		this.ctrl				= ctrl;
-		this.btnMembre			= btnMembre;
-		this.chargementEnCours	= false;
+		this.ctrl = ctrl;
+		this.btnMembre = btnMembre;
+		this.chargementEnCours = false;
 
 		this.setLayout( new BoxLayout( this, BoxLayout.Y_AXIS ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
 		this.setBorder( BorderFactory.createEmptyBorder( 4, 4, 4, 4 ) );
 		StyleOutils.setBackground( this, null );
 	}
@@ -38,8 +40,11 @@ public abstract class EditeurMembre extends JPanel
 	{
 		JPanel panelLigne = new JPanel( new BorderLayout() );
 		StyleOutils.setBackground( panelLigne, null );
+		panelLigne.setAlignmentX( Component.LEFT_ALIGNMENT );
 		panelLigne.setBorder( BorderFactory.createEmptyBorder( 2, 0, 2, 0 ) );
-		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 48 ) );
+		panelLigne.setMaximumSize( new Dimension( Integer.MAX_VALUE, 44 ) );
+
+		champ.setPreferredSize( new Dimension( 150, 36 ) );
 
 		JLabel lbl = new JLabel( libelle );
 		panelLigne.add( lbl, BorderLayout.WEST );
@@ -115,7 +120,6 @@ public abstract class EditeurMembre extends JPanel
 	}
 
 
-	@Override
 	public Dimension getMaximumSize()
 	{
 		return new Dimension( Integer.MAX_VALUE, this.getPreferredSize().height );

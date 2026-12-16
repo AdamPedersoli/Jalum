@@ -55,7 +55,7 @@ public class PanelVision extends JPanel
 
 	/*---------------------------------------*/
 	/* Dimensions des blocs pour l'export PDF */
-	/* (à l'échelle du zoom affiché)          */
+	/* (à l'échelle du zoom affiché) */
 	/*---------------------------------------*/
 	public int getSizeBloc()
 	{
@@ -213,7 +213,6 @@ public class PanelVision extends JPanel
 	}
 
 
-	@Override
 	public void paint( Graphics g )
 	{
 		Graphics2D g2 = (Graphics2D) g;
@@ -226,7 +225,6 @@ public class PanelVision extends JPanel
 	}
 
 
-	@Override
 	public void paintComponent( Graphics g )
 	{
 		super.paintComponent( g );
@@ -405,7 +403,6 @@ public class PanelVision extends JPanel
 		}
 
 
-		@Override
 		public void run()
 		{
 			this.vp.validate();
@@ -413,3 +410,4 @@ public class PanelVision extends JPanel
 		}
 	}
 }
+

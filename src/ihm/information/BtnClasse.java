@@ -19,8 +19,8 @@ public class BtnClasse extends ItemListeBtn implements ActionListener
 	public BtnClasse(Controleur ctrl, int idxClasse, String nomClasse)
 	{
 		super( nomClasse );
-		this.ctrl		= ctrl;
-		this.idxClasse	= idxClasse;
+		this.ctrl = ctrl;
+		this.idxClasse = idxClasse;
 
 		this.fixerHauteurLigne( 50 );
 		this.setIcone( new ImageIcon( ICON_CLASSE.getImage().getScaledInstance( 20, 20, Image.SCALE_SMOOTH ) ) );
@@ -34,14 +34,14 @@ public class BtnClasse extends ItemListeBtn implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this )
 		{
 			if ( this.ctrl != null && this.estActif() )
 				this.ctrl.selectionnerClasse( this.idxClasse );
-		} else
+		}
+		else
 		{
 			super.actionPerformed( e );
 		}

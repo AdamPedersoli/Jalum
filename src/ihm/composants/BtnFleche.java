@@ -17,9 +17,9 @@ public class BtnFleche extends JButton implements ActionListener
 
 	public BtnFleche(JComponent composantEnfant)
 	{
-		this.estActif			= false;
-		this.lblIconFleche		= new LblIconFleche();
-		this.composantEnfant	= composantEnfant;
+		this.estActif = false;
+		this.lblIconFleche = new LblIconFleche();
+		this.composantEnfant = composantEnfant;
 
 		StyleOutils.removeStyleBtn( this );
 		StyleOutils.setBackground( this, null );
@@ -78,7 +78,6 @@ public class BtnFleche extends JButton implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this )

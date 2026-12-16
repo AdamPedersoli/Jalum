@@ -1,6 +1,7 @@
 package src.ihm.configuration;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -12,7 +13,6 @@ import javax.swing.JTextField;
 import src.ihm.StyleOutils;
 import src.ihm.composants.BtnSupprimer;
 
-
 public class PanelTag extends JPanel implements ActionListener
 {
 	private PanelTags		panelTags;
@@ -20,14 +20,14 @@ public class PanelTag extends JPanel implements ActionListener
 	private BtnSupprimer	btnSupprimer;
 	private String			tag;
 
-	public PanelTag(PanelTags panelTags, String tag)
+	public PanelTag(PanelTags panelTags, String tag, Dimension dimChamp)
 	{
-		this.panelTags	= panelTags;
-		this.tag		= tag;
+		this.panelTags = panelTags;
+		this.tag = tag;
 
 		this.setLayout( new BorderLayout() );
-		this.setBorder( BorderFactory.createEmptyBorder( 5, 0, 0, 0 ) );
-		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, 45 ) );
+		this.setAlignmentX( Component.LEFT_ALIGNMENT );
+		this.setBorder( BorderFactory.createEmptyBorder( 4, 0, 0, 0 ) );
 		StyleOutils.setBackground( this, null );
 
 		/*-------------------------*/
@@ -45,7 +45,10 @@ public class PanelTag extends JPanel implements ActionListener
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		panelLigne.setPreferredSize( this.txtTag.getPreferredSize() );
+		Dimension dim = dimChamp != null ? dimChamp : this.txtTag.getPreferredSize();
+		panelLigne.setPreferredSize( dim );
+		panelLigne.setMaximumSize( dim );
+		this.setMaximumSize( new Dimension( Integer.MAX_VALUE, dim.height + 4 ) );
 
 		panelLigne.add( this.txtTag, BorderLayout.CENTER );
 		panelLigne.add( this.btnSupprimer, BorderLayout.EAST );

@@ -59,7 +59,6 @@ public class PanelMenuBar extends JPanel implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.btnImporter )
@@ -128,7 +127,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		{
 			this.ctrl.exporter( fichier );
 		}
-		catch ( IOException err )
+		catch (IOException err)
 		{
 			JOptionPane.showMessageDialog( this, "Export impossible : " + err.getMessage() );
 		}

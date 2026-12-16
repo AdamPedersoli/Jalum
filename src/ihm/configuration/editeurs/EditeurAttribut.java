@@ -1,5 +1,6 @@
 package src.ihm.configuration.editeurs;
 
+import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
@@ -35,10 +36,10 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 		this.txtType = StyleOutils.getTxt();
 		StyleOutils.addSyleTxt( this.txtType );
 
-		this.cmbVisibilite		= this.creerComboVisibilite( this );
+		this.cmbVisibilite = this.creerComboVisibilite( this );
 
-		this.panelStereotypes	= new PanelChampTags( "Stéréotype", new GestionStereotypeAttribut(), this.txtNom.getPreferredSize() );
-		this.panelProprietes	= new PanelChampTags( "Propriété", new GestionProprieteAttribut(), this.txtNom.getPreferredSize() );
+		this.panelStereotypes = new PanelChampTags( "Stéréotype", new GestionStereotypeAttribut(), new Dimension( 150, 36 ) );
+		this.panelProprietes = new PanelChampTags( "Propriété", new GestionProprieteAttribut(), new Dimension( 150, 36 ) );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
@@ -75,7 +76,6 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 	}
 
 
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( this.chargementEnCours )
@@ -90,10 +90,12 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 			String nom = this.txtNom.getText();
 			this.majTitreBtn( nom );
 			this.ctrl.setNomAttribut( idxAttribut, nom );
-		} else if ( e.getSource() == this.txtType )
+		}
+		else if ( e.getSource() == this.txtType )
 		{
 			this.ctrl.setTypeAttribut( idxAttribut, this.txtType.getText() );
-		} else if ( e.getSource() == this.cmbVisibilite )
+		}
+		else if ( e.getSource() == this.cmbVisibilite )
 		{
 			char visibilite = ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite();
 			this.majVisibiliteBtn( visibilite );
@@ -108,7 +110,7 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 
 	private class GestionStereotypeAttribut implements GestionTag
 	{
-		@Override
+
 		public void addTag( String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
@@ -117,7 +119,6 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void setTag( int idxTag, String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
@@ -126,7 +127,6 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void removeTag( String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
@@ -138,7 +138,7 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 
 	private class GestionProprieteAttribut implements GestionTag
 	{
-		@Override
+
 		public void addTag( String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
@@ -147,7 +147,6 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void setTag( int idxTag, String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
@@ -156,7 +155,6 @@ public class EditeurAttribut extends EditeurMembre implements ActionListener
 		}
 
 
-		@Override
 		public void removeTag( String tag )
 		{
 			int idx = EditeurAttribut.this.getIndexMembre();
