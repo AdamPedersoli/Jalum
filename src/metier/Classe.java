@@ -29,7 +29,7 @@ public class Classe
 	}
 
 
-	public Classe(int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom)
+	public Classe( int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom )
 	{
 		setClasse( posX, posY, proprietes, visibilite, stereotypes, nom );
 	}
@@ -40,13 +40,10 @@ public class Classe
 		this.posX				= posX;
 		this.posY				= posY;
 
-<<<<<<< HEAD
 
-=======
->>>>>>> main
-		this.proprietes			= proprietes ;
-		this.visibilite			= visibilite;
-		this.stereotypes		= stereotypes;
+		this.proprietes			= proprietes == null ? new ArrayList<String>() : new ArrayList<String>( proprietes );
+		this.visibilite			= visibilite == null ? Visibilite.PUBLIC : visibilite;
+		this.stereotypes		= stereotypes == null ? new ArrayList<String>() : new ArrayList<String>( stereotypes );
 		this.nom				= nom;
 
 		this.lstHeritages		= new ArrayList<Classe>();
@@ -172,72 +169,18 @@ public class Classe
 		this.nom = nom;
 	}
 
-<<<<<<< HEAD
 	public String getNom()
 	{
 		return this.nom;
 	}
 
 	//
-=======
->>>>>>> main
 
 	public void setVisibilite( char visibilite )
 	{
 		this.visibilite = Visibilite.getConstante( visibilite );
 	}
 
-<<<<<<< HEAD
-=======
-
-	public void setPropriete( int idxPropriete, String propriete )
-	{
-		this.proprietes.set( idxPropriete, propriete );
-	}
-
-
-	public void removePropriete( String propriete )
-	{
-		this.proprietes.remove( propriete );
-	}
-
-
-	public void setStereotype( int idxStereotype, String stereotype )
-	{
-		this.stereotypes.set( idxStereotype, stereotype );
-	}
-
-
-	public void removeStereotype( String stereotype )
-	{
-		this.stereotypes.remove( stereotype );
-	}
-
-
-	// ------------------------------ //
-	// Accesseurs de la classe Classe //
-	// ------------------------------ //
-
-
-	public int getPosX()
-	{
-		return this.posX;
-	}
-
-
-	public int getPosY()
-	{
-		return this.posY;
-	}
-
-
-	public String getNom()
-	{
-		return this.nom;
-	}
-
-
->>>>>>> main
 	public Visibilite getVisibilite()
 	{
 		return this.visibilite;
@@ -245,7 +188,6 @@ public class Classe
 
 	//
 
-<<<<<<< HEAD
 	public void setPropriete( int idxPropriete, String propriete )
 	{
 		this.proprietes.set( idxPropriete, propriete );
@@ -256,7 +198,7 @@ public class Classe
 		return this.proprietes.get( idx );
 	}
 
-		public void removePropriete( String propriete )
+	public void removePropriete( String propriete )
 	{
 		this.proprietes.remove( propriete );
 	}
@@ -288,16 +230,6 @@ public class Classe
 
 	public List<String> getStereotypes()
 	{
-=======
-	public List<String> getProprietes()
-	{
-		return this.proprietes;
-	}
-
-
-	public List<String> getStereotypes()
-	{
->>>>>>> main
 		return this.stereotypes;
 	}
 
@@ -371,14 +303,11 @@ public class Classe
 		this.lstConstructeur.get( idxConstructeur ).setVisibilite( visibilite );
 	}
 
-<<<<<<< HEAD
 	public Visibilite getVisibiliteConstructeur( int idxConstructeur )
 	{
 		return this.lstConstructeur.get( idxConstructeur ).getVisibilite();
 	}
 
-=======
->>>>>>> main
 
 	// ---------------------------------- //
 	// Modification de la classe Parametre //
@@ -396,27 +325,21 @@ public class Classe
 		this.lstConstructeur.get( idxConstructeur ).setNomParametre( idxVariable, nomVariable );
 	}
 
-<<<<<<< HEAD
 	public String getNomParametreConstructeur( int idxConstructeur, int idxVariable )
 	{
 		return this.lstConstructeur.get( idxConstructeur ).getNomParametre( idxVariable );
 	}
 
-=======
->>>>>>> main
 
 	public void setTypeParametreConstructeur( int idxConstructeur, int idxVariable, String typeVariable )
 	{
 		this.lstConstructeur.get( idxConstructeur ).setTypeParametre( idxVariable, typeVariable );
 	}
-<<<<<<< HEAD
 
 	public String getTypeParametreConstructeur( int idxConstructeur, int idxVariable )
 	{
 		return this.lstConstructeur.get( idxConstructeur ).getTypeParametre( idxVariable );
 	}
-=======
->>>>>>> main
 
 
 	public void addVariableConstructeur( int idxConstructeur )
@@ -463,14 +386,11 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeParametre( idxVariable, typeVariable );
 	}
 
-<<<<<<< HEAD
 	public String getTypeParametreMethode( int idxMethode, int idxVariable )
 	{
 		return this.lstMethodes.get( idxMethode ).getTypeParametre( idxVariable );
 	}
 
-=======
->>>>>>> main
 
 	// --------------------------------- //
 	// Modification de la classe Methode //
@@ -499,7 +419,6 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setVisibilite( visibilite );
 	}
 
-<<<<<<< HEAD
 	public Visibilite getVisibiliteMethode( int idxMethode )
 	{
 		return this.lstMethodes.get( idxMethode ).getVisibilite();
@@ -514,12 +433,6 @@ public class Classe
 	public Portee getPorteeMethode( int idxMethode )
 	{
 		return this.lstMethodes.get( idxMethode ).getPortee();
-=======
-
-	public void setPorteeMethode( int idxMethode, Portee portee )
-	{
-		this.lstMethodes.get( idxMethode ).setPortee( portee );
->>>>>>> main
 	}
 
 
@@ -528,14 +441,11 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeRetour( typeRetour );
 	}
 
-<<<<<<< HEAD
 	public String getTypeRetourMethode( int idxMethode )
 	{
 		return this.lstMethodes.get( idxMethode ).getTypeRetour();
 	}
 
-=======
->>>>>>> main
 
 	public void addProprieteMethode( int idxMethode, String propriete )
 	{
@@ -548,14 +458,11 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setPropriete( idxPropriete, propriete );
 	}
 
-<<<<<<< HEAD
 	public String getProprietesMethode( int idxMethode, int idxPropriete )
 	{
 		return this.lstMethodes.get( idxMethode ).getProprietes( idxPropriete );
 	}
 
-=======
->>>>>>> main
 
 	public void removeProprieteMethode( int idxMethode, String propriete )
 	{
@@ -574,14 +481,11 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setStereotype( idxStereotype, stereotype );
 	}
 
-<<<<<<< HEAD
 	public String getStereotypesMethode( int idxMethode, int idxStereotype )
 	{
 		return this.lstMethodes.get( idxMethode ).getStereotypes( idxStereotype );
 	}
 
-=======
->>>>>>> main
 
 	public void removeStereotypeMethode( int idxMethode, String stereotype )
 	{
@@ -616,14 +520,11 @@ public class Classe
 		this.lstMethodes.get( idxMethode ).setTypeVariable( idxVariable, typeVariable );
 	}
 
-<<<<<<< HEAD
 	public String getTypeVariableMethode( int idxMethode, int idxVariable )
 	{
 		return this.lstMethodes.get( idxMethode ).getTypeVariable( idxVariable );
 	}
 
-=======
->>>>>>> main
 
 	// ---------------------------------- //
 	// Modification de la classe Attribut //
@@ -641,7 +542,6 @@ public class Classe
 		this.lstAttributs.get( idxAttribut ).setVisibilite( visibilite );
 	}
 
-<<<<<<< HEAD
 	public Visibilite getVisibiliteAttribut( int idxAttribut )
 	{
 		return this.lstAttributs.get( idxAttribut ).getVisibilite();
@@ -658,26 +558,15 @@ public class Classe
 		return this.lstAttributs.get( idxAttribut ).getPortee();
 	}
 
-=======
-
-	public void setPorteeAttribut( int idxAttribut, Portee portee )
-	{
-		this.lstAttributs.get( idxAttribut ).setPortee( portee );
-	}
-
->>>>>>> main
 
 	public void setMultipliciteAttribut( int idxAttribut, String multiplicite )
 	{
 		this.lstAttributs.get( idxAttribut ).setMultiplicite( multiplicite );
-<<<<<<< HEAD
 	}
 
 	public String getMultipliciteAttribut( int idxAttribut )
 	{
 		return this.lstAttributs.get( idxAttribut ).getMultiplicite();
-=======
->>>>>>> main
 	}
 
 
@@ -697,28 +586,22 @@ public class Classe
 		this.lstAttributs.get( idxAttribut ).setType( typeAttribut );
 	}
 
-<<<<<<< HEAD
 	public String getTypeAttribut( int idxAttribut )
 	{
 		return this.lstAttributs.get( idxAttribut ).getType();
 	}
 
-=======
->>>>>>> main
 
 	public void setValeurAttribut( int idxAttribut, String valeur )
 	{
 		this.lstAttributs.get( idxAttribut ).setValeur( valeur );
 	}
 
-<<<<<<< HEAD
 	public String getValeurAttribut( int idxAttribut )
 	{
 		return this.lstAttributs.get( idxAttribut ).getValeur();
 	}
 
-=======
->>>>>>> main
 
 	public void addProprieteAttribut( int idxAttribut, String propriete )
 	{
@@ -731,14 +614,11 @@ public class Classe
 		this.lstAttributs.get( idxAttribut ).setPropriete( idxPropriete, propriete );
 	}
 
-<<<<<<< HEAD
 	public String getProprietesAttribut( int idxAttribut, int idxPropriete )
 	{
 		return this.lstAttributs.get( idxAttribut ).getProprietes( idxPropriete );
 	}
 
-=======
->>>>>>> main
 
 	public void removeProprieteAttribut( int idxAttribut, String propriete )
 	{
@@ -757,14 +637,11 @@ public class Classe
 		this.lstAttributs.get( idxAttribut ).setStereotype( idxStereotype, stereotype );
 	}
 
-<<<<<<< HEAD
 	public String getStereotypesAttribut( int idxAttribut, int idxStereotype )
 	{
 		return this.lstAttributs.get( idxAttribut ).getStereotypes( idxStereotype );
 	}
 
-=======
->>>>>>> main
 
 	public void removeStereotypeAttribut( int idxAttribut, String stereotype )
 	{
@@ -821,7 +698,8 @@ public class Classe
 	{
 		this.lstConstantesEnum.get( idxConstante ).setNomParametre( idxParametre, nomParametre );
 	}
-<<<<<<< HEAD
+
+
 
 
 	public String getNomParametreConstanteEnum( int idxConstante, int idxParametre )
@@ -829,6 +707,3 @@ public class Classe
 		return this.lstConstantesEnum.get( idxConstante ).getNomParametre( idxParametre );
 	}
 }
-=======
-}
->>>>>>> main

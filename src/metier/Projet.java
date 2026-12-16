@@ -25,11 +25,6 @@ public class Projet
 	}
 
 
-<<<<<<< HEAD
-	// ---------- //
-	// Accesseurs //
-	// ---------- //
-=======
 	public void setNom( String nom )
 	{
 		this.nom = nom;
@@ -40,14 +35,6 @@ public class Projet
 	{
 		this.path = path;
 	}
-
-
-	public String getNom()
-	{
-		return this.nom;
-	}
->>>>>>> 9b5d8c21ff5a8245df49d3bfcd152014d43e1810
-
 
 	public List<Classe> getClasses()
 	{
@@ -65,22 +52,11 @@ public class Projet
 	// Modificateurs //
 	// ------------- //
 
-
-	public void setNom( String nom )
-	{
-		this.nom = nom;
-	}
-
 	public String getNom()
 	{
 		return this.nom;
 	}
 
-
-	public void setPath( File path )
-	{
-		this.path = path;
-	}
 
 	public File getPath()
 	{

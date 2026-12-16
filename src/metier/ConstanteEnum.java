@@ -28,11 +28,6 @@ public class ConstanteEnum
 		this.nom = nom;
 	}
 
-	public String getNom()
-	{
-		return this.nom;
-	}
-
 
 	public void addType( String nomVariable )
 	{
@@ -68,19 +63,6 @@ public class ConstanteEnum
 		return this.lstNomVariable.get( idxType );
 	}
 
-
-	public void addParametre()
-	{
-		this.lstNomVariable.add( "" );
-	}
-
-
-	public void setNomParametre( int idxParametre, String nomParametre )
-	{
-		if ( nomParametre == null )
-			return;
-		this.lstNomVariable.set( idxParametre, nomParametre );
-	}
 
 	public String getNomParametre( int idxParametre )
 	{

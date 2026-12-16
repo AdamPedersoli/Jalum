@@ -4,7 +4,6 @@ import java.awt.FlowLayout;
 import java.awt.event.*;
 import java.io.File;
 import java.io.IOException;
-
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -49,7 +48,6 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.add( this.btnEnregistrer );
 		this.add( this.btnEnregistrerSous );
 		this.add( this.btnExporter );
-
 
 
 		/*---------------------------*/

@@ -18,9 +18,6 @@ import java.util.HashMap;
 import src.ihm.StyleOutils;
 import static src.ihm.vision.ConstantesVision.*;
 
-import src.metier.Methode;
-import src.metier.Attribut;
-
 public final class FabriqueBloc
 {
     private FabriqueBloc() { }

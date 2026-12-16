@@ -48,6 +48,16 @@ public class PanelVision extends JPanel
         this.genererExemple();
     }
 
+    public int getSizeBloc()
+    {
+        return this.lstBlocs.size();
+    }
+
+    public int getXBloc( int idx )
+    {
+        return 1;
+    }
+
     private void genererExemple()
     {
         JPanel panelEnTete = FabriqueBloc.creerEnTete( null, "Voiture", false );

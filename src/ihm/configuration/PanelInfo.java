@@ -115,15 +115,11 @@ public class PanelInfo extends JPanel implements ActionListener
 	}
 
 
-<<<<<<< HEAD
-        JLabel lblVisibilite = new JLabel("Visibilite");
-=======
 	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.txtNom )
 			this.panelConfiguration.setNomClasse( this.txtNom.getText() );
->>>>>>> main
 
 		if ( e.getSource() == this.cmbVisibilite )
 			this.panelConfiguration.setVisibiliteDeclaration( ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite().getVisibilite() );
