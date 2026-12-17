@@ -7,6 +7,7 @@ une couche **xml** (lecture et écriture) et une couche **ihm** (Swing).
 ## Fonctionnalités
 
 - Importer un fichier XML et afficher le diagramme
+- Placer automatiquement les classes à l'import quand elles sont trop proches
 - Déplacer les classes à la souris
 - Modifier les classes, attributs, constructeurs et méthodes
 - Enregistrer (ou enregistrer sous) au format XML
@@ -50,7 +51,7 @@ Jalum/
     │   │       ├── EditeurMethode.java
     │   │       └── EditeurParametre.java
     │   ├── image/
-    │   │   ├── icon_classe.png{"
+    │   │   ├── icon_classe.png
     │   │   ├── icon_interface.png
     │   │   └── … (autres icônes .png)
     │   ├── information/
@@ -73,6 +74,7 @@ Jalum/
     │       ├── PanelEnTete.java
     │       ├── PanelMethode.java
     │       ├── PanelVision.java
+    │       ├── PlacementAuto.java
     │       └── Zone.java
     ├── metier/
     │   ├── Attribut.java
@@ -92,6 +94,18 @@ Jalum/
         ├── EcritureXML.java
         └── LectureXML.java
 ```
+
+## Placement automatique
+
+À l'import, les positions du fichier XML sont conservées si toutes les classes
+sont séparées d'au moins 40 px. Sinon, tout le diagramme est redisposé :
+
+- les classes mères et les interfaces sont placées au-dessus des classes filles ;
+- les classes liées (héritage, implémentation, type d'un attribut) sont regroupées ;
+- la taille réelle de chaque bloc est prise en compte.
+
+Les nouvelles positions ne sont écrites dans le XML qu'à l'enregistrement.
+Les écarts se règlent dans `ConstantesVision` (`ECART_X`, `ECART_Y`, `ECART_MIN`).
 
 ## Récupérer le projet depuis GitHub
 
