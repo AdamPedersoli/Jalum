@@ -610,6 +610,15 @@ public class Controleur
 		this.rafraichirBlocClasseCourante();
 	}
 
+	public void removeConstructeur( int idx )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeConstructeur( idx );
+		this.rafraichirBlocClasseCourante();
+	}
 
 	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
 	{
@@ -640,6 +649,16 @@ public class Controleur
 			return;
 
 		c.addParametreConstructeur( idxConstructeur );
+		this.rafraichirBlocClasseCourante();
+	}
+
+	public void removeParametreConstructeur( int idxConstructeur, int idxParametre )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeParametreConstructeur( idxConstructeur, idxParametre );
 		this.rafraichirBlocClasseCourante();
 	}
 
@@ -676,6 +695,16 @@ public class Controleur
 			return;
 
 		c.addMethode();
+		this.rafraichirBlocClasseCourante();
+	}
+
+	public void removeMethode( int idx )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeMethode( idx );
 		this.rafraichirBlocClasseCourante();
 	}
 
@@ -734,6 +763,15 @@ public class Controleur
 		this.rafraichirBlocClasseCourante();
 	}
 
+	public void removeParametreMethode( int idxMethode, int idxParametre )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeParametreMethode( idxMethode, idxParametre );
+		this.rafraichirBlocClasseCourante();
+	}
 
 	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
 	{
@@ -833,6 +871,15 @@ public class Controleur
 			return;
 
 		c.addAttribut();
+		this.rafraichirBlocClasseCourante();
+	}
+
+	public void removeAttribut( int idxAttribut )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+		c.removeAttribut( idxAttribut );
 		this.rafraichirBlocClasseCourante();
 	}
 
@@ -982,6 +1029,16 @@ public class Controleur
 		this.rafraichirBlocClasseCourante();
 	}
 
+	public void removeConstanteEnum( int idx )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+
+		c.removeConstanteEnum( idx );
+		this.rafraichirBlocClasseCourante();
+	}
+
 
 	public void setNomConstanteEnum( int idxConstante, String nomConstante )
 	{
@@ -1001,6 +1058,15 @@ public class Controleur
 			return;
 
 		c.addParametreConstanteEnum( idxConstante );
+		this.rafraichirBlocClasseCourante();
+	}
+
+	public void removeParametreConstanteEnum( int idxConstante, int idxParametre )
+	{
+		Classe c = this.getClasseSelectionnee();
+		if ( c == null )
+			return;
+		c.removeParametreConstanteEnum( idxConstante, idxParametre );
 		this.rafraichirBlocClasseCourante();
 	}
 

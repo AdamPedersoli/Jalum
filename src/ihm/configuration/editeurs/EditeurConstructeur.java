@@ -81,6 +81,14 @@ public class EditeurConstructeur extends EditeurMembre implements ActionListener
 			this.ctrl.setTypeParametreConstructeur( idxConstructeur, idxParametre, typeParametre );
 	}
 
+	public void supprimerParametre( int idxParametre )
+	{
+		int idxConstructeur = this.getIndexMembre();
+
+		if ( idxConstructeur != -1 )
+			this.ctrl.removeParametreConstructeur( idxConstructeur, idxParametre );
+	}
+
 
 	public void actionPerformed( ActionEvent e )
 	{

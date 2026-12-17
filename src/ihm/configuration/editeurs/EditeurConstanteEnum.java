@@ -4,9 +4,7 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-
 import javax.swing.JTextField;
-
 import src.Controleur;
 import src.ihm.StyleOutils;
 import src.ihm.composants.SectionDepliable;
@@ -92,6 +90,13 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 		}
 	}
 
+	public void supprimerParametre( int idxParametre )
+	{
+		int idxConstante = this.getIndexMembre();
+
+		if ( idxConstante != -1 )
+			this.ctrl.removeParametreConstanteEnum( idxConstante, idxParametre );
+	}
 
 	/*-----------------------------------*/
 	/* Classe interne nommée de gestion */
@@ -99,7 +104,6 @@ public class EditeurConstanteEnum extends EditeurMembre implements ActionListene
 
 	private class ActionAjouterParametreConstante implements ActionListener
 	{
-
 		public void actionPerformed( ActionEvent e )
 		{
 			int idxConstante = EditeurConstanteEnum.this.getIndexMembre();

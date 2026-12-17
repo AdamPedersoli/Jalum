@@ -197,7 +197,7 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurAttribut creerItemAttribut( char visibilite, String nom )
 	{
-		BtnMembreConfig btn = new BtnMembreConfig( this.sectionAttributs, visibilite, nom );
+		BtnMembreConfig btn = new BtnMembreConfig( this, this.sectionAttributs, visibilite, nom );
 		EditeurAttribut editeur = new EditeurAttribut( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionAttributs.ajouterItem( btn );
@@ -208,7 +208,7 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurMethode creerItemMethode( char visibilite, String nom )
 	{
-		BtnMembreConfig btn = new BtnMembreConfig( this.sectionMethodes, visibilite, nom );
+		BtnMembreConfig btn = new BtnMembreConfig( this, this.sectionMethodes, visibilite, nom );
 		EditeurMethode editeur = new EditeurMethode( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionMethodes.ajouterItem( btn );
@@ -219,7 +219,7 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurConstructeur creerItemConstructeur( char visibilite, String nom )
 	{
-		BtnMembreConfig btn = new BtnMembreConfig( this.sectionConstructeurs, visibilite, nom );
+		BtnMembreConfig btn = new BtnMembreConfig( this, this.sectionConstructeurs, visibilite, nom );
 		EditeurConstructeur editeur = new EditeurConstructeur( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionConstructeurs.ajouterItem( btn );
@@ -230,7 +230,7 @@ public class PanelConfiguration extends JPanel
 
 	private EditeurConstanteEnum creerItemConstanteEnum( String nom )
 	{
-		BtnMembreConfig btn = new BtnMembreConfig( this.sectionConstantesEnum, '\0', nom );
+		BtnMembreConfig btn = new BtnMembreConfig( this, this.sectionConstantesEnum, '\0', nom );
 		EditeurConstanteEnum editeur = new EditeurConstanteEnum( this.ctrl, btn );
 		btn.setComposantAssocie( editeur );
 		this.sectionConstantesEnum.ajouterItem( btn );
@@ -301,5 +301,22 @@ public class PanelConfiguration extends JPanel
 			PanelConfiguration.this.creerItemConstanteEnum( "Numero" );
 			PanelConfiguration.this.ctrl.addConstanteEnum();
 		}
+	}
+
+	public void supprimerMembre( BtnMembreConfig btn )
+	{
+		int index = btn.getIndexDansSection();
+
+		if ( btn.getSectionParente() == this.sectionAttributs )
+			this.ctrl.removeAttribut( index );
+
+		else if ( btn.getSectionParente() == this.sectionMethodes )
+			this.ctrl.removeMethode( index );
+
+		else if ( btn.getSectionParente() == this.sectionConstructeurs )
+			this.ctrl.removeConstructeur( index );
+
+		else if ( btn.getSectionParente() == this.sectionConstantesEnum )
+			this.ctrl.removeConstanteEnum( index );
 	}
 }
