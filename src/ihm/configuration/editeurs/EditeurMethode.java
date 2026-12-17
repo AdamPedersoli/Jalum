@@ -107,30 +107,40 @@ public class EditeurMethode extends EditeurMembre implements ActionListener
 			this.ctrl.setTypeParametreMethode( idxMethode, idxParametre, typeParametre );
 	}
 
-
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( this.chargementEnCours )
 			return;
 
 		int idxMethode = this.getIndexMembre();
+
 		if ( idxMethode == -1 )
 			return;
 
 		if ( e.getSource() == this.txtNom )
 		{
 			String nom = this.txtNom.getText();
+
 			this.majTitreBtn( nom );
 			this.ctrl.setNomMethode( idxMethode, nom );
 		}
 		else if ( e.getSource() == this.cmbVisibilite )
 		{
 			char visibilite = ((PanelChoixVisibilite) this.cmbVisibilite.getSelectedItem()).getVisibilite();
+
 			this.majVisibiliteBtn( visibilite );
 			this.ctrl.setVisibiliteMethode( idxMethode, visibilite );
 		}
 	}
 
+
+	public void supprimerParametre( int idxParametre )
+	{
+		int idxMethode = this.getIndexMembre();
+
+		if ( idxMethode != -1 )
+			this.ctrl.removeParametreMethode( idxMethode, idxParametre );
+	}
 
 	/*-------------------------------------*/
 	/* Classes internes nommées de gestion */

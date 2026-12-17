@@ -1,5 +1,7 @@
 package src.ihm.configuration.editeurs;
 
+import src.ihm.composants.BtnSupprimer;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -7,13 +9,11 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import src.ihm.StyleOutils;
 import src.ihm.composants.SectionDepliable;
 
@@ -24,6 +24,8 @@ public class EditeurParametre extends JPanel implements ActionListener
 	private EditeurMembre		editeurParent;
 	private SectionDepliable	sectionParametres;
 	private boolean				avecType;
+
+	private BtnSupprimer btnSupprimer;
 
 	private JTextField			txtNom;
 	private JTextField			txtType;
@@ -43,12 +45,21 @@ public class EditeurParametre extends JPanel implements ActionListener
 
 		JLabel lblTitre = new JLabel( "Parametre" );
 		StyleOutils.addStyleTxtBold( lblTitre );
-		lblTitre.setAlignmentX( Component.LEFT_ALIGNMENT );
+
+		this.btnSupprimer = new BtnSupprimer();
+		this.btnSupprimer.addActionListener( this );
+
+		JPanel panelTitre = new JPanel( new BorderLayout() );
+		panelTitre.setOpaque( false );
+
+		panelTitre.add( lblTitre, BorderLayout.WEST );
+		panelTitre.add( this.btnSupprimer, BorderLayout.EAST );
+
+		this.add( panelTitre );
 
 		this.txtNom = this.creerChampCompact();
 		JPanel panelNom = this.creerLigne( "Nom", this.txtNom );
 
-		this.add( lblTitre );
 		this.add( panelNom );
 
 		this.txtNom.addActionListener( this );
@@ -104,6 +115,10 @@ public class EditeurParametre extends JPanel implements ActionListener
 		super.paintComponent( g );
 	}
 
+	private int getIndexParametre()
+	{
+		return this.sectionParametres.getIndexComposant( this );
+	}
 
 	@Override
 	public void actionPerformed( ActionEvent e )
@@ -117,5 +132,11 @@ public class EditeurParametre extends JPanel implements ActionListener
 
 		if ( this.avecType && e.getSource() == this.txtType )
 			this.editeurParent.onTypeParametreChange( idxParametre, this.txtType.getText() );
+
+		if ( e.getSource() == this.btnSupprimer )
+		{
+			this.editeurParent.supprimerParametre( idxParametre );
+			this.sectionParametres.supprimerComposant( this );
+		}
 	}
 }

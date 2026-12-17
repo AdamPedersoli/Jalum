@@ -42,6 +42,11 @@ public class ConstanteEnum
 		this.lstParametres.add( nomParametre );
 	}
 
+	public void removeParametre( int idxParametre )
+	{
+		this.lstParametres.remove(idxParametre);
+	}
+
 
 	public void setNomParametre( int idxParametre, String nomParametre )
 	{

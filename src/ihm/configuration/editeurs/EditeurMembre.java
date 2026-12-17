@@ -119,6 +119,9 @@ public abstract class EditeurMembre extends JPanel
 	{
 	}
 
+	public void supprimerParametre( int idxParametre )
+	{
+	}
 
 	public Dimension getMaximumSize()
 	{

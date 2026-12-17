@@ -290,6 +290,10 @@ public class Classe
 		this.lstConstructeurs.add( new Constructeur( this.nom ) );
 	}
 
+	public void removeConstructeur( int idx )
+	{
+		this.lstConstructeurs.remove(idx);
+	}
 
 	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
 	{
@@ -308,6 +312,10 @@ public class Classe
 		this.lstConstructeurs.get( idxConstructeur ).addParametre();
 	}
 
+	public void removeParametreConstructeur( int idxConstructeur, int idxParametre )
+	{
+		this.lstConstructeurs.get(idxConstructeur).removeParametre(idxParametre);
+	}
 
 	public void setNomParametreConstructeur( int idxConstructeur, int idxParametre, String nomParametre )
 	{
@@ -327,6 +335,11 @@ public class Classe
 	public void addMethode()
 	{
 		this.lstMethodes.add( new Methode() );
+	}
+
+	public void removeMethode( int idx )
+	{
+		this.lstMethodes.remove(idx);
 	}
 
 
@@ -357,6 +370,11 @@ public class Classe
 	public void addParametreMethode( int idxMethode )
 	{
 		this.lstMethodes.get( idxMethode ).addParametre();
+	}
+
+	public void removeParametreMethode( int idxMethode, int idxParametre )
+	{
+		this.lstMethodes.get(idxMethode).removeParametre(idxParametre);
 	}
 
 
@@ -416,6 +434,10 @@ public class Classe
 		this.lstAttributs.add( new Attribut() );
 	}
 
+	public void removeAttribut( int idxAttribut )
+	{
+		this.lstAttributs.remove( idxAttribut );
+	}
 
 	public void setVisibiliteAttribut( int idxAttribut, char visibilite )
 	{
@@ -497,6 +519,10 @@ public class Classe
 		this.addConstanteEnum( new ConstanteEnum() );
 	}
 
+	public void removeConstanteEnum( int idx )
+	{
+		this.lstConstantesEnum.remove( idx );
+	}
 
 	public void setNomConstanteEnum( int idxConstante, String nomConstante )
 	{
@@ -509,6 +535,10 @@ public class Classe
 		this.lstConstantesEnum.get( idxConstante ).addParametre();
 	}
 
+	public void removeParametreConstanteEnum( int idxConstante, int idxParametre )
+	{
+		this.lstConstantesEnum.get(idxConstante).removeParametre( idxParametre );
+	}
 
 	public void setNomParametreConstanteEnum( int idxConstante, int idxParametre, String nomParametre )
 	{

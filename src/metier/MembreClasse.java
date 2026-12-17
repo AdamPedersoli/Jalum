@@ -43,6 +43,10 @@ public abstract class MembreClasse
 		this.lstParametres.add( new Variable() );
 	}
 
+	public void removeParametre( int idxParametre )
+	{
+		this.lstParametres.remove(idxParametre);
+	}
 
 	public void addParametre( Variable parametre )
 	{

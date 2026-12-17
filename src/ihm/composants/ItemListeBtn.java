@@ -9,14 +9,12 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-
 import src.ihm.StyleOutils;
 
 public class ItemListeBtn extends JPanel implements ActionListener
@@ -37,7 +35,7 @@ public class ItemListeBtn extends JPanel implements ActionListener
 	private JLabel				lblDroite;
 	private LblIconFleche		lblIconFleche;
 
-	private BtnSupprimer		btnSupprimer;
+	protected BtnSupprimer		btnSupprimer;
 
 	private boolean				estActif;
 
@@ -249,9 +247,15 @@ public class ItemListeBtn extends JPanel implements ActionListener
 		}
 		else if ( e.getSource() == this.btnSupprimer )
 		{
+			this.supprimer();
+
 			if ( this.sectionParente != null )
 				this.sectionParente.supprimerItem( this );
 		}
+	}
+
+	protected void supprimer()
+	{
 	}
 
 
