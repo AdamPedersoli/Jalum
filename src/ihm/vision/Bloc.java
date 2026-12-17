@@ -218,7 +218,7 @@ public class Bloc extends JPanel
 	}
 
 
-	private void rafraichir()
+	public void rafraichir()
 	{
 		this.reconstruire();
 		this.setPosition( this.x, this.y );

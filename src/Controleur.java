@@ -243,6 +243,12 @@ public class Controleur
 		this.frame.changerChoixLiaisons();
 	}
 
+	public void disposerAutomatiquement()
+	{
+		this.frame.disposerVision( this.liensParAttributs() );
+		this.frame.majTailleVision();
+	}
+
 
 	/*-------------------------*/
 	/* Sélection & Synchronie */
@@ -404,6 +410,43 @@ public class Controleur
 	}
 
 
+    private void rafraichirVision()
+    {
+        this.frame.viderVision();
+ 
+        List<Classe> lstClasses = this.projet.getClasses();
+ 
+        for ( Classe c : lstClasses )
+        {
+            this.frame.addClasseVision( c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), c.getPosX(), c.getPosY(), this.formaterConstantes( c ),
+                this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+        }
+ 
+        for ( int idxSource = 0; idxSource < lstClasses.size(); idxSource++ )
+        {
+            Classe c = lstClasses.get( idxSource );
+
+            for ( Classe mere : c.getLstHeritages() )
+            {
+                int idxCible = this.projet.getIndexClasse( mere );
+                if ( idxCible != -1 )
+                    this.frame.addLiaisonVision( idxSource, idxCible, Relation.HERITAGE.getRelation(), null, null );
+            }
+
+            for ( Classe inter : c.getLstImplementations() )
+            {
+                int idxCible = this.projet.getIndexClasse( inter );
+                if ( idxCible != -1 )
+                    this.frame.addLiaisonVision( idxSource, idxCible, Relation.IMPLEMENTATION.getRelation(), null, null );
+            }
+        }
+
+        this.frame.majTailleVision();
+
+        if ( this.idxClasseSelectionnee >= 0 && this.idxClasseSelectionnee < lstClasses.size() )
+            this.frame.selectionnerClasseVision( this.idxClasseSelectionnee );
+    }
+
 	/** Paires de classes liées par le type d'un attribut : sert uniquement au placement. */
 	private List<int[]> liensParAttributs()
 	{
@@ -516,7 +559,7 @@ public class Controleur
 		c.setNom( nom );
 		this.frame.setNomClasseInformation( this.idxClasseSelectionnee, nom );
 		this.frame.setNomClasseConfiguration( nom );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -527,7 +570,7 @@ public class Controleur
 			return;
 
 		c.setVisibilite( visibilite );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -538,7 +581,7 @@ public class Controleur
 			return;
 
 		c.addPropriete( propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -549,7 +592,7 @@ public class Controleur
 			return;
 
 		c.setPropriete( idxPropriete, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -560,7 +603,7 @@ public class Controleur
 			return;
 
 		c.removePropriete( propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -571,7 +614,7 @@ public class Controleur
 			return;
 
 		c.addStereotype( stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -582,7 +625,7 @@ public class Controleur
 			return;
 
 		c.setStereotype( idxStereotype, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -593,7 +636,7 @@ public class Controleur
 			return;
 
 		c.removeStereotype( stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -607,7 +650,7 @@ public class Controleur
 			return;
 
 		c.addConstructeur();
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeConstructeur( int idx )
@@ -617,7 +660,7 @@ public class Controleur
 			return;
 
 		c.removeConstructeur( idx );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
@@ -627,7 +670,7 @@ public class Controleur
 			return;
 
 		c.setNomConstructeur( idxConstructeur, nomConstructeur );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -638,7 +681,7 @@ public class Controleur
 			return;
 
 		c.setVisibiliteConstructeur( idxConstructeur, visibilite );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -649,7 +692,7 @@ public class Controleur
 			return;
 
 		c.addParametreConstructeur( idxConstructeur );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeParametreConstructeur( int idxConstructeur, int idxParametre )
@@ -659,7 +702,7 @@ public class Controleur
 			return;
 
 		c.removeParametreConstructeur( idxConstructeur, idxParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -670,7 +713,7 @@ public class Controleur
 			return;
 
 		c.setNomParametreConstructeur( idxConstructeur, idxParametre, nomParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -681,7 +724,7 @@ public class Controleur
 			return;
 
 		c.setTypeParametreConstructeur( idxConstructeur, idxParametre, typeParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -695,7 +738,7 @@ public class Controleur
 			return;
 
 		c.addMethode();
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeMethode( int idx )
@@ -705,7 +748,7 @@ public class Controleur
 			return;
 
 		c.removeMethode( idx );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -716,7 +759,7 @@ public class Controleur
 			return;
 
 		c.setNomMethode( idxMethode, nomMethode );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -727,7 +770,7 @@ public class Controleur
 			return;
 
 		c.setVisibiliteMethode( idxMethode, visibilite );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -738,7 +781,7 @@ public class Controleur
 			return;
 
 		c.setPorteeMethode( idxMethode, portee );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -749,7 +792,7 @@ public class Controleur
 			return;
 
 		c.setTypeRetourMethode( idxMethode, typeRetour );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -760,7 +803,7 @@ public class Controleur
 			return;
 
 		c.addParametreMethode( idxMethode );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeParametreMethode( int idxMethode, int idxParametre )
@@ -770,7 +813,7 @@ public class Controleur
 			return;
 
 		c.removeParametreMethode( idxMethode, idxParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
@@ -780,7 +823,7 @@ public class Controleur
 			return;
 
 		c.setNomParametreMethode( idxMethode, idxParametre, nomParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -791,7 +834,7 @@ public class Controleur
 			return;
 
 		c.setTypeParametreMethode( idxMethode, idxParametre, typeParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -802,7 +845,7 @@ public class Controleur
 			return;
 
 		c.addProprieteMethode( idxMethode, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -813,7 +856,7 @@ public class Controleur
 			return;
 
 		c.setProprieteMethode( idxMethode, idxPropriete, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -824,7 +867,7 @@ public class Controleur
 			return;
 
 		c.removeProprieteMethode( idxMethode, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -835,7 +878,7 @@ public class Controleur
 			return;
 
 		c.addStereotypeMethode( idxMethode, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -846,7 +889,7 @@ public class Controleur
 			return;
 
 		c.setStereotypeMethode( idxMethode, idxStereotype, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -857,7 +900,7 @@ public class Controleur
 			return;
 
 		c.removeStereotypeMethode( idxMethode, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -871,7 +914,7 @@ public class Controleur
 			return;
 
 		c.addAttribut();
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeAttribut( int idxAttribut )
@@ -880,7 +923,7 @@ public class Controleur
 		if ( c == null )
 			return;
 		c.removeAttribut( idxAttribut );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -891,7 +934,7 @@ public class Controleur
 			return;
 
 		c.setVisibiliteAttribut( idxAttribut, visibilite );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -902,7 +945,7 @@ public class Controleur
 			return;
 
 		c.setPorteeAttribut( idxAttribut, portee );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -913,7 +956,7 @@ public class Controleur
 			return;
 
 		c.setMultipliciteAttribut( idxAttribut, multiplicite );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -924,7 +967,7 @@ public class Controleur
 			return;
 
 		c.setNomAttribut( idxAttribut, nomAttribut );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -935,7 +978,7 @@ public class Controleur
 			return;
 
 		c.setTypeAttribut( idxAttribut, typeAttribut );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -946,7 +989,7 @@ public class Controleur
 			return;
 
 		c.setValeurAttribut( idxAttribut, valeur );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -957,7 +1000,7 @@ public class Controleur
 			return;
 
 		c.addProprieteAttribut( idxAttribut, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -968,7 +1011,7 @@ public class Controleur
 			return;
 
 		c.setProprieteAttribut( idxAttribut, idxPropriete, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -979,7 +1022,7 @@ public class Controleur
 			return;
 
 		c.removeProprieteAttribut( idxAttribut, propriete );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -990,7 +1033,7 @@ public class Controleur
 			return;
 
 		c.addStereotypeAttribut( idxAttribut, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1001,7 +1044,7 @@ public class Controleur
 			return;
 
 		c.setStereotypeAttribut( idxAttribut, idxStereotype, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1012,7 +1055,7 @@ public class Controleur
 			return;
 
 		c.removeStereotypeAttribut( idxAttribut, stereotype );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1026,7 +1069,7 @@ public class Controleur
 			return;
 
 		c.addConstanteEnum();
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeConstanteEnum( int idx )
@@ -1036,7 +1079,7 @@ public class Controleur
 			return;
 
 		c.removeConstanteEnum( idx );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1047,7 +1090,7 @@ public class Controleur
 			return;
 
 		c.setNomConstanteEnum( idxConstante, nomConstante );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1058,7 +1101,7 @@ public class Controleur
 			return;
 
 		c.addParametreConstanteEnum( idxConstante );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 	public void removeParametreConstanteEnum( int idxConstante, int idxParametre )
@@ -1067,7 +1110,7 @@ public class Controleur
 		if ( c == null )
 			return;
 		c.removeParametreConstanteEnum( idxConstante, idxParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 
@@ -1078,7 +1121,7 @@ public class Controleur
 			return;
 
 		c.setNomParametreConstanteEnum( idxConstante, idxParametre, nomParametre );
-		this.rafraichirBlocClasseCourante();
+		this.rafraichirVision();
 	}
 
 

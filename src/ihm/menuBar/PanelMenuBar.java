@@ -1,5 +1,6 @@
 package src.ihm.menuBar;
 
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -21,14 +22,22 @@ public class PanelMenuBar extends JPanel implements ActionListener
 	private BtnMenuBar	btnEnregistrerSous;
 	private BtnMenuBar	btnExporter;
 	private BtnMenuBar	btnLiaison;
+	private BtnMenuBar  btnPlacerAuto;
 
 	public PanelMenuBar(Controleur ctrl)
 	{
 		this.ctrl = ctrl;
 
-		StyleOutils.setBackground( this, null );
+		StyleOutils.setBackground ( this, null );
 		StyleOutils.addStyleBorder( this, 1, 1, 0, 1 );
-		this.setLayout( new FlowLayout( FlowLayout.LEFT, 15, 15 ) );
+
+		this.setLayout( new BorderLayout() );
+
+		JPanel panelDroit  = new JPanel( new FlowLayout( FlowLayout.RIGHT, 15, 15 ) );
+		StyleOutils.setBackground( panelDroit, null );
+
+		JPanel panelGauche = new JPanel( new FlowLayout( FlowLayout.LEFT , 15, 15 ) );
+		StyleOutils.setBackground( panelGauche, null );
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -37,16 +46,24 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrer = new BtnMenuBar( "Enregistrer" );
 		this.btnEnregistrerSous = new BtnMenuBar( "Enregistrer Sous" );
 		this.btnExporter = new BtnMenuBar( "Exporter PDF" );
+
+		this.btnPlacerAuto = new BtnMenuBar( "Placement automatique" );
 		this.btnLiaison = new BtnMenuBar( "Choix Liaison" );
 
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/
-		this.add( this.btnImporter );
-		this.add( this.btnEnregistrer );
-		this.add( this.btnEnregistrerSous );
-		this.add( this.btnExporter );
-		this.add( this.btnLiaison );
+		panelDroit.add( this.btnImporter );
+		panelDroit.add( this.btnEnregistrer );
+		panelDroit.add( this.btnEnregistrerSous );
+		panelDroit.add( this.btnExporter );
+
+		panelGauche.add( this.btnPlacerAuto );		
+		panelGauche.add( this.btnLiaison );
+
+		this.add( panelDroit , BorderLayout.WEST );
+		this.add( panelGauche, BorderLayout.EAST );
+
 
 		/*---------------------------*/
 		// Activation des composants //
@@ -56,6 +73,7 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		this.btnEnregistrerSous.addActionListener( this );
 		this.btnExporter.addActionListener( this );
 		this.btnLiaison.addActionListener( this );
+		this.btnPlacerAuto.addActionListener( this );
 	}
 
 
@@ -88,6 +106,10 @@ public class PanelMenuBar extends JPanel implements ActionListener
 		else if ( e.getSource() == this.btnLiaison )
 		{
 			this.ctrl.changerChoixLiaisons();
+		}
+		else if ( e.getSource() == this.btnPlacerAuto )
+		{
+			this.ctrl.disposerAutomatiquement();
 		}
 	}
 

@@ -52,14 +52,10 @@ public class PanelVision extends JPanel
 	}
 
 
-<<<<<<< Updated upstream
 	/*---------------------------------------*/
 	/* Dimensions des blocs pour l'export PDF */
 	/* (à l'échelle du zoom affiché) */
 	/*---------------------------------------*/
-=======
-	
->>>>>>> Stashed changes
 	public int getSizeBloc()
 	{
 		return this.lstBlocs.size();
@@ -88,8 +84,6 @@ public class PanelVision extends JPanel
 	{
 		return (int) Math.ceil( this.lstBlocs.get( idx ).getHauteur() * this.zoom );
 	}
-
-
 
 
 	public void vider()

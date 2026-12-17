@@ -6,13 +6,11 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
-
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-
 import src.ihm.StyleOutils;
 import src.ihm.composants.BtnFleche;
 
@@ -78,8 +76,6 @@ public class PanelChampTags extends JPanel implements ActionListener
 		this.repaint();
 	}
 
-
-	@Override
 	public void actionPerformed( ActionEvent e )
 	{
 		if ( e.getSource() == this.txtSaisie )

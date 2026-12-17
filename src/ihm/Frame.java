@@ -23,11 +23,7 @@ public class Frame extends JFrame
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
-<<<<<<< Updated upstream
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
-=======
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
->>>>>>> Stashed changes
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -59,13 +55,10 @@ public class Frame extends JFrame
 		return this.panelVision;
 	}
 
-<<<<<<< Updated upstream
 
 	/*---------------------------*/
 	/* Mise à jour de la Vision */
 	/*---------------------------*/
-=======
->>>>>>> Stashed changes
 	public void viderVision()
 	{
 		this.panelVision.vider();
