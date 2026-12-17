@@ -9,7 +9,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import src.ihm.Frame;
 import src.ihm.vision.PanelVision;
@@ -390,6 +392,7 @@ public class Controleur
 			}
 		}
 
+		this.frame.disposerVision( this.liensParAttributs() );
 		this.frame.majTailleVision();
 
 		String nomProjet = this.projet.getNom();
@@ -398,6 +401,30 @@ public class Controleur
 
 		this.frame.majProjetInformation( nomProjet, lstNomsClasses );
 		this.frame.majRelationsInformation( nbHeritages, nbImplementations, nbAssociations );
+	}
+
+
+	/** Paires de classes liées par le type d'un attribut : sert uniquement au placement. */
+	private List<int[]> liensParAttributs()
+	{
+		Map<String, Integer> indexParNom = new HashMap<String, Integer>();
+		for ( int i = 0; i < this.projet.getNbClasses(); i++ )
+			indexParNom.put( this.projet.getClasse( i ).getNom(), i );
+
+		List<int[]> lstLiens = new ArrayList<int[]>();
+		for ( int i = 0; i < this.projet.getNbClasses(); i++ )
+			for ( Attribut a : this.projet.getClasse( i ).getLstAttributs() )
+			{
+				if ( a.getType() == null )
+					continue;
+
+				// "List<Etudiant>" ou "Etudiant[]" désignent aussi Etudiant
+				for ( String mot : a.getType().split( "[<>\\[\\], ]+" ) )
+					if ( indexParNom.containsKey( mot ) )
+						lstLiens.add( new int[] { i, indexParNom.get( mot ) } );
+			}
+
+		return lstLiens;
 	}
 
 

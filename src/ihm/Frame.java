@@ -24,7 +24,11 @@ public class Frame extends JFrame
 		this.setLayout( new BorderLayout() );
 		this.setBackground( Color.WHITE );
 		this.setDefaultCloseOperation( JFrame.EXIT_ON_CLOSE );
+<<<<<<< Updated upstream
 		this.setExtendedState( JFrame.MAXIMIZED_BOTH );
+=======
+		this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+>>>>>>> Stashed changes
 
 		/*-------------------------*/
 		// Creation des composants //
@@ -56,10 +60,13 @@ public class Frame extends JFrame
 		return this.panelVision;
 	}
 
+<<<<<<< Updated upstream
 
 	/*---------------------------*/
 	/* Mise à jour de la Vision */
 	/*---------------------------*/
+=======
+>>>>>>> Stashed changes
 	public void viderVision()
 	{
 		this.panelVision.vider();
@@ -86,6 +93,12 @@ public class Frame extends JFrame
 	}
 
 
+	public void disposerVision( List<int[]> lstAutresLiens )
+	{
+		this.panelVision.disposerAutomatiquement( lstAutresLiens );
+	}
+
+
 	public void majTailleVision()
 	{
 		this.panelVision.majTaille();
@@ -104,9 +117,6 @@ public class Frame extends JFrame
 	}
 
 
-	/*--------------------------------*/
-	/* Mise à jour de l'Information */
-	/*--------------------------------*/
 	public void majProjetInformation( String nomDossier, List<String> lstNomsClasses )
 	{
 		this.panelInformation.majProjet( nomDossier, lstNomsClasses );
@@ -130,10 +140,6 @@ public class Frame extends JFrame
 		this.panelInformation.setNomClasse( idxClasse, nomClasse );
 	}
 
-
-	/*----------------------------------*/
-	/* Mise à jour de la Configuration */
-	/*----------------------------------*/
 	public void viderConfiguration()
 	{
 		this.panelConfiguration.viderConfiguration();

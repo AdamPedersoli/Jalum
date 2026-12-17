@@ -13,6 +13,7 @@ import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -48,15 +49,17 @@ public class PanelVision extends JPanel
 		this.addMouseListener( gSouris );
 		this.addMouseMotionListener( gSouris );
 		this.addMouseWheelListener( gSouris );
-
-		this.genererExemple();
 	}
 
 
+<<<<<<< Updated upstream
 	/*---------------------------------------*/
 	/* Dimensions des blocs pour l'export PDF */
 	/* (à l'échelle du zoom affiché) */
 	/*---------------------------------------*/
+=======
+	
+>>>>>>> Stashed changes
 	public int getSizeBloc()
 	{
 		return this.lstBlocs.size();
@@ -87,56 +90,6 @@ public class PanelVision extends JPanel
 	}
 
 
-	private void genererExemple()
-	{
-		List<String> lstConstantes = new ArrayList<String>();
-		List<String> lstAttributs = new ArrayList<String>();
-		List<String> lstConstructeurs = new ArrayList<String>();
-		List<String> lstMethodes = new ArrayList<String>();
-
-		lstAttributs.add( "+ NB_ROUES : int" );
-		lstAttributs.add( "- marque : String" );
-		lstAttributs.add( "- année : int" );
-		lstAttributs.add( "- modèle : String" );
-
-		lstMethodes.add( "+ demarrer() : void" );
-		lstMethodes.add( "+ getMarque() : String" );
-
-		Bloc bloc = new Bloc( "Voiture", null, false, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
-		this.add( bloc );
-		bloc.setPosition( MARGE, MARGE );
-		this.lstBlocs.add( bloc );
-
-		List<String> lstAttributs2 = new ArrayList<String>();
-
-		lstAttributs2.add( "# vitesse : double" );
-		lstAttributs2.add( "# poids : int" );
-
-		Bloc bloc2 = new Bloc( "Vehicule", null, true, null, lstAttributs2, null, null );
-		this.add( bloc2 );
-		bloc2.setPosition( MARGE + bloc.getLargeur() + 150, MARGE );
-		this.lstBlocs.add( bloc2 );
-
-		Bloc bloc3 = new Bloc( "Roulable", "interface", false, null, null, null, null );
-		this.add( bloc3 );
-		bloc3.setPosition( MARGE, MARGE + bloc.getHauteur() + 150 );
-		this.lstBlocs.add( bloc3 );
-
-		List<String> lstAttributs4 = new ArrayList<String>();
-
-		lstAttributs4.add( "- puissance : int" );
-
-		Bloc bloc4 = new Bloc( "Moteur", null, false, null, lstAttributs4, null, null );
-		this.add( bloc4 );
-		bloc4.setPosition( MARGE + bloc.getLargeur() + 150, MARGE + bloc.getHauteur() + 150 );
-		this.lstBlocs.add( bloc4 );
-
-		this.addLiaison( 0, 1, LIAISON_HERITAGE, null, null );
-		this.addLiaison( 0, 2, LIAISON_IMPLEMENTATION, null, null );
-		this.addLiaison( 0, 3, LIAISON_ASSOCIATION, "0..*", "1" );
-
-		this.majTaille();
-	}
 
 
 	public void vider()
@@ -300,6 +253,41 @@ public class PanelVision extends JPanel
 		}
 	}
 
+	public void disposerAutomatiquement( List<int[]> lstAutresLiens )
+	{
+		List<Rectangle> lstRect = new ArrayList<Rectangle>();
+		List<Dimension> lstTailles = new ArrayList<Dimension>();
+
+		for ( Bloc b : this.lstBlocs )
+		{
+			lstRect.add( new Rectangle( b.getX(), b.getY(), b.getLargeur(), b.getHauteur() ) );
+			lstTailles.add( new Dimension( b.getLargeur(), b.getHauteur() ) );
+		}
+
+		if ( !PlacementAuto.estMalPlace( lstRect ) )
+			return;
+
+		List<int[]> lstHierarchie = new ArrayList<int[]>();
+		for ( Liaison l : this.lstLiaisons )
+		{
+			int[] paire = { this.lstBlocs.indexOf( l.getBlocSource() ), this.lstBlocs.indexOf( l.getBlocCible() ) };
+			if ( l.getType() != LIAISON_ASSOCIATION )
+				lstHierarchie.add( paire );
+		}
+
+		JViewport vp = this.getViewport();
+		int largeurVisible = vp == null ? 0 : (int) (vp.getExtentSize().width / this.zoom);
+
+		List<Point> lstPositions = PlacementAuto.calculer( lstTailles, lstHierarchie, lstAutresLiens, largeurVisible );
+
+		for ( int i = 0; i < this.lstBlocs.size(); i++ )
+		{
+			Bloc bloc = this.lstBlocs.get( i );
+			bloc.setPosition( lstPositions.get( i ).x, lstPositions.get( i ).y );
+			this.notifierDeplacementBloc( bloc ); 
+		}
+	}
+
 
 	public void changerChoixLiaisons()
 	{
@@ -385,9 +373,7 @@ public class PanelVision extends JPanel
 	}
 
 
-	/*----------------------------------------*/
-	/* Classe interne nommée pour le viewport */
-	/*----------------------------------------*/
+	
 
 	private static class ActionPositionViewport implements Runnable
 	{
