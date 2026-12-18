@@ -400,8 +400,8 @@ public class Controleur
 
 		for ( Classe c : lstClasses )
 		{
-			this.frame.addClasseVision( c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), c.getPosX(), c.getPosY(), this.formaterConstantes( c ),
-				this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+			this.frame.addClasseVision( c.getNom(), c.getStereotypes(), c.getProprietes(), c.estAbstraite(), c.getPosX(), c.getPosY(),
+				this.formaterConstantes( c ), this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
 		}
 
 		Map<Attribut, Boolean> dejaTraites = new IdentityHashMap<Attribut, Boolean>();
@@ -574,7 +574,9 @@ public class Controleur
 				// "List<Etudiant>" ou "Etudiant[]" désignent aussi Etudiant
 				for ( String mot : a.getType().split( "[<>\\[\\], ]+" ) )
 					if ( indexParNom.containsKey( mot ) )
-						lstLiens.add( new int[] { i, indexParNom.get( mot ) } );
+						lstLiens.add( new int[] {
+							i,
+							indexParNom.get( mot ) } );
 			}
 
 		return lstLiens;
@@ -687,11 +689,12 @@ public class Controleur
 	private void rafraichirBlocClasseCourante()
 	{
 		Classe c = this.getClasseSelectionnee();
+
 		if ( c == null )
 			return;
 
-		this.frame.majClasseVision( this.idxClasseSelectionnee, c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), this.formaterConstantes( c ),
-			this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+		this.frame.majClasseVision( this.idxClasseSelectionnee, c.getNom(), c.getStereotypes(), c.getProprietes(), c.estAbstraite(),
+			this.formaterConstantes( c ), this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
 	}
 
 
@@ -718,6 +721,7 @@ public class Controleur
 	private List<String> formaterAttributs( Classe c )
 	{
 		List<String> lst = new ArrayList<String>();
+
 		for ( Attribut a : c.getLstAttributs() )
 		{
 			Classe cible = this.trouverClasseParNom( a.getType() );
@@ -725,10 +729,25 @@ public class Controleur
 			if ( cible != null && cible != c && idxCible != -1 )
 				continue;
 
-			lst.add( a.toString() );
+			String annotations = this.formaterAnnotations( a.getStereotypes(), a.getProprietes() );
+			lst.add( a.toString() + annotations );
 		}
 
 		return lst;
+	}
+
+
+	private String formaterAnnotations( List<String> stereotypes, List<String> proprietes )
+	{
+		String resultat = "";
+
+		if ( stereotypes != null && !stereotypes.isEmpty() )
+			resultat += " «" + String.join( "» «", stereotypes ) + "»";
+
+		if ( proprietes != null && !proprietes.isEmpty() )
+			resultat += " { " + String.join( ", ", proprietes ) + " }";
+
+		return resultat;
 	}
 
 
@@ -745,8 +764,12 @@ public class Controleur
 	private List<String> formaterMethodes( Classe c )
 	{
 		List<String> lst = new ArrayList<String>();
+
 		for ( Methode m : c.getLstMethodes() )
-			lst.add( m.toString() );
+		{
+			String annotations = this.formaterAnnotations( m.getStereotypes(), m.getProprietes() );
+			lst.add( m.toString() + annotations );
+		}
 
 		return lst;
 	}
@@ -1372,4 +1395,5 @@ public class Controleur
 	{
 		new Controleur();
 	}
+
 }

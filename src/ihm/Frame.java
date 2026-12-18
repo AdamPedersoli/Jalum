@@ -30,6 +30,8 @@ public class Frame extends JFrame
 		/*-------------------------*/
 		PanelMenuBar panelMenuBar = new PanelMenuBar( ctrl );
 		this.panelConfiguration = new PanelConfiguration( ctrl );
+		this.panelConfiguration.setVisible(false);
+
 		this.panelInformation = new PanelInformation( ctrl );
 		this.panelVision = new PanelVision( ctrl );
 
@@ -65,17 +67,23 @@ public class Frame extends JFrame
 	}
 
 
-	public void addClasseVision( String nom, String stereotype, boolean estAbstraite, int posX, int posY, List<String> lstConstantes, List<String> lstAttributs,
+	public void addClasseVision( String nom, List<String> stereotypes, List<String> proprietes,
+		boolean estAbstraite, int posX, int posY,
+		List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		this.panelVision.addClasse( nom, stereotype, estAbstraite, posX, posY, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+		this.panelVision.addClasse( nom, stereotypes, proprietes, estAbstraite,
+			posX, posY, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
-	public void majClasseVision( int idxClasse, String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+	public void majClasseVision( int idxClasse, String nom, List<String> stereotypes,
+		List<String> proprietes, boolean estAbstraite,
+		List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		this.panelVision.majClasse( idxClasse, nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+		this.panelVision.majClasse( idxClasse, nom, stereotypes, proprietes,
+			estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
@@ -141,12 +149,14 @@ public class Frame extends JFrame
 	public void viderConfiguration()
 	{
 		this.panelConfiguration.viderConfiguration();
+		this.panelConfiguration.setVisible(false);
 	}
 
 
 	public void chargerClasseConfiguration( String nom, String declaration, char visibilite, List<String> lstStereotypes, List<String> lstProprietes )
 	{
 		this.panelConfiguration.chargerClasse( nom, declaration, visibilite, lstStereotypes, lstProprietes );
+		this.panelConfiguration.setVisible(true);
 	}
 
 

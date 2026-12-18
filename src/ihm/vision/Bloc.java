@@ -18,13 +18,13 @@ import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-
 import src.ihm.StyleOutils;
 
 public class Bloc extends JPanel
 {
 	private String				nom;
-	private String				stereotype;
+	private List<String>        stereotypes;
+	private List<String>        proprietes;
 	private boolean				estAbstraite;
 	private List<String>		lstConstantes;
 	private List<String>		lstAttributs;
@@ -59,11 +59,14 @@ public class Bloc extends JPanel
 	}
 
 
-	public Bloc(String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs, List<String> lstConstructeurs,
-		List<String> lstMethodes)
+	public Bloc(String nom, List<String> stereotypes, List<String> proprietes, boolean estAbstraite,
+		List<String> lstConstantes, List<String> lstAttributs,
+		List<String> lstConstructeurs, List<String> lstMethodes)
 	{
 		this.initEtat();
-		this.mettreAJour( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+
+		this.mettreAJour( nom, stereotypes, proprietes, estAbstraite,
+			lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
@@ -90,52 +93,74 @@ public class Bloc extends JPanel
 	}
 
 
-	private static JPanel creerEnTete( String stereotype, String nom, boolean estAbstraite )
+	private JPanel creerEnTete()
 	{
-		JPanel panelEnTete = new PanelEnTeteArrondi();
-		panelEnTete.setLayout( new BoxLayout( panelEnTete, BoxLayout.Y_AXIS ) );
-		panelEnTete.setOpaque( false );
-		panelEnTete.setBackground( COULEUR_ENTETE );
-		panelEnTete.setBorder( BorderFactory.createEmptyBorder( 4, PADDING, 4, PADDING ) );
+		JPanel panel = new JPanel();
+		panel.setLayout( new BoxLayout( panel, BoxLayout.Y_AXIS ) );
 
-		if ( stereotype != null && !stereotype.isBlank() )
+		StyleOutils.setBackground( panel, null );
+
+		// Stéréotypes
+		if ( this.stereotypes != null && !this.stereotypes.isEmpty() )
 		{
-			JLabel lblStereotype = new JLabel( "«" + stereotype + "»" );
-			lblStereotype.setAlignmentX( Component.CENTER_ALIGNMENT );
-			panelEnTete.add( lblStereotype );
+			JLabel lblStereotypes = new JLabel(
+				"«" + String.join( "» «", this.stereotypes ) + "»"
+			);
+
+			lblStereotypes.setAlignmentX( Component.CENTER_ALIGNMENT );
+			panel.add( lblStereotypes );
 		}
 
-		int style = Font.BOLD;
-		if ( estAbstraite )
-			style = Font.BOLD | Font.ITALIC;
-
-		JLabel lblNom = new JLabel( nom != null ? nom : "" );
-		lblNom.setFont( lblNom.getFont().deriveFont( style ) );
+		// Nom de la classe
+		JLabel lblNom = new JLabel( this.nom );
 		lblNom.setAlignmentX( Component.CENTER_ALIGNMENT );
-		panelEnTete.add( lblNom );
+		panel.add( lblNom );
 
-		panelEnTete.setAlignmentX( Component.LEFT_ALIGNMENT );
-		panelEnTete.setMaximumSize( new Dimension( Integer.MAX_VALUE, panelEnTete.getPreferredSize().height ) );
+		// Propriétés
+		if ( this.proprietes != null && !this.proprietes.isEmpty() )
+		{
+			JLabel lblProprietes = new JLabel(
+				"{ " + String.join( ", ", this.proprietes ) + " }"
+			);
 
-		return panelEnTete;
+			lblProprietes.setAlignmentX( Component.CENTER_ALIGNMENT );
+			panel.add( lblProprietes );
+		}
+
+		panel.setAlignmentX( Component.LEFT_ALIGNMENT );
+		panel.setMaximumSize(
+			new Dimension( Integer.MAX_VALUE, panel.getPreferredSize().height )
+		);
+
+		return panel;
 	}
 
 
-	public void mettreAJour( String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+	public void mettreAJour( String nom, List<String> stereotypes, List<String> proprietes,
+		boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
 		this.nom = nom;
-		this.stereotype = stereotype;
+		this.stereotypes = stereotypes;
+		this.proprietes = proprietes;
 		this.estAbstraite = estAbstraite;
+
 		this.lstConstantes = lstConstantes;
 		this.lstAttributs = lstAttributs;
 		this.lstConstructeurs = lstConstructeurs;
 		this.lstMethodes = lstMethodes;
 
-		this.enTete = Bloc.creerEnTete( stereotype, nom, estAbstraite );
+		this.enTete = this.creerEnTete();
+
 		this.lstCompartiments.clear();
-		this.lstCompartiments.add( new Compartiment( Compartiment.creerLibelles( lstConstantes, lstAttributs ) ) );
-		this.lstCompartiments.add( new Compartiment( Compartiment.creerLibelles( lstConstructeurs, lstMethodes ) ) );
+
+		this.lstCompartiments.add(
+			new Compartiment( Compartiment.creerLibelles( lstConstantes, lstAttributs ) )
+		);
+
+		this.lstCompartiments.add(
+			new Compartiment( Compartiment.creerLibelles( lstConstructeurs, lstMethodes ) )
+		);
 
 		this.rafraichir();
 	}
@@ -268,10 +293,9 @@ public class Bloc extends JPanel
 
 	protected void paintComponent( Graphics g )
 	{
-		StyleOutils.dessinerArrondi( g, this );
 		super.paintComponent( g );
 		g.setColor( COULEUR_TRAIT );
-		g.drawRoundRect( 0, 0, this.getWidth() - 1, this.getHeight() - 1, 15, 15 );
+		g.drawRoundRect( 0, 0, this.getWidth() - 1, this.getHeight() - 1, 0, 0 );
 	}
 
 
@@ -281,11 +305,5 @@ public class Bloc extends JPanel
 
 	private static class PanelEnTeteArrondi extends JPanel
 	{
-
-		protected void paintComponent( Graphics g )
-		{
-			StyleOutils.dessinerArrondi( g, this );
-			super.paintComponent( g );
-		}
 	}
 }
