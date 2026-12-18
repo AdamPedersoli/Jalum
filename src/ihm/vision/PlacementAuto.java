@@ -40,6 +40,7 @@ public final class PlacementAuto
 		return false;
 	}
 
+
 	public static List<Point> calculer( List<Dimension> lstTailles, List<int[]> lstHierarchie, List<int[]> lstAutres, int largeurVisible )
 	{
 		int n = lstTailles.size();
@@ -103,6 +104,7 @@ public final class PlacementAuto
 
 		return listes;
 	}
+
 
 	private static int[] niveauxHierarchie( List<List<Integer>> meres, List<List<Integer>> filles )
 	{
@@ -378,6 +380,7 @@ public final class PlacementAuto
 		{
 			this.valeurs = valeurs;
 		}
+
 
 		public int compare( Integer a, Integer b )
 		{
