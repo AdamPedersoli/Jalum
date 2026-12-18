@@ -96,41 +96,52 @@ public class PanelVision extends JPanel
 		this.repaint();
 	}
 
-
-	public void addClasse( String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+	public void addClasse( String nom, List<String> stereotypes, List<String> proprietes,
+		boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		this.addClasse( nom, stereotype, estAbstraite, 0, 0, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+		this.addClasse( nom, stereotypes, proprietes, estAbstraite,
+			0, 0, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 	}
 
 
-	public void addClasse( String nom, String stereotype, boolean estAbstraite, int posX, int posY, List<String> lstConstantes, List<String> lstAttributs,
+	public void addClasse( String nom, List<String> stereotypes, List<String> proprietes,
+		boolean estAbstraite, int posX, int posY,
+		List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
-		Bloc bloc = new Bloc( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+		Bloc bloc = new Bloc( nom, stereotypes, proprietes, estAbstraite,
+			lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
 
 		bloc.setPosition( posX, posY );
+
 		this.add( bloc );
 		this.lstBlocs.add( bloc );
 	}
 
 
-	public void majClasse( int idxClasse, String nom, String stereotype, boolean estAbstraite, List<String> lstConstantes, List<String> lstAttributs,
+	public void majClasse( int idxClasse, String nom, List<String> stereotypes,
+		List<String> proprietes, boolean estAbstraite,
+		List<String> lstConstantes, List<String> lstAttributs,
 		List<String> lstConstructeurs, List<String> lstMethodes )
 	{
 		if ( idxClasse < 0 || idxClasse >= this.lstBlocs.size() )
 			return;
 
 		Bloc ancien = this.lstBlocs.get( idxClasse );
+
 		int x = ancien.getX();
 		int y = ancien.getY();
 
 		this.remove( ancien );
 
-		Bloc nouveau = new Bloc( nom, stereotype, estAbstraite, lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+		Bloc nouveau = new Bloc( nom, stereotypes, proprietes, estAbstraite,
+			lstConstantes, lstAttributs, lstConstructeurs, lstMethodes );
+
 		nouveau.setPosition( x, y );
 
 		this.lstBlocs.set( idxClasse, nouveau );
+
 		if ( this.blocSelectionne == ancien )
 			this.blocSelectionne = nouveau;
 
