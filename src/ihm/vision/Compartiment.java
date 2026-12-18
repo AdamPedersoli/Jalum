@@ -26,7 +26,6 @@ public class Compartiment extends JPanel
 	}
 
 
-	/** Transforme deux listes de textes en libellés (utilisé par PanelAttribut et PanelMethode). */
 	protected static List<JLabel> creerLibelles( List<String> lstPremiere, List<String> lstSeconde )
 	{
 		List<JLabel> lstLbl = new ArrayList<JLabel>();

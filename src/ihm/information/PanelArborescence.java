@@ -25,19 +25,13 @@ public class PanelArborescence extends JPanel
 		/*-------------------------*/
 		// Creation des composants //
 		/*-------------------------*/
-		this.panelTitre		= new PanelTitre( "Arborescence" );
-		this.sectionClasses	= new SectionDepliable( "Nom Dossier", null, null );
+		this.panelTitre = new PanelTitre( "Arborescence" );
+		this.sectionClasses = new SectionDepliable( "Projet", null, null );
 		this.sectionClasses.setHauteurs( 100, 150, 400 );
 		this.sectionClasses.setDepliee( true );
 
 		StyleOutils.addStyleBorder( this.panelTitre, 1, 1, 0, 1 );
 		StyleOutils.addStyleBorder( this.sectionClasses, 0, 1, 1, 1 );
-
-		this.ajouterClasse( 0, "Ethan" );
-		this.ajouterClasse( 1, "Alexis" );
-		this.ajouterClasse( 2, "Adam" );
-		this.ajouterClasse( 3, "Lucas" );
-
 		/*-------------------------------*/
 		// Positionnement des composants //
 		/*-------------------------------*/

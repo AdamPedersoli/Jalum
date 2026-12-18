@@ -79,9 +79,9 @@ public class Frame extends JFrame
 	}
 
 
-	public void addLiaisonVision( int idxSource, int idxCible, char type, String multSource, String multCible )
+	public void addLiaisonVision( int idxSource, int idxCible, char type, String multSource, String multCible, String role, char sens )
 	{
-		this.panelVision.addLiaison( idxSource, idxCible, type, multSource, multCible );
+		this.panelVision.addLiaison( idxSource, idxCible, type, multSource, multCible, role, sens );
 	}
 
 
@@ -118,6 +118,12 @@ public class Frame extends JFrame
 	public void majRelationsInformation( int nbHeritages, int nbImplementations, int nbAssociations )
 	{
 		this.panelInformation.majRelations( nbHeritages, nbImplementations, nbAssociations );
+	}
+
+
+	public void chargerRelationsInformation( List<String[]> heritages, List<String[]> implementations, List<String[]> associations )
+	{
+		this.panelInformation.chargerRelations( heritages, implementations, associations );
 	}
 
 

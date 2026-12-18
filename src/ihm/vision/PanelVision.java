@@ -139,7 +139,7 @@ public class PanelVision extends JPanel
 	}
 
 
-	public void addLiaison( int idxSource, int idxCible, char type, String multSource, String multCible )
+	public void addLiaison( int idxSource, int idxCible, char type, String multSource, String multCible, String role, char sens )
 	{
 		if ( idxSource < 0 || idxSource >= this.lstBlocs.size() || idxCible < 0 || idxCible >= this.lstBlocs.size() )
 		{
@@ -149,7 +149,7 @@ public class PanelVision extends JPanel
 		Bloc blocSource = this.lstBlocs.get( idxSource );
 		Bloc blocCible = this.lstBlocs.get( idxCible );
 
-		Liaison liaison = new Liaison( blocSource, blocCible, type, multSource, multCible );
+		Liaison liaison = new Liaison( blocSource, blocCible, type, multSource, multCible, role, sens );
 		this.lstLiaisons.add( liaison );
 	}
 
@@ -247,6 +247,7 @@ public class PanelVision extends JPanel
 		}
 	}
 
+
 	public void disposerAutomatiquement( List<int[]> lstAutresLiens )
 	{
 		List<Rectangle> lstRect = new ArrayList<Rectangle>();
@@ -278,7 +279,7 @@ public class PanelVision extends JPanel
 		{
 			Bloc bloc = this.lstBlocs.get( i );
 			bloc.setPosition( lstPositions.get( i ).x, lstPositions.get( i ).y );
-			this.notifierDeplacementBloc( bloc ); 
+			this.notifierDeplacementBloc( bloc );
 		}
 	}
 
@@ -367,8 +368,6 @@ public class PanelVision extends JPanel
 	}
 
 
-	
-
 	private static class ActionPositionViewport implements Runnable
 	{
 		private final JViewport	vp;
@@ -391,3 +390,23 @@ public class PanelVision extends JPanel
 	}
 }
 
+
+
+
+	
+	
+	
+
+	
+	
+		
+		
+		
+	
+
+
+	
+	
+		
+		
+	

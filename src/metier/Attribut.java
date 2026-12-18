@@ -29,14 +29,14 @@ public class Attribut
 	public Attribut(Portee portee, Visibilite visibilite, Variable variable, String multiplicite, String valeur, List<String> proprietes,
 		List<String> stereotypes)
 	{
-		this.portee			= portee;
-		this.visibilite		= visibilite;
-		this.variable		= variable;
+		this.portee = portee;
+		this.visibilite = visibilite;
+		this.variable = variable;
 
-		this.multiplicite	= multiplicite;
-		this.valeur			= valeur;
-		this.proprietes		= proprietes;
-		this.stereotypes	= stereotypes;
+		this.multiplicite = multiplicite;
+		this.valeur = valeur;
+		this.proprietes = proprietes;
+		this.stereotypes = stereotypes;
 	}
 
 
@@ -201,8 +201,8 @@ public class Attribut
 
 	public String toString()
 	{
-		char	symboleVisibilite	= (this.visibilite != null) ? this.visibilite.getVisibilite() : '-';
-		String	res					= symboleVisibilite + " " + this.variable;
+		char symboleVisibilite = (this.visibilite != null) ? this.visibilite.getVisibilite() : '-';
+		String res = symboleVisibilite + " " + this.variable;
 
 		if ( this.multiplicite != null && !this.multiplicite.isBlank() && !this.multiplicite.equals( "1" ) )
 			res += " [" + this.multiplicite + "]";

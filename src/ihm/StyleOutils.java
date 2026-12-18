@@ -163,7 +163,7 @@ public class StyleOutils
 
 			g2.setColor( this.getBackground() );
 			g2.fillRoundRect( 0, 0, this.getWidth(), this.getHeight(), 15, 15 );
-			g2.setColor( new Color( 245, 245, 245 ) );
+			g2.setColor( new Color( 215, 215, 215 ) );
 			g2.setStroke( new BasicStroke( 2 ) );
 			g2.drawRoundRect( 0, 0, this.getWidth() - 1, this.getHeight() - 1, 15, 15 );
 

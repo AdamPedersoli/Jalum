@@ -38,7 +38,8 @@ public class LectureXML
 			Projet projet = new Projet( path );
 			this.scannerClasses( this.sxb.build( path ).getRootElement(), projet );
 			return projet;
-		} catch (IOException | JDOMException e)
+		}
+		catch (IOException | JDOMException e)
 		{
 			e.printStackTrace();
 		}
@@ -90,15 +91,15 @@ public class LectureXML
 		if ( elem == null )
 			return null;
 
-		int				posX			= Integer.parseInt( elem.getChild( "position" ).getChildText( "x" ) );
-		int				posY			= Integer.parseInt( elem.getChild( "position" ).getChildText( "y" ) );
+		int posX = Integer.parseInt( elem.getChild( "position" ).getChildText( "x" ) );
+		int posY = Integer.parseInt( elem.getChild( "position" ).getChildText( "y" ) );
 
-		Visibilite		visibilite		= this.scannerVisibilite( elem );
-		String			nomClasse		= elem.getChildText( "nomClasse" );
-		List<String>	lstProprietes	= this.scannerListeTexte( elem, "proprietes", "propriete" );
-		List<String>	lstStereotypes	= this.scannerListeTexte( elem, "stereotypes", "stereotype" );
+		Visibilite visibilite = this.scannerVisibilite( elem );
+		String nomClasse = elem.getChildText( "nomClasse" );
+		List<String> lstProprietes = this.scannerListeTexte( elem, "proprietes", "propriete" );
+		List<String> lstStereotypes = this.scannerListeTexte( elem, "stereotypes", "stereotype" );
 
-		Classe			c				= this.existeClasse( nomClasse, projet );
+		Classe c = this.existeClasse( nomClasse, projet );
 		if ( c != null )
 		{
 			c.setClasse( posX, posY, lstProprietes, visibilite, lstStereotypes, nomClasse );
@@ -142,8 +143,8 @@ public class LectureXML
 
 	private ConstanteEnum scannerConstanteEnum( Element elem )
 	{
-		String			nomConstanteEnum		= elem.getChildText( "nomConstanteEnum" );
-		List<String>	lstValeursConstanteEnum	= this.scannerListeTexte( elem, "valeursConstanteEnum", "valeurConstanteEnum" );
+		String nomConstanteEnum = elem.getChildText( "nomConstanteEnum" );
+		List<String> lstValeursConstanteEnum = this.scannerListeTexte( elem, "valeursConstanteEnum", "valeurConstanteEnum" );
 
 		return new ConstanteEnum( nomConstanteEnum, lstValeursConstanteEnum );
 	}
@@ -151,15 +152,15 @@ public class LectureXML
 
 	private Attribut scannerAttribut( Element elem )
 	{
-		Portee			portee			= this.scannerPortee( elem );
-		Visibilite		visibilite		= this.scannerVisibilite( elem );
-		Variable		variable		= this.scannerVariable( elem, "Attribut" );
+		Portee portee = this.scannerPortee( elem );
+		Visibilite visibilite = this.scannerVisibilite( elem );
+		Variable variable = this.scannerVariable( elem, "Attribut" );
 
-		String			multiplicite	= elem.getAttributeValue( "multiplicite" );
-		String			valeur			= elem.getChildText( "valeurConstanteEnum" );
+		String multiplicite = elem.getAttributeValue( "multiplicite" );
+		String valeur = elem.getChildText( "valeurConstanteEnum" );
 
-		List<String>	lstProprietes	= this.scannerListeTexte( elem, "proprietes", "propriete" );
-		List<String>	lstStereotypes	= this.scannerListeTexte( elem, "stereotypes", "stereotype" );
+		List<String> lstProprietes = this.scannerListeTexte( elem, "proprietes", "propriete" );
+		List<String> lstStereotypes = this.scannerListeTexte( elem, "stereotypes", "stereotype" );
 
 		return new Attribut( portee, visibilite, variable, multiplicite, valeur, lstProprietes, lstStereotypes );
 	}
@@ -167,8 +168,8 @@ public class LectureXML
 
 	private Constructeur scannerConstructeur( Element elem, Classe classe )
 	{
-		List<Variable>	lstVariables	= this.scannerParametres( elem );
-		Visibilite		visibilite		= this.scannerVisibilite( elem );
+		List<Variable> lstVariables = this.scannerParametres( elem );
+		Visibilite visibilite = this.scannerVisibilite( elem );
 
 		return new Constructeur( classe.getNom(), lstVariables, visibilite );
 	}
@@ -176,13 +177,13 @@ public class LectureXML
 
 	private Methode scannerMethode( Element elem )
 	{
-		String			nomMethode		= elem.getChildText( "nomMethode" );
-		List<Variable>	lstVariables	= this.scannerParametres( elem );
-		Visibilite		visibilite		= this.scannerVisibilite( elem );
-		Portee			portee			= this.scannerPortee( elem );
-		List<String>	lstProprietes	= this.scannerListeTexte( elem, "proprietes", "propriete" );
-		List<String>	lstStereotypes	= this.scannerListeTexte( elem, "stereotypes", "stereotype" );
-		String			typeRetour		= elem.getChildText( "typeRetour" );
+		String nomMethode = elem.getChildText( "nomMethode" );
+		List<Variable> lstVariables = this.scannerParametres( elem );
+		Visibilite visibilite = this.scannerVisibilite( elem );
+		Portee portee = this.scannerPortee( elem );
+		List<String> lstProprietes = this.scannerListeTexte( elem, "proprietes", "propriete" );
+		List<String> lstStereotypes = this.scannerListeTexte( elem, "stereotypes", "stereotype" );
+		String typeRetour = elem.getChildText( "typeRetour" );
 
 		return new Methode( nomMethode, lstVariables, visibilite, portee, lstProprietes, lstStereotypes, typeRetour );
 	}
@@ -190,8 +191,8 @@ public class LectureXML
 
 	private Variable scannerVariable( Element elem, String nom )
 	{
-		String	type		= elem.getChildText( "type" );
-		String	nomVariable	= elem.getChildText( "nom" + nom );
+		String type = elem.getChildText( "type" );
+		String nomVariable = elem.getChildText( "nom" + nom );
 
 		return new Variable( type, nomVariable );
 	}

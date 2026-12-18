@@ -16,7 +16,6 @@ public class Classe
 
 	private List<Classe>		lstHeritages;
 	private List<Classe>		lstImplementations;
-	private List<Classe>		lstImbrications;
 
 	private List<Constructeur>	lstConstructeurs;
 	private List<Attribut>		lstAttributs;
@@ -37,22 +36,21 @@ public class Classe
 
 	public Classe setClasse( int posX, int posY, List<String> proprietes, Visibilite visibilite, List<String> stereotypes, String nom )
 	{
-		this.posX				= posX;
-		this.posY				= posY;
+		this.posX = posX;
+		this.posY = posY;
 
-		this.proprietes			= proprietes;
-		this.visibilite			= visibilite;
-		this.stereotypes		= stereotypes;
-		this.nom				= nom;
+		this.proprietes = proprietes;
+		this.visibilite = visibilite;
+		this.stereotypes = stereotypes;
+		this.nom = nom;
 
-		this.lstHeritages		= new ArrayList<Classe>();
-		this.lstImplementations	= new ArrayList<Classe>();
-		this.lstImbrications	= new ArrayList<Classe>();
+		this.lstHeritages = new ArrayList<Classe>();
+		this.lstImplementations = new ArrayList<Classe>();
 
-		this.lstConstructeurs	= new ArrayList<Constructeur>();
-		this.lstAttributs		= new ArrayList<Attribut>();
-		this.lstMethodes		= new ArrayList<Methode>();
-		this.lstConstantesEnum	= new ArrayList<ConstanteEnum>();
+		this.lstConstructeurs = new ArrayList<Constructeur>();
+		this.lstAttributs = new ArrayList<Attribut>();
+		this.lstMethodes = new ArrayList<Methode>();
+		this.lstConstantesEnum = new ArrayList<ConstanteEnum>();
 
 		return this;
 	}
@@ -90,14 +88,6 @@ public class Classe
 		if ( classe == null || this.lstImplementations.contains( classe ) )
 			return;
 		this.lstImplementations.add( classe );
-	}
-
-
-	public void addImbrication( Classe classe )
-	{
-		if ( classe == null || this.lstImbrications.contains( classe ) )
-			return;
-		this.lstImbrications.add( classe );
 	}
 
 
@@ -249,12 +239,6 @@ public class Classe
 	public List<Classe> getLstImplementations()
 	{
 		return this.lstImplementations;
-	}
-
-
-	public List<Classe> getLstImbrications()
-	{
-		return this.lstImbrications;
 	}
 
 

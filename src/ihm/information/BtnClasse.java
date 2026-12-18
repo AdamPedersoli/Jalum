@@ -24,7 +24,6 @@ public class BtnClasse extends ItemListeBtn implements ActionListener
 
 		this.fixerHauteurLigne( 50 );
 		this.setIcone( new ImageIcon( ICON_CLASSE.getImage().getScaledInstance( 20, 20, Image.SCALE_SMOOTH ) ) );
-		this.addActionListener( this );
 	}
 
 
@@ -34,16 +33,12 @@ public class BtnClasse extends ItemListeBtn implements ActionListener
 	}
 
 
+	@Override
 	public void actionPerformed( ActionEvent e )
 	{
-		if ( e.getSource() == this )
-		{
-			if ( this.ctrl != null && this.estActif() )
-				this.ctrl.selectionnerClasse( this.idxClasse );
-		}
-		else
-		{
-			super.actionPerformed( e );
-		}
+		super.actionPerformed( e );
+
+		if ( this.ctrl != null && this.estActif() )
+			this.ctrl.selectionnerClasse( this.idxClasse );
 	}
 }

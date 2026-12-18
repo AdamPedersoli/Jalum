@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -29,20 +30,25 @@ import src.xml.LectureXML;
 
 public class Controleur
 {
-	private Frame		frame;
-	private LectureXML	lectureXML;
-	private EcritureXML	ecritureXML;
-	private Projet		projet;
-	private int			idxClasseSelectionnee;
+	private Frame						frame;
+	private LectureXML					lectureXML;
+	private EcritureXML					ecritureXML;
+	private Projet						projet;
+	private int							idxClasseSelectionnee;
+	private Map<Attribut, String>		multsSourceAssoc;
+	private Map<Attribut, Character>	sensAssoc;
 
 	public Controleur()
 	{
-		this.lectureXML				= new LectureXML();
-		this.ecritureXML			= new EcritureXML();
-		this.projet					= new Projet( null );
-		this.idxClasseSelectionnee	= -1;
-		this.frame					= new Frame( this );
+		this.lectureXML = new LectureXML();
+		this.ecritureXML = new EcritureXML();
+		this.projet = new Projet( null );
+		this.idxClasseSelectionnee = -1;
+		this.multsSourceAssoc = new IdentityHashMap<Attribut, String>();
+		this.sensAssoc = new IdentityHashMap<Attribut, Character>();
+		this.frame = new Frame( this );
 	}
+
 
 	public void exporter( File path ) throws IOException
 	{
@@ -75,8 +81,8 @@ public class Controleur
 		coordDeb.setLocation( coordDeb.getX() - padding, coordDeb.getY() - padding );
 		coordFin.setLocation( coordFin.getX() + padding, coordFin.getY() + padding );
 
-		int largeur = (int) ( coordFin.getX() - coordDeb.getX() );
-		int hauteur = (int) ( coordFin.getY() - coordDeb.getY() );
+		int largeur = (int) (coordFin.getX() - coordDeb.getX());
+		int hauteur = (int) (coordFin.getY() - coordDeb.getY());
 
 		if ( largeur <= 0 || hauteur <= 0 )
 		{
@@ -98,18 +104,15 @@ public class Controleur
 			{
 				int pixel = image.getRGB( x, y );
 
-				donneesImage.write( ( pixel >> 16 ) & 0xFF );
-				donneesImage.write( ( pixel >> 8 ) & 0xFF );
+				donneesImage.write( (pixel >> 16) & 0xFF );
+				donneesImage.write( (pixel >> 8) & 0xFF );
 				donneesImage.write( pixel & 0xFF );
 			}
 		}
 
 		byte[] pixels = donneesImage.toByteArray();
 
-		String contenu = "q\n"
-			+ largeur + " 0 0 " + hauteur + " 0 0 cm\n"
-			+ "/Image1 Do\n"
-			+ "Q\n";
+		String contenu = "q\n" + largeur + " 0 0 " + hauteur + " 0 0 cm\n" + "/Image1 Do\n" + "Q\n";
 
 		byte[] contenuBytes = contenu.getBytes( StandardCharsets.US_ASCII );
 		ByteArrayOutputStream pdf = new ByteArrayOutputStream();
@@ -181,16 +184,18 @@ public class Controleur
 		ecrire( pdf, positionXref + "\n" );
 		ecrire( pdf, "%%EOF" );
 
-		try ( FileOutputStream fichier = new FileOutputStream( path ) )
+		try (FileOutputStream fichier = new FileOutputStream( path ))
 		{
 			pdf.writeTo( fichier );
 		}
 	}
 
+
 	private static void ecrire( ByteArrayOutputStream flux, String texte ) throws IOException
 	{
 		flux.write( texte.getBytes( StandardCharsets.US_ASCII ) );
 	}
+
 
 	/*--------------------------*/
 	/* Gestion des fichiers XML */
@@ -204,8 +209,10 @@ public class Controleur
 		if ( projetCharge == null )
 			return;
 
-		this.projet					= projetCharge;
-		this.idxClasseSelectionnee	= -1;
+		this.projet = projetCharge;
+		this.idxClasseSelectionnee = -1;
+		this.multsSourceAssoc.clear();
+		this.sensAssoc.clear();
 
 		this.rafraichirVueComplete( path.getName() );
 
@@ -242,6 +249,7 @@ public class Controleur
 	{
 		this.frame.changerChoixLiaisons();
 	}
+
 
 	public void disposerAutomatiquement()
 	{
@@ -295,9 +303,9 @@ public class Controleur
 
 		for ( Methode methode : classe.getLstMethodes() )
 		{
-			char			vis			= (methode.getVisibilite() != null) ? methode.getVisibilite().getVisibilite() : '+';
-			List<String>	nomsParams	= new ArrayList<String>();
-			List<String>	typesParams	= new ArrayList<String>();
+			char vis = (methode.getVisibilite() != null) ? methode.getVisibilite().getVisibilite() : '+';
+			List<String> nomsParams = new ArrayList<String>();
+			List<String> typesParams = new ArrayList<String>();
 
 			if ( methode.getLstParametres() != null )
 			{
@@ -313,9 +321,9 @@ public class Controleur
 
 		for ( Constructeur constructeur : classe.getLstConstructeurs() )
 		{
-			char			vis			= (constructeur.getVisibilite() != null) ? constructeur.getVisibilite().getVisibilite() : '+';
-			List<String>	nomsParams	= new ArrayList<String>();
-			List<String>	typesParams	= new ArrayList<String>();
+			char vis = (constructeur.getVisibilite() != null) ? constructeur.getVisibilite().getVisibilite() : '+';
+			List<String> nomsParams = new ArrayList<String>();
+			List<String> typesParams = new ArrayList<String>();
 
 			if ( constructeur.getLstParametres() != null )
 			{
@@ -354,24 +362,49 @@ public class Controleur
 	}
 
 
+	private Attribut trouverAttributInverse( Classe cible, String nomSource, Map<Attribut, Boolean> dejaTraites )
+	{
+		if ( cible == null || nomSource == null )
+			return null;
+
+		for ( Attribut attr : cible.getLstAttributs() )
+			if ( !dejaTraites.containsKey( attr ) && nomSource.equals( attr.getType() ) )
+				return attr;
+
+		return null;
+	}
+
+
 	private void rafraichirVueComplete( String nomFichierFallback )
+	{
+		this.rafraichirVision();
+
+		List<String> lstNomsClasses = new ArrayList<String>();
+		for ( Classe c : this.projet.getClasses() )
+			lstNomsClasses.add( c.getNom() );
+
+		String nomProjet = this.projet.getNom();
+		if ( nomProjet == null || nomProjet.isBlank() )
+			nomProjet = nomFichierFallback;
+
+		this.frame.majProjetInformation( nomProjet, lstNomsClasses );
+		this.chargerRelationsInformation();
+	}
+
+
+	private void rafraichirVision()
 	{
 		this.frame.viderVision();
 
-		List<Classe>	lstClasses		= this.projet.getClasses();
-		List<String>	lstNomsClasses	= new ArrayList<String>();
+		List<Classe> lstClasses = this.projet.getClasses();
 
 		for ( Classe c : lstClasses )
 		{
-			lstNomsClasses.add( c.getNom() );
-
 			this.frame.addClasseVision( c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), c.getPosX(), c.getPosY(), this.formaterConstantes( c ),
 				this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
 		}
 
-		int	nbHeritages			= 0;
-		int	nbImplementations	= 0;
-		int	nbAssociations		= 0;
+		Map<Attribut, Boolean> dejaTraites = new IdentityHashMap<Attribut, Boolean>();
 
 		for ( int idxSource = 0; idxSource < lstClasses.size(); idxSource++ )
 		{
@@ -381,71 +414,148 @@ public class Controleur
 			{
 				int idxCible = this.projet.getIndexClasse( mere );
 				if ( idxCible != -1 )
-				{
-					this.frame.addLiaisonVision( idxSource, idxCible, Relation.HERITAGE.getRelation(), null, null );
-					nbHeritages++;
-				}
+					this.frame.addLiaisonVision( idxSource, idxCible, Relation.HERITAGE.getRelation(), null, null, null, '>' );
 			}
 
 			for ( Classe inter : c.getLstImplementations() )
 			{
 				int idxCible = this.projet.getIndexClasse( inter );
 				if ( idxCible != -1 )
-				{
-					this.frame.addLiaisonVision( idxSource, idxCible, Relation.IMPLEMENTATION.getRelation(), null, null );
-					nbImplementations++;
-				}
+					this.frame.addLiaisonVision( idxSource, idxCible, Relation.IMPLEMENTATION.getRelation(), null, null, null, '>' );
+			}
+
+			for ( Attribut a : c.getLstAttributs() )
+			{
+				if ( dejaTraites.containsKey( a ) )
+					continue;
+
+				Classe cible = this.trouverClasseParNom( a.getType() );
+				int idxCible = this.projet.getIndexClasse( cible );
+				if ( cible == null || cible == c || idxCible == -1 )
+					continue;
+
+				Attribut inverse = this.trouverAttributInverse( cible, c.getNom(), dejaTraites );
+
+				char sensParDefaut = (inverse != null) ? '-' : '>';
+				char sens = this.sensAssoc.getOrDefault( a, sensParDefaut );
+
+				String multSource = this.multsSourceAssoc.get( a );
+				if ( (multSource == null || multSource.isBlank()) && inverse != null )
+					multSource = inverse.getMultiplicite();
+
+				dejaTraites.put( a, Boolean.TRUE );
+				if ( inverse != null )
+					dejaTraites.put( inverse, Boolean.TRUE );
+
+				this.frame.addLiaisonVision( idxSource, idxCible, Relation.ASSOCIATION.getRelation(), multSource, a.getMultiplicite(),
+					this.formaterRole( a.getNom() ), sens );
 			}
 		}
 
 		this.frame.disposerVision( this.liensParAttributs() );
 		this.frame.majTailleVision();
 
-		String nomProjet = this.projet.getNom();
-		if ( nomProjet == null || nomProjet.isBlank() )
-			nomProjet = nomFichierFallback;
-
-		this.frame.majProjetInformation( nomProjet, lstNomsClasses );
-		this.frame.majRelationsInformation( nbHeritages, nbImplementations, nbAssociations );
+		if ( this.idxClasseSelectionnee >= 0 && this.idxClasseSelectionnee < lstClasses.size() )
+			this.frame.selectionnerClasseVision( this.idxClasseSelectionnee );
 	}
 
 
-    private void rafraichirVision()
-    {
-        this.frame.viderVision();
- 
-        List<Classe> lstClasses = this.projet.getClasses();
- 
-        for ( Classe c : lstClasses )
-        {
-            this.frame.addClasseVision( c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), c.getPosX(), c.getPosY(), this.formaterConstantes( c ),
-                this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
-        }
- 
-        for ( int idxSource = 0; idxSource < lstClasses.size(); idxSource++ )
-        {
-            Classe c = lstClasses.get( idxSource );
+	private void chargerRelationsInformation()
+	{
+		List<String[]> heritages = new ArrayList<String[]>();
+		List<String[]> implementations = new ArrayList<String[]>();
+		List<String[]> associations = new ArrayList<String[]>();
 
-            for ( Classe mere : c.getLstHeritages() )
-            {
-                int idxCible = this.projet.getIndexClasse( mere );
-                if ( idxCible != -1 )
-                    this.frame.addLiaisonVision( idxSource, idxCible, Relation.HERITAGE.getRelation(), null, null );
-            }
+		Map<Attribut, Boolean> dejaTraites = new IdentityHashMap<Attribut, Boolean>();
 
-            for ( Classe inter : c.getLstImplementations() )
-            {
-                int idxCible = this.projet.getIndexClasse( inter );
-                if ( idxCible != -1 )
-                    this.frame.addLiaisonVision( idxSource, idxCible, Relation.IMPLEMENTATION.getRelation(), null, null );
-            }
-        }
+		for ( Classe c : this.projet.getClasses() )
+		{
+			for ( Classe mere : c.getLstHeritages() )
+				if ( this.projet.getIndexClasse( mere ) != -1 )
+					heritages.add( new String[] {
+						c.getNom(),
+						mere.getNom() } );
 
-        this.frame.majTailleVision();
+			for ( Classe inter : c.getLstImplementations() )
+				if ( this.projet.getIndexClasse( inter ) != -1 )
+					implementations.add( new String[] {
+						c.getNom(),
+						inter.getNom() } );
 
-        if ( this.idxClasseSelectionnee >= 0 && this.idxClasseSelectionnee < lstClasses.size() )
-            this.frame.selectionnerClasseVision( this.idxClasseSelectionnee );
-    }
+			for ( Attribut a : c.getLstAttributs() )
+			{
+				if ( dejaTraites.containsKey( a ) )
+					continue;
+
+				Classe cible = this.trouverClasseParNom( a.getType() );
+				if ( cible == null || cible == c )
+					continue;
+
+				Attribut inverse = this.trouverAttributInverse( cible, c.getNom(), dejaTraites );
+
+				char sensParDefaut = (inverse != null) ? '-' : '>';
+				char sens = this.sensAssoc.getOrDefault( a, sensParDefaut );
+
+				String multSource = this.multsSourceAssoc.get( a );
+				if ( (multSource == null || multSource.isBlank()) && inverse != null )
+					multSource = inverse.getMultiplicite();
+
+				dejaTraites.put( a, Boolean.TRUE );
+				if ( inverse != null )
+					dejaTraites.put( inverse, Boolean.TRUE );
+
+				associations.add( new String[] {
+					c.getNom(),
+					cible.getNom(),
+					a.getMultiplicite(),
+					multSource,
+					String.valueOf( sens ) } );
+			}
+		}
+
+		this.frame.chargerRelationsInformation( heritages, implementations, associations );
+	}
+
+
+	private void majCompteursRelationsInformation()
+	{
+		int nbHeritages = 0;
+		int nbImplementations = 0;
+		int nbAssociations = 0;
+
+		Map<Attribut, Boolean> dejaTraites = new IdentityHashMap<Attribut, Boolean>();
+
+		for ( Classe c : this.projet.getClasses() )
+		{
+			for ( Classe mere : c.getLstHeritages() )
+				if ( this.projet.getIndexClasse( mere ) != -1 )
+					nbHeritages++;
+
+			for ( Classe inter : c.getLstImplementations() )
+				if ( this.projet.getIndexClasse( inter ) != -1 )
+					nbImplementations++;
+
+			for ( Attribut a : c.getLstAttributs() )
+			{
+				if ( dejaTraites.containsKey( a ) )
+					continue;
+
+				Classe cible = this.trouverClasseParNom( a.getType() );
+				if ( cible != null && cible != c )
+				{
+					Attribut inverse = this.trouverAttributInverse( cible, c.getNom(), dejaTraites );
+					dejaTraites.put( a, Boolean.TRUE );
+					if ( inverse != null )
+						dejaTraites.put( inverse, Boolean.TRUE );
+
+					nbAssociations++;
+				}
+			}
+		}
+
+		this.frame.majRelationsInformation( nbHeritages, nbImplementations, nbAssociations );
+	}
+
 
 	/** Paires de classes liées par le type d'un attribut : sert uniquement au placement. */
 	private List<int[]> liensParAttributs()
@@ -471,6 +581,109 @@ public class Controleur
 	}
 
 
+	private Classe trouverClasseParNom( String nom )
+	{
+		if ( this.projet == null || nom == null )
+			return null;
+
+		for ( Classe c : this.projet.getClasses() )
+			if ( nom.equals( c.getNom() ) )
+				return c;
+
+		return null;
+	}
+
+
+	public void majRelations( char typeRelation, List<String> sources, List<String> cibles, List<String> multsSource, List<String> multsCible,
+		List<Character> sens )
+	{
+		if ( this.projet == null || (typeRelation != 'H' && typeRelation != 'I' && typeRelation != 'A') )
+			return;
+
+		if ( typeRelation == 'H' || typeRelation == 'I' )
+		{
+			for ( Classe c : this.projet.getClasses() )
+			{
+				if ( typeRelation == 'H' )
+					c.getLstHeritages().clear();
+				else
+					c.getLstImplementations().clear();
+			}
+
+			if ( sources != null && cibles != null )
+			{
+				int taille = Math.min( sources.size(), cibles.size() );
+				for ( int i = 0; i < taille; i++ )
+				{
+					Classe source = this.trouverClasseParNom( sources.get( i ) );
+					Classe cible = this.trouverClasseParNom( cibles.get( i ) );
+
+					if ( source == null || cible == null || source == cible )
+						continue;
+
+					if ( typeRelation == 'H' && !source.getLstHeritages().contains( cible ) )
+						source.getLstHeritages().add( cible );
+					else if ( typeRelation == 'I' && !source.getLstImplementations().contains( cible ) )
+						source.getLstImplementations().add( cible );
+				}
+			}
+		}
+		else if ( typeRelation == 'A' && sources != null && cibles != null )
+		{
+			Map<Attribut, Boolean> attributsDejaTraites = new IdentityHashMap<Attribut, Boolean>();
+			int taille = Math.min( sources.size(), cibles.size() );
+
+			for ( int i = 0; i < taille; i++ )
+			{
+				Classe source = this.trouverClasseParNom( sources.get( i ) );
+				Classe cible = this.trouverClasseParNom( cibles.get( i ) );
+
+				if ( source == null || cible == null || source == cible )
+					continue;
+
+				String multSource = (multsSource != null && i < multsSource.size()) ? multsSource.get( i ) : null;
+				String multCible = (multsCible != null && i < multsCible.size()) ? multsCible.get( i ) : null;
+				char sensVal = (sens != null && i < sens.size() && sens.get( i ) != null) ? sens.get( i ) : '>';
+
+				List<Attribut> attributs = source.getLstAttributs();
+				for ( int idxAttr = 0; idxAttr < attributs.size(); idxAttr++ )
+				{
+					Attribut a = attributs.get( idxAttr );
+					if ( !attributsDejaTraites.containsKey( a ) && cible.getNom().equals( a.getType() ) )
+					{
+						source.setMultipliciteAttribut( idxAttr, multCible );
+
+						Attribut inverse = this.trouverAttributInverse( cible, source.getNom(), attributsDejaTraites );
+						if ( inverse != null )
+						{
+							int idxInverse = cible.getLstAttributs().indexOf( inverse );
+							if ( idxInverse != -1 )
+								cible.setMultipliciteAttribut( idxInverse, multSource );
+
+							this.multsSourceAssoc.remove( a );
+							attributsDejaTraites.put( inverse, Boolean.TRUE );
+						}
+						else
+						{
+							if ( multSource != null && !multSource.isBlank() )
+								this.multsSourceAssoc.put( a, multSource );
+							else
+								this.multsSourceAssoc.remove( a );
+						}
+
+						this.sensAssoc.put( a, sensVal );
+						attributsDejaTraites.put( a, Boolean.TRUE );
+						break;
+					}
+				}
+			}
+		}
+
+		this.rafraichirVision();
+		this.majCompteursRelationsInformation();
+	}
+
+
 	private void rafraichirBlocClasseCourante()
 	{
 		Classe c = this.getClasseSelectionnee();
@@ -479,6 +692,16 @@ public class Controleur
 
 		this.frame.majClasseVision( this.idxClasseSelectionnee, c.getNom(), c.getStereotypePrincipal(), c.estAbstraite(), this.formaterConstantes( c ),
 			this.formaterAttributs( c ), this.formaterConstructeurs( c ), this.formaterMethodes( c ) );
+	}
+
+
+	private String formaterRole( String nomAttribut )
+	{
+		if ( nomAttribut == null || nomAttribut.isBlank() )
+			return null;
+
+		String propre = nomAttribut.trim();
+		return Character.toUpperCase( propre.charAt( 0 ) ) + propre.substring( 1 );
 	}
 
 
@@ -496,7 +719,14 @@ public class Controleur
 	{
 		List<String> lst = new ArrayList<String>();
 		for ( Attribut a : c.getLstAttributs() )
+		{
+			Classe cible = this.trouverClasseParNom( a.getType() );
+			int idxCible = this.projet.getIndexClasse( cible );
+			if ( cible != null && cible != c && idxCible != -1 )
+				continue;
+
 			lst.add( a.toString() );
+		}
 
 		return lst;
 	}
@@ -653,6 +883,7 @@ public class Controleur
 		this.rafraichirVision();
 	}
 
+
 	public void removeConstructeur( int idx )
 	{
 		Classe c = this.getClasseSelectionnee();
@@ -662,6 +893,7 @@ public class Controleur
 		c.removeConstructeur( idx );
 		this.rafraichirVision();
 	}
+
 
 	public void setNomConstructeur( int idxConstructeur, String nomConstructeur )
 	{
@@ -694,6 +926,7 @@ public class Controleur
 		c.addParametreConstructeur( idxConstructeur );
 		this.rafraichirVision();
 	}
+
 
 	public void removeParametreConstructeur( int idxConstructeur, int idxParametre )
 	{
@@ -740,6 +973,7 @@ public class Controleur
 		c.addMethode();
 		this.rafraichirVision();
 	}
+
 
 	public void removeMethode( int idx )
 	{
@@ -806,6 +1040,7 @@ public class Controleur
 		this.rafraichirVision();
 	}
 
+
 	public void removeParametreMethode( int idxMethode, int idxParametre )
 	{
 		Classe c = this.getClasseSelectionnee();
@@ -815,6 +1050,7 @@ public class Controleur
 		c.removeParametreMethode( idxMethode, idxParametre );
 		this.rafraichirVision();
 	}
+
 
 	public void setNomParametreMethode( int idxMethode, int idxParametre, String nomParametre )
 	{
@@ -917,11 +1153,13 @@ public class Controleur
 		this.rafraichirVision();
 	}
 
+
 	public void removeAttribut( int idxAttribut )
 	{
 		Classe c = this.getClasseSelectionnee();
 		if ( c == null )
 			return;
+
 		c.removeAttribut( idxAttribut );
 		this.rafraichirVision();
 	}
@@ -957,6 +1195,7 @@ public class Controleur
 
 		c.setMultipliciteAttribut( idxAttribut, multiplicite );
 		this.rafraichirVision();
+		this.chargerRelationsInformation();
 	}
 
 
@@ -979,6 +1218,7 @@ public class Controleur
 
 		c.setTypeAttribut( idxAttribut, typeAttribut );
 		this.rafraichirVision();
+		this.chargerRelationsInformation();
 	}
 
 
@@ -1072,6 +1312,7 @@ public class Controleur
 		this.rafraichirVision();
 	}
 
+
 	public void removeConstanteEnum( int idx )
 	{
 		Classe c = this.getClasseSelectionnee();
@@ -1104,11 +1345,13 @@ public class Controleur
 		this.rafraichirVision();
 	}
 
+
 	public void removeParametreConstanteEnum( int idxConstante, int idxParametre )
 	{
 		Classe c = this.getClasseSelectionnee();
 		if ( c == null )
 			return;
+
 		c.removeParametreConstanteEnum( idxConstante, idxParametre );
 		this.rafraichirVision();
 	}
